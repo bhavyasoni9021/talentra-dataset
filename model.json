@@ -1,0 +1,2391 @@
+{
+  "country": {
+    "module": 1,
+    "columns": [
+      "id",
+      "country_name",
+      "country_code",
+      "calling_code"
+    ],
+    "references": {}
+  },
+  "state": {
+    "module": 1,
+    "columns": [
+      "id",
+      "country_id",
+      "state_name",
+      "state_code"
+    ],
+    "references": {
+      "country_id": "country"
+    }
+  },
+  "city": {
+    "module": 1,
+    "columns": [
+      "id",
+      "state_id",
+      "country_id",
+      "city_name",
+      "latitude",
+      "longitude",
+      "coordinate_source"
+    ],
+    "references": {
+      "state_id": "state",
+      "country_id": "country"
+    }
+  },
+  "skill_category": {
+    "module": 1,
+    "columns": [
+      "id",
+      "category_name",
+      "description"
+    ],
+    "references": {}
+  },
+  "skill": {
+    "module": 1,
+    "columns": [
+      "id",
+      "skill_category_id",
+      "skill_name",
+      "description"
+    ],
+    "references": {
+      "skill_category_id": "skill_category"
+    }
+  },
+  "skill_alias": {
+    "module": 1,
+    "columns": [
+      "id",
+      "skill_id",
+      "alias_name"
+    ],
+    "references": {
+      "skill_id": "skill"
+    }
+  },
+  "qualification_level": {
+    "module": 1,
+    "columns": [
+      "id",
+      "code",
+      "level_name",
+      "ui_label_id",
+      "sort_order"
+    ],
+    "references": {
+      "ui_label_id": "ui_label"
+    }
+  },
+  "qualification": {
+    "module": 1,
+    "columns": [
+      "id",
+      "qualification_level_id",
+      "qualification_name",
+      "qualification_code"
+    ],
+    "references": {
+      "qualification_level_id": "qualification_level"
+    }
+  },
+  "specialisation": {
+    "module": 1,
+    "columns": [
+      "id",
+      "specialisation_name",
+      "description"
+    ],
+    "references": {}
+  },
+  "qualification_specialisation": {
+    "module": 1,
+    "columns": [
+      "id",
+      "qualification_id",
+      "specialisation_id"
+    ],
+    "references": {
+      "qualification_id": "qualification",
+      "specialisation_id": "specialisation"
+    }
+  },
+  "industry": {
+    "module": 1,
+    "columns": [
+      "id",
+      "industry_name",
+      "industry_code"
+    ],
+    "references": {}
+  },
+  "job_role": {
+    "module": 1,
+    "columns": [
+      "id",
+      "role_name",
+      "description"
+    ],
+    "references": {}
+  },
+  "industry_job_role": {
+    "module": 1,
+    "columns": [
+      "id",
+      "industry_id",
+      "job_role_id"
+    ],
+    "references": {
+      "industry_id": "industry",
+      "job_role_id": "job_role"
+    }
+  },
+  "job_role_skill": {
+    "module": 1,
+    "columns": [
+      "id",
+      "job_role_id",
+      "skill_id"
+    ],
+    "references": {
+      "job_role_id": "job_role",
+      "skill_id": "skill"
+    }
+  },
+  "employment_type": {
+    "module": 1,
+    "columns": [
+      "id",
+      "code",
+      "type_name",
+      "description",
+      "ui_label_id",
+      "sort_order"
+    ],
+    "references": {
+      "ui_label_id": "ui_label"
+    }
+  },
+  "work_type": {
+    "module": 1,
+    "columns": [
+      "id",
+      "code",
+      "type_name",
+      "description",
+      "ui_label_id",
+      "sort_order"
+    ],
+    "references": {
+      "ui_label_id": "ui_label"
+    }
+  },
+  "language": {
+    "module": 1,
+    "columns": [
+      "id",
+      "language_name",
+      "language_code",
+      "native_name"
+    ],
+    "references": {}
+  },
+  "currency": {
+    "module": 1,
+    "columns": [
+      "id",
+      "currency_name",
+      "currency_code",
+      "symbol"
+    ],
+    "references": {}
+  },
+  "ui_label": {
+    "module": 1,
+    "columns": [
+      "id",
+      "label_key",
+      "description"
+    ],
+    "references": {}
+  },
+  "ui_translation": {
+    "module": 1,
+    "columns": [
+      "id",
+      "ui_label_id",
+      "language_id",
+      "translated_text"
+    ],
+    "references": {
+      "ui_label_id": "ui_label",
+      "language_id": "language"
+    }
+  },
+  "lookup_category": {
+    "module": 1,
+    "columns": [
+      "id",
+      "category_name",
+      "category_code"
+    ],
+    "references": {}
+  },
+  "lookup_value": {
+    "module": 1,
+    "columns": [
+      "id",
+      "lookup_category_id",
+      "code",
+      "ui_label_id",
+      "sort_order"
+    ],
+    "references": {
+      "lookup_category_id": "lookup_category",
+      "ui_label_id": "ui_label"
+    }
+  },
+  "candidate_profile": {
+    "module": 2,
+    "columns": [
+      "id",
+      "user_account_id",
+      "full_name",
+      "date_of_birth",
+      "gender_id",
+      "city_id",
+      "profile_headline",
+      "professional_summary",
+      "total_experience_months",
+      "employment_status_id",
+      "notice_period_id"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "gender_id": "lookup_value",
+      "city_id": "city",
+      "employment_status_id": "lookup_value",
+      "notice_period_id": "lookup_value"
+    }
+  },
+  "candidate_contact": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "email",
+      "phone_number",
+      "country_id",
+      "is_email_verified",
+      "is_phone_verified"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "country_id": "country"
+    }
+  },
+  "candidate_education": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "qualification_id",
+      "specialisation_id",
+      "institution_name",
+      "start_date",
+      "end_date",
+      "grading_system_id",
+      "grade_value",
+      "grade_maximum",
+      "education_status_id"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "qualification_id": "qualification",
+      "specialisation_id": "specialisation",
+      "grading_system_id": "lookup_value",
+      "education_status_id": "lookup_value"
+    }
+  },
+  "candidate_experience": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "company_name",
+      "job_role_id",
+      "employment_type_id",
+      "industry_id",
+      "city_id",
+      "start_date",
+      "end_date",
+      "is_current",
+      "description"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "job_role_id": "job_role",
+      "employment_type_id": "employment_type",
+      "industry_id": "industry",
+      "city_id": "city"
+    }
+  },
+  "candidate_skill": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "skill_id",
+      "proficiency_level_id",
+      "experience_months",
+      "last_used_date"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "skill_id": "skill",
+      "proficiency_level_id": "lookup_value"
+    }
+  },
+  "candidate_language": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "language_id",
+      "proficiency_level_id",
+      "can_read",
+      "can_write",
+      "can_speak"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "language_id": "language",
+      "proficiency_level_id": "lookup_value"
+    }
+  },
+  "candidate_project": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "project_name",
+      "project_role",
+      "description",
+      "start_date",
+      "end_date",
+      "project_outcome",
+      "project_url"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile"
+    }
+  },
+  "candidate_certification": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "certification_name",
+      "issuing_organisation",
+      "issue_date",
+      "expiry_date",
+      "credential_reference"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile"
+    }
+  },
+  "candidate_salary": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "current_salary",
+      "current_currency_code",
+      "expected_salary",
+      "expected_currency_code",
+      "salary_frequency_id"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "current_currency_code": "currency",
+      "expected_currency_code": "currency",
+      "salary_frequency_id": "lookup_value"
+    }
+  },
+  "resume_template": {
+    "module": 2,
+    "columns": [
+      "id",
+      "template_name",
+      "description",
+      "template_reference"
+    ],
+    "references": {}
+  },
+  "resume_version": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "resume_template_id",
+      "version_number",
+      "resume_reference",
+      "language_id",
+      "is_primary",
+      "uploaded_at"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "resume_template_id": "resume_template",
+      "language_id": "language"
+    }
+  },
+  "assessment": {
+    "module": 2,
+    "columns": [
+      "id",
+      "assessment_name",
+      "assessment_type_id",
+      "description",
+      "maximum_score",
+      "duration_minutes"
+    ],
+    "references": {
+      "assessment_type_id": "lookup_value"
+    }
+  },
+  "candidate_assessment": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "assessment_id",
+      "attempt_number",
+      "score",
+      "started_at",
+      "completed_at",
+      "assessment_status_id"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "assessment_id": "assessment",
+      "assessment_status_id": "lookup_value"
+    }
+  },
+  "course": {
+    "module": 2,
+    "columns": [
+      "id",
+      "course_name",
+      "provider_name",
+      "duration_hours",
+      "description"
+    ],
+    "references": {}
+  },
+  "course_enrolment": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "course_id",
+      "enrolment_date",
+      "completion_date",
+      "progress_percentage",
+      "enrolment_status_id"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "course_id": "course",
+      "enrolment_status_id": "lookup_value"
+    }
+  },
+  "profile_completion": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "completion_percentage",
+      "scoring_version",
+      "calculated_at"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile"
+    }
+  },
+  "profile_view": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "viewer_user_account_id",
+      "organisation_id",
+      "viewed_at",
+      "wallet_ledger_id"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "viewer_user_account_id": "user_account",
+      "organisation_id": "organisation",
+      "wallet_ledger_id": "wallet_ledger"
+    }
+  },
+  "candidate_activity": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "activity_type_id",
+      "activity_timestamp",
+      "activity_description"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "activity_type_id": "lookup_value"
+    }
+  },
+  "candidate_bookmark_history": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "user_account_id",
+      "organisation_id",
+      "action_type_id",
+      "action_timestamp"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "user_account_id": "user_account",
+      "organisation_id": "organisation",
+      "action_type_id": "lookup_value"
+    }
+  },
+  "candidate_referral": {
+    "module": 2,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "referrer_user_account_id",
+      "job_requirement_id",
+      "referral_date",
+      "referral_status_id"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "referrer_user_account_id": "user_account",
+      "job_requirement_id": "job_requirement",
+      "referral_status_id": "lookup_value"
+    }
+  },
+  "job_requirement": {
+    "module": 3,
+    "columns": [
+      "id",
+      "organisation_id",
+      "posted_by",
+      "job_title",
+      "job_role_id",
+      "industry_id",
+      "job_category_id",
+      "employment_type_id",
+      "work_type_id",
+      "job_description",
+      "language_id",
+      "vacancy_count",
+      "minimum_experience_months",
+      "maximum_experience_months",
+      "job_status_id",
+      "is_published",
+      "is_open_to_consultants",
+      "published_at",
+      "application_deadline"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "posted_by": "user_account",
+      "job_role_id": "job_role",
+      "industry_id": "industry",
+      "job_category_id": "lookup_value",
+      "employment_type_id": "employment_type",
+      "work_type_id": "work_type",
+      "language_id": "language",
+      "job_status_id": "lookup_value"
+    }
+  },
+  "job_location": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "city_id"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "city_id": "city"
+    }
+  },
+  "job_skill": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "skill_id",
+      "proficiency_level_id",
+      "is_mandatory"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "skill_id": "skill",
+      "proficiency_level_id": "lookup_value"
+    }
+  },
+  "job_qualification": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "qualification_id",
+      "specialisation_id",
+      "minimum_percentage"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "qualification_id": "qualification",
+      "specialisation_id": "specialisation"
+    }
+  },
+  "job_salary": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "minimum_salary",
+      "maximum_salary",
+      "currency_code",
+      "salary_frequency_id",
+      "is_disclosed"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "currency_code": "currency",
+      "salary_frequency_id": "lookup_value"
+    }
+  },
+  "job_position": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "position_number",
+      "position_status_id",
+      "filled_at"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "position_status_id": "lookup_value"
+    }
+  },
+  "job_status_history": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "previous_status_id",
+      "new_status_id",
+      "changed_by",
+      "changed_at",
+      "reason"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "previous_status_id": "lookup_value",
+      "new_status_id": "lookup_value",
+      "changed_by": "user_account"
+    }
+  },
+  "job_questionnaire": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "questionnaire_title",
+      "description",
+      "is_mandatory"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement"
+    }
+  },
+  "questionnaire_question": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_questionnaire_id",
+      "question_text",
+      "question_type_id",
+      "is_required",
+      "sort_order"
+    ],
+    "references": {
+      "job_questionnaire_id": "job_questionnaire",
+      "question_type_id": "lookup_value"
+    }
+  },
+  "question_option": {
+    "module": 3,
+    "columns": [
+      "id",
+      "questionnaire_question_id",
+      "option_text",
+      "sort_order"
+    ],
+    "references": {
+      "questionnaire_question_id": "questionnaire_question"
+    }
+  },
+  "job_application": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "candidate_profile_id",
+      "resume_version_id",
+      "application_source_id",
+      "application_status_id",
+      "applied_at",
+      "cover_letter"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "candidate_profile_id": "candidate_profile",
+      "resume_version_id": "resume_version",
+      "application_source_id": "lookup_value",
+      "application_status_id": "lookup_value"
+    }
+  },
+  "application_answer": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_application_id",
+      "questionnaire_question_id",
+      "question_option_id",
+      "answer_text"
+    ],
+    "references": {
+      "job_application_id": "job_application",
+      "questionnaire_question_id": "questionnaire_question",
+      "question_option_id": "question_option"
+    }
+  },
+  "application_status_history": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_application_id",
+      "previous_status_id",
+      "new_status_id",
+      "changed_by",
+      "changed_at",
+      "remarks"
+    ],
+    "references": {
+      "job_application_id": "job_application",
+      "previous_status_id": "lookup_value",
+      "new_status_id": "lookup_value",
+      "changed_by": "user_account"
+    }
+  },
+  "candidate_shortlist": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "candidate_profile_id",
+      "job_application_id",
+      "shortlisted_by",
+      "shortlisted_at",
+      "shortlist_status_id"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "candidate_profile_id": "candidate_profile",
+      "job_application_id": "job_application",
+      "shortlisted_by": "user_account",
+      "shortlist_status_id": "lookup_value"
+    }
+  },
+  "interview": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_application_id",
+      "interviewer_user_account_id",
+      "interview_type_id",
+      "round_number",
+      "scheduled_at",
+      "completed_at",
+      "interview_status_id"
+    ],
+    "references": {
+      "job_application_id": "job_application",
+      "interviewer_user_account_id": "user_account",
+      "interview_type_id": "lookup_value",
+      "interview_status_id": "lookup_value"
+    }
+  },
+  "interview_feedback": {
+    "module": 3,
+    "columns": [
+      "id",
+      "interview_id",
+      "evaluator_user_account_id",
+      "rating",
+      "feedback",
+      "recommendation_id"
+    ],
+    "references": {
+      "interview_id": "interview",
+      "evaluator_user_account_id": "user_account",
+      "recommendation_id": "lookup_value"
+    }
+  },
+  "job_offer": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_application_id",
+      "job_position_id",
+      "offered_salary",
+      "currency_code",
+      "salary_frequency_id",
+      "offered_at",
+      "expiry_date",
+      "expected_joining_date",
+      "offer_status_id"
+    ],
+    "references": {
+      "job_application_id": "job_application",
+      "job_position_id": "job_position",
+      "currency_code": "currency",
+      "salary_frequency_id": "lookup_value",
+      "offer_status_id": "lookup_value"
+    }
+  },
+  "candidate_joining": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_offer_id",
+      "job_position_id",
+      "joining_date",
+      "joining_status_id"
+    ],
+    "references": {
+      "job_offer_id": "job_offer",
+      "job_position_id": "job_position",
+      "joining_status_id": "lookup_value"
+    }
+  },
+  "application_rejection": {
+    "module": 3,
+    "columns": [
+      "id",
+      "job_application_id",
+      "rejection_reason_id",
+      "rejected_by",
+      "rejected_at",
+      "remarks"
+    ],
+    "references": {
+      "job_application_id": "job_application",
+      "rejection_reason_id": "lookup_value",
+      "rejected_by": "user_account"
+    }
+  },
+  "job_search_history": {
+    "module": 3,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "search_keyword",
+      "city_id",
+      "job_role_id",
+      "employment_type_id",
+      "work_type_id",
+      "searched_at",
+      "result_count"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "city_id": "city",
+      "job_role_id": "job_role",
+      "employment_type_id": "employment_type",
+      "work_type_id": "work_type"
+    }
+  },
+  "saved_job": {
+    "module": 3,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "job_requirement_id",
+      "saved_at"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "job_requirement_id": "job_requirement"
+    }
+  },
+  "user_account": {
+    "module": 4,
+    "columns": [
+      "id",
+      "email",
+      "phone_number",
+      "country_id",
+      "account_status_id",
+      "is_email_verified",
+      "is_phone_verified",
+      "registered_at",
+      "last_login_at"
+    ],
+    "references": {
+      "country_id": "country",
+      "account_status_id": "lookup_value"
+    }
+  },
+  "user_credential": {
+    "module": 4,
+    "columns": [
+      "id",
+      "user_account_id",
+      "password_hash",
+      "password_updated_at",
+      "failed_attempt_count",
+      "locked_until"
+    ],
+    "references": {
+      "user_account_id": "user_account"
+    }
+  },
+  "access_role": {
+    "module": 4,
+    "columns": [
+      "id",
+      "role_name",
+      "role_code",
+      "description",
+      "ui_label_id",
+      "sort_order"
+    ],
+    "references": {
+      "ui_label_id": "ui_label"
+    }
+  },
+  "permission": {
+    "module": 4,
+    "columns": [
+      "id",
+      "permission_name",
+      "permission_code",
+      "module_name",
+      "description"
+    ],
+    "references": {}
+  },
+  "user_role": {
+    "module": 4,
+    "columns": [
+      "id",
+      "user_account_id",
+      "access_role_id",
+      "organisation_id",
+      "assigned_by",
+      "assigned_at",
+      "revoked_at"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "access_role_id": "access_role",
+      "organisation_id": "organisation",
+      "assigned_by": "user_account"
+    }
+  },
+  "role_permission": {
+    "module": 4,
+    "columns": [
+      "id",
+      "access_role_id",
+      "permission_id"
+    ],
+    "references": {
+      "access_role_id": "access_role",
+      "permission_id": "permission"
+    }
+  },
+  "identity_verification": {
+    "module": 4,
+    "columns": [
+      "id",
+      "user_account_id",
+      "verification_type_id",
+      "verification_status_id",
+      "verification_token",
+      "verified_at"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "verification_type_id": "lookup_value",
+      "verification_status_id": "lookup_value"
+    }
+  },
+  "consent_record": {
+    "module": 4,
+    "columns": [
+      "id",
+      "user_account_id",
+      "consent_type_id",
+      "consent_version",
+      "is_granted",
+      "recorded_at",
+      "withdrawn_at"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "consent_type_id": "lookup_value"
+    }
+  },
+  "identity_session": {
+    "module": 4,
+    "columns": [
+      "id",
+      "user_account_id",
+      "registered_device_id",
+      "session_token_hash",
+      "started_at",
+      "last_activity_at",
+      "expires_at",
+      "ended_at",
+      "session_status_id"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "registered_device_id": "registered_device",
+      "session_status_id": "lookup_value"
+    }
+  },
+  "login_history": {
+    "module": 4,
+    "columns": [
+      "id",
+      "user_account_id",
+      "attempted_at",
+      "ip_address",
+      "registered_device_id",
+      "login_status_id",
+      "failure_reason_id"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "registered_device_id": "registered_device",
+      "login_status_id": "lookup_value",
+      "failure_reason_id": "lookup_value"
+    }
+  },
+  "password_reset": {
+    "module": 4,
+    "columns": [
+      "id",
+      "user_account_id",
+      "reset_token_hash",
+      "requested_at",
+      "expires_at",
+      "used_at"
+    ],
+    "references": {
+      "user_account_id": "user_account"
+    }
+  },
+  "user_block": {
+    "module": 4,
+    "columns": [
+      "id",
+      "blocker_user_account_id",
+      "blocked_user_account_id",
+      "block_reason_id",
+      "blocked_at",
+      "unblocked_at"
+    ],
+    "references": {
+      "blocker_user_account_id": "user_account",
+      "blocked_user_account_id": "user_account",
+      "block_reason_id": "lookup_value"
+    }
+  },
+  "organisation_block": {
+    "module": 4,
+    "columns": [
+      "id",
+      "blocker_user_account_id",
+      "organisation_id",
+      "block_reason_id",
+      "blocked_at",
+      "unblocked_at"
+    ],
+    "references": {
+      "blocker_user_account_id": "user_account",
+      "organisation_id": "organisation",
+      "block_reason_id": "lookup_value"
+    }
+  },
+  "account_status_history": {
+    "module": 4,
+    "columns": [
+      "id",
+      "user_account_id",
+      "previous_status_id",
+      "new_status_id",
+      "changed_by",
+      "changed_at",
+      "reason"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "previous_status_id": "lookup_value",
+      "new_status_id": "lookup_value",
+      "changed_by": "user_account"
+    }
+  },
+  "audit_log": {
+    "module": 4,
+    "columns": [
+      "id",
+      "actor_user_account_id",
+      "action_type_id",
+      "entity_name",
+      "entity_id",
+      "action_timestamp",
+      "ip_address",
+      "action_status_id",
+      "event_details"
+    ],
+    "references": {
+      "actor_user_account_id": "user_account",
+      "action_type_id": "lookup_value",
+      "action_status_id": "lookup_value"
+    }
+  },
+  "error_log": {
+    "module": 4,
+    "columns": [
+      "id",
+      "user_account_id",
+      "error_code",
+      "error_message",
+      "module_name",
+      "severity_id",
+      "occurred_at",
+      "correlation_id"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "severity_id": "lookup_value"
+    }
+  },
+  "organisation": {
+    "module": 5,
+    "columns": [
+      "id",
+      "organisation_type_id",
+      "organisation_name",
+      "legal_name",
+      "industry_id",
+      "website_url",
+      "description"
+    ],
+    "references": {
+      "organisation_type_id": "lookup_value",
+      "industry_id": "industry"
+    }
+  },
+  "organisation_location": {
+    "module": 5,
+    "columns": [
+      "id",
+      "organisation_id",
+      "location_name",
+      "address_line_1",
+      "address_line_2",
+      "city_id",
+      "country_id",
+      "postal_code",
+      "is_headquarters"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "city_id": "city",
+      "country_id": "country"
+    }
+  },
+  "organisation_identifier": {
+    "module": 5,
+    "columns": [
+      "id",
+      "organisation_id",
+      "country_id",
+      "identifier_type_id",
+      "identifier_value",
+      "is_primary"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "country_id": "country",
+      "identifier_type_id": "lookup_value"
+    }
+  },
+  "organisation_verification": {
+    "module": 5,
+    "columns": [
+      "id",
+      "organisation_id",
+      "organisation_identifier_id",
+      "verification_status_id",
+      "verification_provider",
+      "verification_reference",
+      "submitted_at",
+      "verified_at",
+      "rejection_reason"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "organisation_identifier_id": "organisation_identifier",
+      "verification_status_id": "lookup_value"
+    }
+  },
+  "organisation_account": {
+    "module": 5,
+    "columns": [
+      "id",
+      "organisation_id",
+      "account_status_id",
+      "account_name",
+      "activated_at",
+      "suspended_at",
+      "closed_at"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "account_status_id": "lookup_value"
+    }
+  },
+  "recruiter_mapping": {
+    "module": 5,
+    "columns": [
+      "id",
+      "organisation_id",
+      "user_account_id",
+      "assigned_by",
+      "assigned_at",
+      "revoked_at"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "user_account_id": "user_account",
+      "assigned_by": "user_account"
+    }
+  },
+  "organisation_relationship": {
+    "module": 5,
+    "columns": [
+      "id",
+      "parent_organisation_id",
+      "child_organisation_id",
+      "relationship_type_id",
+      "effective_from",
+      "effective_to"
+    ],
+    "references": {
+      "parent_organisation_id": "organisation",
+      "child_organisation_id": "organisation",
+      "relationship_type_id": "lookup_value"
+    }
+  },
+  "gig_worker_profile": {
+    "module": 6,
+    "columns": [
+      "id",
+      "user_account_id",
+      "full_name",
+      "professional_summary",
+      "city_id",
+      "country_id",
+      "experience_months",
+      "profile_status_id"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "city_id": "city",
+      "country_id": "country",
+      "profile_status_id": "lookup_value"
+    }
+  },
+  "gig_worker_service": {
+    "module": 6,
+    "columns": [
+      "id",
+      "gig_worker_profile_id",
+      "skill_id",
+      "service_description",
+      "experience_months",
+      "is_active"
+    ],
+    "references": {
+      "gig_worker_profile_id": "gig_worker_profile",
+      "skill_id": "skill"
+    }
+  },
+  "gig_worker_availability": {
+    "module": 6,
+    "columns": [
+      "id",
+      "gig_worker_profile_id",
+      "availability_type_id",
+      "available_from",
+      "available_until",
+      "recurring_day_id",
+      "start_time",
+      "end_time",
+      "timezone"
+    ],
+    "references": {
+      "gig_worker_profile_id": "gig_worker_profile",
+      "availability_type_id": "lookup_value",
+      "recurring_day_id": "lookup_value"
+    }
+  },
+  "gig_request": {
+    "module": 6,
+    "columns": [
+      "id",
+      "organisation_id",
+      "requested_by",
+      "gig_title",
+      "gig_description",
+      "city_id",
+      "work_type_id",
+      "start_date",
+      "end_date",
+      "pricing_type_id",
+      "fixed_price",
+      "rate_amount",
+      "currency_id",
+      "rate_unit_id",
+      "request_status_id",
+      "published_at"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "requested_by": "user_account",
+      "city_id": "city",
+      "work_type_id": "work_type",
+      "pricing_type_id": "lookup_value",
+      "currency_id": "currency",
+      "rate_unit_id": "lookup_value",
+      "request_status_id": "lookup_value"
+    }
+  },
+  "gig_request_skill": {
+    "module": 6,
+    "columns": [
+      "id",
+      "gig_request_id",
+      "skill_id",
+      "required_proficiency_level_id",
+      "is_mandatory"
+    ],
+    "references": {
+      "gig_request_id": "gig_request",
+      "skill_id": "skill",
+      "required_proficiency_level_id": "lookup_value"
+    }
+  },
+  "gig_application": {
+    "module": 6,
+    "columns": [
+      "id",
+      "gig_request_id",
+      "gig_worker_profile_id",
+      "application_status_id",
+      "applied_at",
+      "requester_decision_by",
+      "decision_at",
+      "rejection_reason"
+    ],
+    "references": {
+      "gig_request_id": "gig_request",
+      "gig_worker_profile_id": "gig_worker_profile",
+      "application_status_id": "lookup_value",
+      "requester_decision_by": "user_account"
+    }
+  },
+  "gig_assignment": {
+    "module": 6,
+    "columns": [
+      "id",
+      "gig_application_id",
+      "external_system_id",
+      "external_handoff_reference",
+      "assignment_status_id",
+      "handoff_at",
+      "started_at",
+      "completed_at",
+      "last_reconciled_at"
+    ],
+    "references": {
+      "gig_application_id": "gig_application",
+      "assignment_status_id": "lookup_value"
+    }
+  },
+  "gig_worker_list": {
+    "module": 6,
+    "columns": [
+      "id",
+      "organisation_id",
+      "gig_worker_profile_id",
+      "list_type_id",
+      "added_by",
+      "added_at",
+      "removed_at"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "gig_worker_profile_id": "gig_worker_profile",
+      "list_type_id": "lookup_value",
+      "added_by": "user_account"
+    }
+  },
+  "gig_earning_reference": {
+    "module": 6,
+    "columns": [
+      "id",
+      "gig_assignment_id",
+      "external_system_id",
+      "external_earning_reference",
+      "earning_type_id",
+      "amount",
+      "currency_id",
+      "reported_at",
+      "source_updated_at"
+    ],
+    "references": {
+      "gig_assignment_id": "gig_assignment",
+      "earning_type_id": "lookup_value",
+      "currency_id": "currency"
+    }
+  },
+  "gig_rating": {
+    "module": 6,
+    "columns": [
+      "id",
+      "gig_assignment_id",
+      "gig_worker_profile_id",
+      "organisation_id",
+      "rated_by",
+      "rating_score",
+      "review_comment",
+      "rated_at"
+    ],
+    "references": {
+      "gig_assignment_id": "gig_assignment",
+      "gig_worker_profile_id": "gig_worker_profile",
+      "organisation_id": "organisation",
+      "rated_by": "user_account"
+    }
+  },
+  "licence": {
+    "module": 7,
+    "columns": [
+      "id",
+      "organisation_id",
+      "organisation_subscription_id",
+      "licence_code",
+      "max_users",
+      "max_devices_per_user",
+      "licence_status_id"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "organisation_subscription_id": "organisation_subscription",
+      "licence_status_id": "lookup_value"
+    }
+  },
+  "licence_seat": {
+    "module": 7,
+    "columns": [
+      "id",
+      "licence_id",
+      "user_account_id",
+      "assigned_by",
+      "assigned_at",
+      "revoked_at",
+      "seat_status_id"
+    ],
+    "references": {
+      "licence_id": "licence",
+      "user_account_id": "user_account",
+      "assigned_by": "user_account",
+      "seat_status_id": "lookup_value"
+    }
+  },
+  "registered_device": {
+    "module": 7,
+    "columns": [
+      "id",
+      "user_account_id",
+      "device_identifier_hash",
+      "device_name",
+      "device_type_id",
+      "operating_system",
+      "registered_at",
+      "last_seen_at",
+      "device_status_id"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "device_type_id": "lookup_value",
+      "device_status_id": "lookup_value"
+    }
+  },
+  "device_status_history": {
+    "module": 7,
+    "columns": [
+      "id",
+      "registered_device_id",
+      "previous_status_id",
+      "new_status_id",
+      "changed_by",
+      "changed_at",
+      "revocation_reason_id"
+    ],
+    "references": {
+      "registered_device_id": "registered_device",
+      "previous_status_id": "lookup_value",
+      "new_status_id": "lookup_value",
+      "changed_by": "user_account",
+      "revocation_reason_id": "lookup_value"
+    }
+  },
+  "sourcing_request": {
+    "module": 8,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "organisation_id",
+      "requested_by",
+      "sourcing_request_type_id",
+      "request_description",
+      "target_candidate_count",
+      "request_status_id",
+      "requested_at",
+      "due_date",
+      "closed_at"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "organisation_id": "organisation",
+      "requested_by": "user_account",
+      "sourcing_request_type_id": "lookup_value",
+      "request_status_id": "lookup_value"
+    }
+  },
+  "consultant_request": {
+    "module": 8,
+    "columns": [
+      "id",
+      "sourcing_request_id",
+      "consultant_user_account_id",
+      "requested_by",
+      "request_status_id",
+      "sent_at",
+      "responded_at",
+      "response_reason",
+      "accepted_at",
+      "declined_at"
+    ],
+    "references": {
+      "sourcing_request_id": "sourcing_request",
+      "consultant_user_account_id": "user_account",
+      "requested_by": "user_account",
+      "request_status_id": "lookup_value"
+    }
+  },
+  "outreach_batch": {
+    "module": 8,
+    "columns": [
+      "id",
+      "sourcing_request_id",
+      "created_by",
+      "batch_name",
+      "outreach_channel_id",
+      "batch_status_id",
+      "total_recipients",
+      "scheduled_at",
+      "started_at",
+      "completed_at"
+    ],
+    "references": {
+      "sourcing_request_id": "sourcing_request",
+      "created_by": "user_account",
+      "outreach_channel_id": "lookup_value",
+      "batch_status_id": "lookup_value"
+    }
+  },
+  "outreach_recipient": {
+    "module": 8,
+    "columns": [
+      "id",
+      "outreach_batch_id",
+      "candidate_profile_id",
+      "recipient_status_id",
+      "contacted_at",
+      "responded_at",
+      "response_type_id",
+      "response_notes"
+    ],
+    "references": {
+      "outreach_batch_id": "outreach_batch",
+      "candidate_profile_id": "candidate_profile",
+      "recipient_status_id": "lookup_value",
+      "response_type_id": "lookup_value"
+    }
+  },
+  "sourcing_request_shortlist": {
+    "module": 8,
+    "columns": [
+      "id",
+      "sourcing_request_id",
+      "candidate_shortlist_id",
+      "added_by",
+      "added_at"
+    ],
+    "references": {
+      "sourcing_request_id": "sourcing_request",
+      "candidate_shortlist_id": "candidate_shortlist",
+      "added_by": "user_account"
+    }
+  },
+  "subscription_plan": {
+    "module": 9,
+    "columns": [
+      "id",
+      "plan_name",
+      "plan_code",
+      "description",
+      "billing_cycle_id",
+      "base_price",
+      "currency_id",
+      "is_active"
+    ],
+    "references": {
+      "billing_cycle_id": "lookup_value",
+      "currency_id": "currency"
+    }
+  },
+  "plan_entitlement": {
+    "module": 9,
+    "columns": [
+      "id",
+      "subscription_plan_id",
+      "entitlement_type_id",
+      "entitlement_value",
+      "entitlement_limit"
+    ],
+    "references": {
+      "subscription_plan_id": "subscription_plan",
+      "entitlement_type_id": "lookup_value"
+    }
+  },
+  "organisation_subscription": {
+    "module": 9,
+    "columns": [
+      "id",
+      "organisation_id",
+      "subscription_plan_id",
+      "subscription_status_id",
+      "start_date",
+      "end_date",
+      "auto_renew",
+      "activated_at",
+      "cancelled_at"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "subscription_plan_id": "subscription_plan",
+      "subscription_status_id": "lookup_value"
+    }
+  },
+  "subscription_history": {
+    "module": 9,
+    "columns": [
+      "id",
+      "organisation_subscription_id",
+      "previous_status_id",
+      "new_status_id",
+      "changed_by",
+      "changed_at",
+      "reason"
+    ],
+    "references": {
+      "organisation_subscription_id": "organisation_subscription",
+      "previous_status_id": "lookup_value",
+      "new_status_id": "lookup_value",
+      "changed_by": "user_account"
+    }
+  },
+  "payment_order": {
+    "module": 9,
+    "columns": [
+      "id",
+      "organisation_id",
+      "organisation_subscription_id",
+      "order_reference",
+      "provider_reference",
+      "amount",
+      "currency_id",
+      "payment_status_id",
+      "created_at",
+      "completed_at"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "organisation_subscription_id": "organisation_subscription",
+      "currency_id": "currency",
+      "payment_status_id": "lookup_value"
+    }
+  },
+  "payment_transaction": {
+    "module": 9,
+    "columns": [
+      "id",
+      "payment_order_id",
+      "provider_transaction_reference",
+      "transaction_type_id",
+      "transaction_status_id",
+      "amount",
+      "currency_id",
+      "processed_at"
+    ],
+    "references": {
+      "payment_order_id": "payment_order",
+      "transaction_type_id": "lookup_value",
+      "transaction_status_id": "lookup_value",
+      "currency_id": "currency"
+    }
+  },
+  "invoice": {
+    "module": 9,
+    "columns": [
+      "id",
+      "organisation_id",
+      "organisation_subscription_id",
+      "payment_order_id",
+      "invoice_number",
+      "invoice_date",
+      "due_date",
+      "total_amount",
+      "currency_id",
+      "invoice_status_id"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "organisation_subscription_id": "organisation_subscription",
+      "payment_order_id": "payment_order",
+      "currency_id": "currency",
+      "invoice_status_id": "lookup_value"
+    }
+  },
+  "refund": {
+    "module": 9,
+    "columns": [
+      "id",
+      "payment_transaction_id",
+      "refund_reference",
+      "refund_amount",
+      "currency_id",
+      "refund_status_id",
+      "requested_by",
+      "requested_at",
+      "processed_at",
+      "reason"
+    ],
+    "references": {
+      "payment_transaction_id": "payment_transaction",
+      "currency_id": "currency",
+      "refund_status_id": "lookup_value",
+      "requested_by": "user_account"
+    }
+  },
+  "wallet": {
+    "module": 9,
+    "columns": [
+      "id",
+      "organisation_id",
+      "user_account_id",
+      "currency_id",
+      "current_balance",
+      "wallet_status_id"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "user_account_id": "user_account",
+      "currency_id": "currency",
+      "wallet_status_id": "lookup_value"
+    }
+  },
+  "wallet_ledger": {
+    "module": 9,
+    "columns": [
+      "id",
+      "wallet_id",
+      "transaction_type_id",
+      "reference_type",
+      "reference_id",
+      "amount",
+      "balance_after",
+      "description",
+      "transaction_timestamp"
+    ],
+    "references": {
+      "wallet_id": "wallet",
+      "transaction_type_id": "lookup_value"
+    }
+  },
+  "credit_consumption": {
+    "module": 9,
+    "columns": [
+      "id",
+      "wallet_id",
+      "service_type_id",
+      "reference_type",
+      "reference_id",
+      "credits_consumed",
+      "consumed_at",
+      "consumption_status_id"
+    ],
+    "references": {
+      "wallet_id": "wallet",
+      "service_type_id": "lookup_value",
+      "consumption_status_id": "lookup_value"
+    }
+  },
+  "profile_download_history": {
+    "module": 9,
+    "columns": [
+      "id",
+      "organisation_id",
+      "downloaded_by",
+      "candidate_profile_id",
+      "wallet_ledger_id",
+      "credits_consumed",
+      "downloaded_at"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "downloaded_by": "user_account",
+      "candidate_profile_id": "candidate_profile",
+      "wallet_ledger_id": "wallet_ledger"
+    }
+  },
+  "notification_preference": {
+    "module": 10,
+    "columns": [
+      "id",
+      "user_account_id",
+      "notification_type_id",
+      "channel_id",
+      "is_enabled"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "notification_type_id": "lookup_value",
+      "channel_id": "lookup_value"
+    }
+  },
+  "job_alert_preference": {
+    "module": 10,
+    "columns": [
+      "id",
+      "user_account_id",
+      "alert_name",
+      "job_role_id",
+      "city_id",
+      "employment_type_id",
+      "work_type_id",
+      "minimum_salary",
+      "maximum_salary",
+      "currency_id",
+      "frequency_id",
+      "is_active"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "job_role_id": "job_role",
+      "city_id": "city",
+      "employment_type_id": "employment_type",
+      "work_type_id": "work_type",
+      "currency_id": "currency",
+      "frequency_id": "lookup_value"
+    }
+  },
+  "notification": {
+    "module": 10,
+    "columns": [
+      "id",
+      "user_account_id",
+      "notification_type_id",
+      "notification_title",
+      "notification_reference",
+      "created_at",
+      "read_at"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "notification_type_id": "lookup_value"
+    }
+  },
+  "notification_delivery": {
+    "module": 10,
+    "columns": [
+      "id",
+      "notification_id",
+      "channel_id",
+      "provider_reference",
+      "delivery_status_id",
+      "attempted_at",
+      "delivered_at",
+      "failure_reason"
+    ],
+    "references": {
+      "notification_id": "notification",
+      "channel_id": "lookup_value",
+      "delivery_status_id": "lookup_value"
+    }
+  },
+  "user_language_preference": {
+    "module": 10,
+    "columns": [
+      "id",
+      "user_account_id",
+      "language_id",
+      "updated_at"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "language_id": "language"
+    }
+  },
+  "user_privacy_setting": {
+    "module": 10,
+    "columns": [
+      "id",
+      "user_account_id",
+      "privacy_setting_type_id",
+      "setting_value",
+      "updated_at"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "privacy_setting_type_id": "lookup_value"
+    }
+  },
+  "community_post": {
+    "module": 10,
+    "columns": [
+      "id",
+      "user_account_id",
+      "post_title",
+      "post_content",
+      "post_status_id",
+      "created_at",
+      "published_at"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "post_status_id": "lookup_value"
+    }
+  },
+  "community_reaction": {
+    "module": 10,
+    "columns": [
+      "id",
+      "community_post_id",
+      "user_account_id",
+      "reaction_type_id",
+      "reacted_at"
+    ],
+    "references": {
+      "community_post_id": "community_post",
+      "user_account_id": "user_account",
+      "reaction_type_id": "lookup_value"
+    }
+  },
+  "support_ticket": {
+    "module": 10,
+    "columns": [
+      "id",
+      "user_account_id",
+      "organisation_id",
+      "ticket_number",
+      "subject",
+      "description",
+      "priority_id",
+      "ticket_status_id",
+      "assigned_to",
+      "created_at",
+      "resolved_at"
+    ],
+    "references": {
+      "user_account_id": "user_account",
+      "organisation_id": "organisation",
+      "priority_id": "lookup_value",
+      "ticket_status_id": "lookup_value",
+      "assigned_to": "user_account"
+    }
+  },
+  "support_ticket_history": {
+    "module": 10,
+    "columns": [
+      "id",
+      "support_ticket_id",
+      "previous_status_id",
+      "new_status_id",
+      "changed_by",
+      "changed_at",
+      "remarks"
+    ],
+    "references": {
+      "support_ticket_id": "support_ticket",
+      "previous_status_id": "lookup_value",
+      "new_status_id": "lookup_value",
+      "changed_by": "user_account"
+    }
+  },
+  "faq": {
+    "module": 10,
+    "columns": [
+      "id",
+      "question",
+      "answer",
+      "language_id",
+      "category_id",
+      "is_published",
+      "created_by",
+      "updated_at"
+    ],
+    "references": {
+      "language_id": "language",
+      "category_id": "lookup_value",
+      "created_by": "user_account"
+    }
+  },
+  "referral_event": {
+    "module": 10,
+    "columns": [
+      "id",
+      "referrer_user_account_id",
+      "referred_user_account_id",
+      "referral_code",
+      "referral_status_id",
+      "referred_at",
+      "completed_at"
+    ],
+    "references": {
+      "referrer_user_account_id": "user_account",
+      "referred_user_account_id": "user_account",
+      "referral_status_id": "lookup_value"
+    }
+  },
+  "dim_date": {
+    "module": 11,
+    "columns": [
+      "id",
+      "full_date",
+      "day_number",
+      "month_number",
+      "month_name",
+      "quarter_number",
+      "year_number",
+      "week_number",
+      "is_weekend"
+    ],
+    "references": {}
+  },
+  "dim_candidate": {
+    "module": 11,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "qualification_level_id",
+      "city_id",
+      "experience_group",
+      "employment_status_id",
+      "effective_from",
+      "effective_to",
+      "is_current"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "qualification_level_id": "qualification_level",
+      "city_id": "city",
+      "employment_status_id": "lookup_value"
+    }
+  },
+  "dim_job": {
+    "module": 11,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "job_role_id",
+      "industry_id",
+      "employment_type_id",
+      "work_type_id",
+      "job_status_id",
+      "effective_from",
+      "effective_to",
+      "is_current"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "job_role_id": "job_role",
+      "industry_id": "industry",
+      "employment_type_id": "employment_type",
+      "work_type_id": "work_type",
+      "job_status_id": "lookup_value"
+    }
+  },
+  "dim_organisation": {
+    "module": 11,
+    "columns": [
+      "id",
+      "organisation_id",
+      "organisation_type_id",
+      "industry_id",
+      "country_id",
+      "city_id",
+      "effective_from",
+      "effective_to",
+      "is_current"
+    ],
+    "references": {
+      "organisation_id": "organisation",
+      "organisation_type_id": "lookup_value",
+      "industry_id": "industry",
+      "country_id": "country",
+      "city_id": "city"
+    }
+  },
+  "dim_location": {
+    "module": 11,
+    "columns": [
+      "id",
+      "city_id",
+      "state_id",
+      "country_id",
+      "location_name"
+    ],
+    "references": {
+      "city_id": "city",
+      "state_id": "state",
+      "country_id": "country"
+    }
+  },
+  "dim_subscription": {
+    "module": 11,
+    "columns": [
+      "id",
+      "subscription_plan_id",
+      "plan_name",
+      "billing_cycle_id",
+      "effective_from",
+      "effective_to",
+      "is_current"
+    ],
+    "references": {
+      "subscription_plan_id": "subscription_plan",
+      "billing_cycle_id": "lookup_value"
+    }
+  },
+  "fact_job_application": {
+    "module": 11,
+    "columns": [
+      "id",
+      "application_id",
+      "candidate_key",
+      "job_key",
+      "organisation_key",
+      "application_date_key",
+      "application_status_id",
+      "application_count"
+    ],
+    "references": {
+      "application_id": "job_application",
+      "candidate_key": "dim_candidate",
+      "job_key": "dim_job",
+      "organisation_key": "dim_organisation",
+      "application_date_key": "dim_date",
+      "application_status_id": "lookup_value"
+    }
+  },
+  "fact_hiring": {
+    "module": 11,
+    "columns": [
+      "id",
+      "application_id",
+      "candidate_key",
+      "job_key",
+      "organisation_key",
+      "joining_date_key",
+      "joining_count"
+    ],
+    "references": {
+      "application_id": "job_application",
+      "candidate_key": "dim_candidate",
+      "job_key": "dim_job",
+      "organisation_key": "dim_organisation",
+      "joining_date_key": "dim_date"
+    }
+  },
+  "fact_job_posting": {
+    "module": 11,
+    "columns": [
+      "id",
+      "job_requirement_id",
+      "organisation_key",
+      "job_key",
+      "posted_date_key",
+      "closed_date_key",
+      "vacancy_count"
+    ],
+    "references": {
+      "job_requirement_id": "job_requirement",
+      "organisation_key": "dim_organisation",
+      "job_key": "dim_job",
+      "posted_date_key": "dim_date",
+      "closed_date_key": "dim_date"
+    }
+  },
+  "fact_subscription_revenue": {
+    "module": 11,
+    "columns": [
+      "id",
+      "payment_transaction_id",
+      "organisation_key",
+      "subscription_key",
+      "transaction_date_key",
+      "amount",
+      "currency_id",
+      "transaction_count"
+    ],
+    "references": {
+      "payment_transaction_id": "payment_transaction",
+      "organisation_key": "dim_organisation",
+      "subscription_key": "dim_subscription",
+      "transaction_date_key": "dim_date",
+      "currency_id": "currency"
+    }
+  },
+  "fact_candidate_activity": {
+    "module": 11,
+    "columns": [
+      "id",
+      "candidate_profile_id",
+      "candidate_key",
+      "activity_date_key",
+      "activity_type_id",
+      "activity_count"
+    ],
+    "references": {
+      "candidate_profile_id": "candidate_profile",
+      "candidate_key": "dim_candidate",
+      "activity_date_key": "dim_date",
+      "activity_type_id": "lookup_value"
+    }
+  },
+  "fact_gig_activity": {
+    "module": 11,
+    "columns": [
+      "id",
+      "gig_assignment_id",
+      "organisation_key",
+      "activity_date_key",
+      "assignment_status_id",
+      "earning_amount",
+      "currency_id"
+    ],
+    "references": {
+      "gig_assignment_id": "gig_assignment",
+      "organisation_key": "dim_organisation",
+      "activity_date_key": "dim_date",
+      "assignment_status_id": "lookup_value",
+      "currency_id": "currency"
+    }
+  },
+  "aggregate_job_performance": {
+    "module": 11,
+    "columns": [
+      "id",
+      "job_key",
+      "organisation_key",
+      "date_key",
+      "application_count",
+      "shortlist_count",
+      "interview_count",
+      "offer_count",
+      "joining_count"
+    ],
+    "references": {
+      "job_key": "dim_job",
+      "organisation_key": "dim_organisation",
+      "date_key": "dim_date"
+    }
+  },
+  "aggregate_organisation_performance": {
+    "module": 11,
+    "columns": [
+      "id",
+      "organisation_key",
+      "date_key",
+      "job_count",
+      "application_count",
+      "hiring_count",
+      "revenue_amount"
+    ],
+    "references": {
+      "organisation_key": "dim_organisation",
+      "date_key": "dim_date"
+    }
+  },
+  "analytics_refresh_log": {
+    "module": 11,
+    "columns": [
+      "id",
+      "mart_name",
+      "refresh_started_at",
+      "refresh_completed_at",
+      "refresh_status_id",
+      "records_processed",
+      "error_message"
+    ],
+    "references": {
+      "refresh_status_id": "lookup_value"
+    }
+  }
+}

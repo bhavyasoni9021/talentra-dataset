@@ -1,0 +1,83 @@
+gender woman man nonbinary undisclosed
+employment_status fresher employed seeking student
+notice_period immediate days_15 days_30 days_60 days_90
+experience_level entry junior intermediate experienced expert
+grading_system percent cgpa
+education_status graduated pursuing incomplete
+proficiency_level beginner intermediate advanced expert
+salary_frequency annual monthly hourly daily
+assessment_type technical behavioural aptitude
+assessment_status completed pending incomplete
+enrolment_status completed enrolled in_progress
+activity_type profile_update resume_download login search
+action_type bookmark remove_bookmark verification access download payment block seat_grant login_failed blacklist handoff consent role_grant decision refund application status_change session_change posting outreach
+referral_status pending completed accepted declined
+job_category professional general_staffing permanent apprenticeship campus managed_remote
+job_status draft published paused closed expired
+position_status open filled reserved closed
+question_type single_choice yes_no text numeric
+application_source search referral direct campus
+application_status applied shortlisted interviewed offered joined rejected
+shortlist_status active advanced removed
+interview_type phone video on_site
+interview_status completed scheduled cancelled rescheduled
+recommendation_id advance hold decline
+offer_status pending accepted declined expired
+joining_status joined no_show
+rejection_reason skills availability experience position_filled offer_declined offer_expired
+account_status active inactive suspended locked pending_verification
+verification_type email mobile identity
+verification_status pending verified rejected expired
+consent_type terms privacy marketing
+session_status active expired revoked ended
+login_status success failed
+failure_reason invalid_credentials account_restricted device_limit other
+block_reason privacy unwanted_contact
+action_status success denied failed
+severity warning error critical
+organisation_type employer client
+identifier_type registration tax
+relationship_type subsidiary affiliate
+profile_status active inactive suspended unavailable
+availability_type once recurring
+recurring_day monday tuesday wednesday thursday friday saturday sunday
+pricing_type fixed rate
+rate_unit hour day
+request_status draft published open assigned completed cancelled expired pending accepted declined closed
+gig_application_status pending accepted rejected withdrawn
+assignment_status completed active assigned
+list_type favourite blacklist
+earning_type estimated total projected
+licence_status active inactive suspended expired revoked
+seat_status active revoked expired
+device_type laptop mobile tablet
+device_status active inactive revoked blocked
+revocation_reason replacement lost_device user_request
+sourcing_request_type targeted bulk
+outreach_channel email in_app sms
+batch_status completed failed scheduled
+recipient_status delivered responded failed pending
+response_type interested declined
+billing_cycle monthly quarterly annual
+entitlement_type seats devices downloads outreach postings
+subscription_status pending active expired cancelled suspended renewed
+payment_status initiated successful pending failed cancelled expired
+transaction_type capture recharge debit refund adjustment
+transaction_status successful pending failed cancelled expired
+invoice_status paid draft issued cancelled overdue
+refund_status successful pending failed
+wallet_status active suspended
+service_type download outreach posting profile_view
+consumption_status successful failed
+notification_type job_alert security application_update
+channel in_app email sms
+frequency daily weekly monthly
+delivery_status delivered failed pending bounced sent
+privacy_setting_type profile_visibility share_contact
+post_status published draft archived
+reaction_type like celebrate support
+priority low normal high urgent
+ticket_status open assigned resolved closed
+category account applications privacy payments profile jobs
+refresh_status completed failed
+record_state active legacy

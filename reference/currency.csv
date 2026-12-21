@@ -1,0 +1,10 @@
+id,currency_name,currency_code,symbol
+1,Rupee,INR,₹
+2,Dollar,USD,$
+3,Pound,GBP,£
+4,Dollar,CAD,C$
+5,Dollar,AUD,A$
+6,Euro,EUR,€
+7,Yen,JPY,¥
+8,Dirham,AED,د.إ
+9,Dollar,SGD,S$
