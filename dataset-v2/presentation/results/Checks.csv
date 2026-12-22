@@ -1,0 +1,9 @@
+test,passed
+Each offer appears once,True
+Every offer status counted,True
+Each acceptance reconciles to a join or a recorded withdrawal,True
+Confirmed starts match joining records,True
+One pending offer per open position in the queue,True
+Application and position refer to the same job,True
+Replacement offers involve different candidates,True
+All recorded offer dates precede the snapshot cutoff,True

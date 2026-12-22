@@ -1,0 +1,3 @@
+position_id,application_id,candidate_profile_id,offer_date,offer_state,close_reason,closed,joining_date,expiry_date
+68,4800012,150012,2026-03-18,accepted,withdrawn_after_acceptance,2026-04-03,,2026-03-26
+68,50012,50012,2026-12-01,pending,,,,2026-12-19

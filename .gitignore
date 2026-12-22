@@ -29,3 +29,15 @@ data/
 audit/
 audit-v1/
 rebuilt/
+
+# Local release backups, previous checkout and demo dependencies
+/.local/
+/GitHub-v2/
+.runtime/
+*.duckdb
+*.duckdb.wal
+**/regenerated/
+**/recheck/
+**/preview-export/
+**/job-export/
+**/csv/

@@ -1,0 +1,142 @@
+id,country_id,state_name,state_code
+1,1,Maharashtra,16
+2,1,Delhi,07
+3,1,Karnataka,19
+4,1,Telangana,40
+5,1,Gujarat,09
+6,1,Tamil Nadu,25
+7,1,West Bengal,28
+8,1,Rajasthan,24
+9,1,Uttar Pradesh,36
+10,1,Madhya Pradesh,35
+11,1,Andhra Pradesh,02
+12,1,Bihar,34
+13,1,Punjab,23
+14,1,Haryana,10
+15,1,Jharkhand,38
+16,1,Odisha,21
+17,1,Jammu and Kashmir,12
+18,1,Chhattisgarh,37
+19,1,Chandigarh,05
+20,1,Assam,03
+21,1,Kerala,13
+22,1,Puducherry,22
+23,1,Uttarakhand,39
+24,1,Tripura,26
+25,1,Mizoram,31
+26,1,Manipur,17
+27,1,Himachal Pradesh,11
+28,1,Meghalaya,18
+29,1,Nagaland,20
+30,1,Andaman and Nicobar,01
+31,1,Goa,33
+32,1,Sikkim,29
+33,1,Dadra and Nagar Haveli and Daman and Diu,52
+34,2,New York,NY
+35,2,California,CA
+36,2,Illinois,IL
+37,2,Texas,TX
+38,2,Arizona,AZ
+39,2,Pennsylvania,PA
+40,2,Florida,FL
+41,2,Ohio,OH
+42,2,North Carolina,NC
+43,2,Indiana,IN
+44,2,Washington,WA
+45,2,Colorado,CO
+46,2,District of Columbia,DC
+47,2,Tennessee,TN
+48,2,Oklahoma,OK
+49,2,Massachusetts,MA
+50,2,Oregon,OR
+51,2,Michigan,MI
+52,2,Nevada,NV
+53,2,Kentucky,KY
+54,2,Maryland,MD
+55,2,New Mexico,NM
+56,2,Wisconsin,WI
+57,2,Georgia,GA
+58,2,Nebraska,NE
+59,2,Missouri,MO
+60,2,Virginia,VA
+61,2,Minnesota,MN
+62,2,Kansas,KS
+63,2,Louisiana,LA
+64,2,Hawaii,HI
+65,2,Alaska,AK
+66,2,New Jersey,NJ
+67,2,Idaho,ID
+68,2,Utah,UT
+69,2,Alabama,AL
+70,2,Iowa,IA
+71,2,Arkansas,AR
+72,2,Rhode Island,RI
+73,2,South Dakota,SD
+74,2,Mississippi,MS
+75,3,England,ENG
+76,3,Scotland,SCT
+77,3,Wales,WLS
+78,3,Northern Ireland,NIR
+79,4,Ontario,08
+80,4,Quebec,10
+81,4,Alberta,01
+82,4,Manitoba,03
+83,4,British Columbia,02
+84,4,Nova Scotia,07
+85,4,Saskatchewan,11
+86,5,New South Wales,02
+87,5,Victoria,07
+88,5,Queensland,04
+89,5,Western Australia,08
+90,5,South Australia,05
+91,5,Australian Capital Territory,01
+92,5,Tasmania,06
+93,5,Northern Territory,03
+94,6,State of Berlin,16
+95,6,Hamburg,04
+96,6,Bavaria,02
+97,6,North Rhine-Westphalia,07
+98,6,Hesse,05
+99,6,Baden-Wurttemberg,01
+100,6,Saxony,13
+101,6,Bremen,03
+102,6,Lower Saxony,06
+103,6,Schleswig-Holstein,10
+104,6,Saxony-Anhalt,14
+105,6,Rheinland-Pfalz,08
+106,6,Thuringia,15
+107,7,Île-de-France,11
+108,7,Provence-Alpes-Côte d'Azur,93
+109,7,Auvergne-Rhône-Alpes,84
+110,7,Occitanie,76
+111,7,Pays de la Loire,52
+112,7,Grand Est,44
+113,7,New Aquitaine,75
+114,7,Normandy,28
+115,7,Hauts-de-France,32
+116,7,Brittany,53
+117,7,Bourgogne-Franche-Comté,27
+118,8,Tokyo,40
+119,8,Kanagawa,19
+120,8,Osaka,32
+121,8,Aichi,01
+122,8,Hokkaido,12
+123,8,Fukuoka,07
+124,8,Hyōgo,13
+125,8,Kyoto,22
+126,8,Saitama,34
+127,8,Hiroshima,11
+128,8,Miyagi,24
+129,8,Chiba,04
+130,8,Niigata,29
+131,8,Shizuoka,37
+132,8,Kumamoto,21
+133,8,Okayama,31
+134,8,Kagoshima,18
+135,8,Ibaraki,14
+136,9,Dubai,03
+137,9,Abu Dhabi,01
+138,9,Sharjah,06
+139,9,Ajman,02
+140,9,Ras Al Khaimah,05
+141,9,Fujairah,04

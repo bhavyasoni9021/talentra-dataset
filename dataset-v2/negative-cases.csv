@@ -1,0 +1,16 @@
+case_id,fixture,change_to_try,expected_outcome
+1,Duplicate application,Submit the same candidate and requirement again,Reject the second submission
+2,Unpublished job,Submit an application to requirement 100000,Refuse the application
+3,Wrong resume,Use a different candidate's resume version,Refuse the change
+4,Offer mismatch,Use a position from another requirement,Reject the offer
+5,Duplicate joining,Fill a position already occupied by a successful joining,Prevent double filling
+6,Overlapping gigs,Assign the same worker two projects with overlapping dates,Reject the conflicting time window
+7,Subscription overlap,Insert a second active subscription for an overlapping period,Reject the period
+8,Seat exhaustion,Allocate another seat after the user limit,Reject and audit
+9,Device limit,Attempt two concurrent logins at the device limit,Serialise the check and reject excess sessions
+10,Repeated payment,Replay an already processed provider transaction,Keep one transaction and one ledger posting
+11,Insufficient credit,Debit more than the balance,Roll back the entire operation
+12,Privacy block,Download a profile on behalf of a blocked organisation,Deny the download before any debit
+13,Closed sourcing,Send a consultant request for a job closed to consultants,Reject the request
+14,Wrong questionnaire,Submit an option from another question,Reject the answer
+15,Repeated gig handoff,Replay an existing external handoff reference,Do not create a duplicate assignment
