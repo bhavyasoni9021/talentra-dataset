@@ -1,0 +1,1326 @@
+check,observed,expected,result
+country schema,0,0,PASS
+country key,10,10,PASS
+country time order,0,0,PASS
+state schema,0,0,PASS
+state key,141,141,PASS
+state time order,0,0,PASS
+city schema,0,0,PASS
+city key,1177,1177,PASS
+city time order,0,0,PASS
+skill_category schema,0,0,PASS
+skill_category key,50,50,PASS
+skill_category time order,0,0,PASS
+skill schema,0,0,PASS
+skill key,400,400,PASS
+skill time order,0,0,PASS
+skill_alias schema,0,0,PASS
+skill_alias key,16,16,PASS
+skill_alias time order,0,0,PASS
+qualification_level schema,0,0,PASS
+qualification_level key,8,8,PASS
+qualification_level time order,0,0,PASS
+qualification schema,0,0,PASS
+qualification key,100,100,PASS
+qualification time order,0,0,PASS
+specialisation schema,0,0,PASS
+specialisation key,300,300,PASS
+specialisation time order,0,0,PASS
+qualification_specialisation schema,0,0,PASS
+qualification_specialisation key,600,600,PASS
+qualification_specialisation time order,0,0,PASS
+industry schema,0,0,PASS
+industry key,50,50,PASS
+industry time order,0,0,PASS
+job_role schema,0,0,PASS
+job_role key,500,500,PASS
+job_role time order,0,0,PASS
+industry_job_role schema,0,0,PASS
+industry_job_role key,500,500,PASS
+industry_job_role time order,0,0,PASS
+job_role_skill schema,0,0,PASS
+job_role_skill key,3000,3000,PASS
+job_role_skill time order,0,0,PASS
+employment_type schema,0,0,PASS
+employment_type key,7,7,PASS
+employment_type time order,0,0,PASS
+work_type schema,0,0,PASS
+work_type key,3,3,PASS
+work_type time order,0,0,PASS
+language schema,0,0,PASS
+language key,20,20,PASS
+language time order,0,0,PASS
+currency schema,0,0,PASS
+currency key,9,9,PASS
+currency time order,0,0,PASS
+ui_label schema,0,0,PASS
+ui_label key,346,346,PASS
+ui_label time order,0,0,PASS
+ui_translation schema,0,0,PASS
+ui_translation key,434,434,PASS
+ui_translation time order,0,0,PASS
+lookup_category schema,0,0,PASS
+lookup_category key,83,83,PASS
+lookup_category time order,0,0,PASS
+lookup_value schema,0,0,PASS
+lookup_value key,319,319,PASS
+lookup_value time order,0,0,PASS
+candidate_profile schema,0,0,PASS
+candidate_profile key,1000000,1000000,PASS
+candidate_profile time order,0,0,PASS
+candidate_contact schema,0,0,PASS
+candidate_contact key,1000000,1000000,PASS
+candidate_contact time order,0,0,PASS
+candidate_education schema,0,0,PASS
+candidate_education key,1537061,1537061,PASS
+candidate_education time order,0,0,PASS
+candidate_experience schema,0,0,PASS
+candidate_experience key,1083323,1083323,PASS
+candidate_experience time order,0,0,PASS
+candidate_skill schema,0,0,PASS
+candidate_skill key,4450000,4450000,PASS
+candidate_skill time order,0,0,PASS
+candidate_language schema,0,0,PASS
+candidate_language key,1700000,1700000,PASS
+candidate_language time order,0,0,PASS
+candidate_project schema,0,0,PASS
+candidate_project key,520000,520000,PASS
+candidate_project time order,0,0,PASS
+candidate_certification schema,0,0,PASS
+candidate_certification key,400000,400000,PASS
+candidate_certification time order,0,0,PASS
+candidate_salary schema,0,0,PASS
+candidate_salary key,700000,700000,PASS
+candidate_salary time order,0,0,PASS
+resume_template schema,0,0,PASS
+resume_template key,12,12,PASS
+resume_template time order,0,0,PASS
+resume_version schema,0,0,PASS
+resume_version key,1000000,1000000,PASS
+resume_version time order,0,0,PASS
+assessment schema,0,0,PASS
+assessment key,400,400,PASS
+assessment time order,0,0,PASS
+candidate_assessment schema,0,0,PASS
+candidate_assessment key,337500,337500,PASS
+candidate_assessment time order,0,0,PASS
+course schema,0,0,PASS
+course key,400,400,PASS
+course time order,0,0,PASS
+course_enrolment schema,0,0,PASS
+course_enrolment key,200000,200000,PASS
+course_enrolment time order,0,0,PASS
+profile_completion schema,0,0,PASS
+profile_completion key,1000000,1000000,PASS
+profile_completion time order,0,0,PASS
+profile_view schema,0,0,PASS
+profile_view key,2000000,2000000,PASS
+profile_view time order,0,0,PASS
+candidate_activity schema,0,0,PASS
+candidate_activity key,3000000,3000000,PASS
+candidate_activity time order,0,0,PASS
+candidate_bookmark_history schema,0,0,PASS
+candidate_bookmark_history key,250000,250000,PASS
+candidate_bookmark_history time order,0,0,PASS
+candidate_referral schema,0,0,PASS
+candidate_referral key,50000,50000,PASS
+candidate_referral time order,0,0,PASS
+job_requirement schema,0,0,PASS
+job_requirement key,100000,100000,PASS
+job_requirement time order,0,0,PASS
+job_location schema,0,0,PASS
+job_location key,110173,110173,PASS
+job_location time order,0,0,PASS
+job_skill schema,0,0,PASS
+job_skill key,400000,400000,PASS
+job_skill time order,0,0,PASS
+job_qualification schema,0,0,PASS
+job_qualification key,106667,106667,PASS
+job_qualification time order,0,0,PASS
+job_salary schema,0,0,PASS
+job_salary key,100000,100000,PASS
+job_salary time order,0,0,PASS
+job_position schema,0,0,PASS
+job_position key,475000,475000,PASS
+job_position time order,0,0,PASS
+job_status_history schema,0,0,PASS
+job_status_history key,225000,225000,PASS
+job_status_history time order,0,0,PASS
+job_questionnaire schema,0,0,PASS
+job_questionnaire key,20000,20000,PASS
+job_questionnaire time order,0,0,PASS
+questionnaire_question schema,0,0,PASS
+questionnaire_question key,60000,60000,PASS
+questionnaire_question time order,0,0,PASS
+question_option schema,0,0,PASS
+question_option key,100000,100000,PASS
+question_option time order,0,0,PASS
+job_application schema,0,0,PASS
+job_application key,5000000,5000000,PASS
+job_application time order,0,0,PASS
+application_answer schema,0,0,PASS
+application_answer key,4275000,4275000,PASS
+application_answer time order,0,0,PASS
+application_status_history schema,0,0,PASS
+application_status_history key,9200000,9200000,PASS
+application_status_history time order,0,0,PASS
+candidate_shortlist schema,0,0,PASS
+candidate_shortlist key,2180000,2180000,PASS
+candidate_shortlist time order,0,0,PASS
+interview schema,0,0,PASS
+interview key,1000000,1000000,PASS
+interview time order,0,0,PASS
+interview_feedback schema,0,0,PASS
+interview_feedback key,950000,950000,PASS
+interview_feedback time order,0,0,PASS
+job_offer schema,0,0,PASS
+job_offer key,350000,350000,PASS
+job_offer time order,0,0,PASS
+candidate_joining schema,0,0,PASS
+candidate_joining key,50000,50000,PASS
+candidate_joining time order,0,0,PASS
+application_rejection schema,0,0,PASS
+application_rejection key,700000,700000,PASS
+application_rejection time order,0,0,PASS
+job_search_history schema,0,0,PASS
+job_search_history key,2000000,2000000,PASS
+job_search_history time order,0,0,PASS
+saved_job schema,0,0,PASS
+saved_job key,500000,500000,PASS
+saved_job time order,0,0,PASS
+user_account schema,0,0,PASS
+user_account key,1067105,1067105,PASS
+user_account time order,0,0,PASS
+user_credential schema,0,0,PASS
+user_credential key,1067105,1067105,PASS
+user_credential time order,0,0,PASS
+access_role schema,0,0,PASS
+access_role key,9,9,PASS
+access_role time order,0,0,PASS
+permission schema,0,0,PASS
+permission key,55,55,PASS
+permission time order,0,0,PASS
+user_role schema,0,0,PASS
+user_role key,1212105,1212105,PASS
+user_role time order,0,0,PASS
+role_permission schema,0,0,PASS
+role_permission key,181,181,PASS
+role_permission time order,0,0,PASS
+identity_verification schema,0,0,PASS
+identity_verification key,400000,400000,PASS
+identity_verification time order,0,0,PASS
+consent_record schema,0,0,PASS
+consent_record key,2000000,2000000,PASS
+consent_record time order,0,0,PASS
+identity_session schema,0,0,PASS
+identity_session key,2550000,2550000,PASS
+identity_session time order,0,0,PASS
+login_history schema,0,0,PASS
+login_history key,3000000,3000000,PASS
+login_history time order,0,0,PASS
+password_reset schema,0,0,PASS
+password_reset key,50000,50000,PASS
+password_reset time order,0,0,PASS
+user_block schema,0,0,PASS
+user_block key,20000,20000,PASS
+user_block time order,0,0,PASS
+organisation_block schema,0,0,PASS
+organisation_block key,10000,10000,PASS
+organisation_block time order,0,0,PASS
+account_status_history schema,0,0,PASS
+account_status_history key,1067105,1067105,PASS
+account_status_history time order,0,0,PASS
+audit_log schema,0,0,PASS
+audit_log key,11164106,11164106,PASS
+audit_log time order,0,0,PASS
+error_log schema,0,0,PASS
+error_log key,10000,10000,PASS
+error_log time order,0,0,PASS
+organisation schema,0,0,PASS
+organisation key,50000,50000,PASS
+organisation time order,0,0,PASS
+organisation_location schema,0,0,PASS
+organisation_location key,75000,75000,PASS
+organisation_location time order,0,0,PASS
+organisation_identifier schema,0,0,PASS
+organisation_identifier key,65000,65000,PASS
+organisation_identifier time order,0,0,PASS
+organisation_verification schema,0,0,PASS
+organisation_verification key,65000,65000,PASS
+organisation_verification time order,0,0,PASS
+organisation_account schema,0,0,PASS
+organisation_account key,50000,50000,PASS
+organisation_account time order,0,0,PASS
+recruiter_mapping schema,0,0,PASS
+recruiter_mapping key,100000,100000,PASS
+recruiter_mapping time order,0,0,PASS
+organisation_relationship schema,0,0,PASS
+organisation_relationship key,10000,10000,PASS
+organisation_relationship time order,0,0,PASS
+gig_worker_profile schema,0,0,PASS
+gig_worker_profile key,100000,100000,PASS
+gig_worker_profile time order,0,0,PASS
+gig_worker_service schema,0,0,PASS
+gig_worker_service key,300000,300000,PASS
+gig_worker_service time order,0,0,PASS
+gig_worker_availability schema,0,0,PASS
+gig_worker_availability key,200000,200000,PASS
+gig_worker_availability time order,0,0,PASS
+gig_request schema,0,0,PASS
+gig_request key,100000,100000,PASS
+gig_request time order,0,0,PASS
+gig_request_skill schema,0,0,PASS
+gig_request_skill key,200000,200000,PASS
+gig_request_skill time order,0,0,PASS
+gig_application schema,0,0,PASS
+gig_application key,270000,270000,PASS
+gig_application time order,0,0,PASS
+gig_assignment schema,0,0,PASS
+gig_assignment key,80000,80000,PASS
+gig_assignment time order,0,0,PASS
+gig_worker_list schema,0,0,PASS
+gig_worker_list key,50000,50000,PASS
+gig_worker_list time order,0,0,PASS
+gig_earning_reference schema,0,0,PASS
+gig_earning_reference key,160000,160000,PASS
+gig_earning_reference time order,0,0,PASS
+gig_rating schema,0,0,PASS
+gig_rating key,70000,70000,PASS
+gig_rating time order,0,0,PASS
+licence schema,0,0,PASS
+licence key,54000,54000,PASS
+licence time order,0,0,PASS
+licence_seat schema,0,0,PASS
+licence_seat key,300000,300000,PASS
+licence_seat time order,0,0,PASS
+registered_device schema,0,0,PASS
+registered_device key,1000000,1000000,PASS
+registered_device time order,0,0,PASS
+device_status_history schema,0,0,PASS
+device_status_history key,50000,50000,PASS
+device_status_history time order,0,0,PASS
+sourcing_request schema,0,0,PASS
+sourcing_request key,30000,30000,PASS
+sourcing_request time order,0,0,PASS
+consultant_request schema,0,0,PASS
+consultant_request key,60000,60000,PASS
+consultant_request time order,0,0,PASS
+outreach_batch schema,0,0,PASS
+outreach_batch key,30000,30000,PASS
+outreach_batch time order,0,0,PASS
+outreach_recipient schema,0,0,PASS
+outreach_recipient key,300000,300000,PASS
+outreach_recipient time order,0,0,PASS
+sourcing_request_shortlist schema,0,0,PASS
+sourcing_request_shortlist key,170000,170000,PASS
+sourcing_request_shortlist time order,0,0,PASS
+subscription_plan schema,0,0,PASS
+subscription_plan key,14,14,PASS
+subscription_plan time order,0,0,PASS
+plan_entitlement schema,0,0,PASS
+plan_entitlement key,70,70,PASS
+plan_entitlement time order,0,0,PASS
+organisation_subscription schema,0,0,PASS
+organisation_subscription key,54000,54000,PASS
+organisation_subscription time order,0,0,PASS
+subscription_history schema,0,0,PASS
+subscription_history key,109000,109000,PASS
+subscription_history time order,0,0,PASS
+payment_order schema,0,0,PASS
+payment_order key,262000,262000,PASS
+payment_order time order,0,0,PASS
+payment_transaction schema,0,0,PASS
+payment_transaction key,262000,262000,PASS
+payment_transaction time order,0,0,PASS
+invoice schema,0,0,PASS
+invoice key,52000,52000,PASS
+invoice time order,0,0,PASS
+refund schema,0,0,PASS
+refund key,5000,5000,PASS
+refund time order,0,0,PASS
+wallet schema,0,0,PASS
+wallet key,50000,50000,PASS
+wallet time order,0,0,PASS
+wallet_ledger schema,0,0,PASS
+wallet_ledger key,530000,530000,PASS
+wallet_ledger time order,0,0,PASS
+credit_consumption schema,0,0,PASS
+credit_consumption key,330000,330000,PASS
+credit_consumption time order,0,0,PASS
+profile_download_history schema,0,0,PASS
+profile_download_history key,300000,300000,PASS
+profile_download_history time order,0,0,PASS
+notification_preference schema,0,0,PASS
+notification_preference key,1000000,1000000,PASS
+notification_preference time order,0,0,PASS
+job_alert_preference schema,0,0,PASS
+job_alert_preference key,200000,200000,PASS
+job_alert_preference time order,0,0,PASS
+notification schema,0,0,PASS
+notification key,1000000,1000000,PASS
+notification time order,0,0,PASS
+notification_delivery schema,0,0,PASS
+notification_delivery key,1500000,1500000,PASS
+notification_delivery time order,0,0,PASS
+user_language_preference schema,0,0,PASS
+user_language_preference key,1000000,1000000,PASS
+user_language_preference time order,0,0,PASS
+user_privacy_setting schema,0,0,PASS
+user_privacy_setting key,1000000,1000000,PASS
+user_privacy_setting time order,0,0,PASS
+community_post schema,0,0,PASS
+community_post key,60000,60000,PASS
+community_post time order,0,0,PASS
+community_reaction schema,0,0,PASS
+community_reaction key,240000,240000,PASS
+community_reaction time order,0,0,PASS
+support_ticket schema,0,0,PASS
+support_ticket key,25000,25000,PASS
+support_ticket time order,0,0,PASS
+support_ticket_history schema,0,0,PASS
+support_ticket_history key,70000,70000,PASS
+support_ticket_history time order,0,0,PASS
+faq schema,0,0,PASS
+faq key,692,692,PASS
+faq time order,0,0,PASS
+referral_event schema,0,0,PASS
+referral_event key,50000,50000,PASS
+referral_event time order,0,0,PASS
+dim_date schema,0,0,PASS
+dim_date key,5478,5478,PASS
+dim_date time order,0,0,PASS
+dim_candidate schema,0,0,PASS
+dim_candidate key,1000000,1000000,PASS
+dim_candidate time order,0,0,PASS
+dim_job schema,0,0,PASS
+dim_job key,100000,100000,PASS
+dim_job time order,0,0,PASS
+dim_organisation schema,0,0,PASS
+dim_organisation key,50000,50000,PASS
+dim_organisation time order,0,0,PASS
+dim_location schema,0,0,PASS
+dim_location key,1177,1177,PASS
+dim_location time order,0,0,PASS
+dim_subscription schema,0,0,PASS
+dim_subscription key,14,14,PASS
+dim_subscription time order,0,0,PASS
+fact_job_application schema,0,0,PASS
+fact_job_application key,5000000,5000000,PASS
+fact_job_application time order,0,0,PASS
+fact_hiring schema,0,0,PASS
+fact_hiring key,50000,50000,PASS
+fact_hiring time order,0,0,PASS
+fact_job_posting schema,0,0,PASS
+fact_job_posting key,90000,90000,PASS
+fact_job_posting time order,0,0,PASS
+fact_subscription_revenue schema,0,0,PASS
+fact_subscription_revenue key,52000,52000,PASS
+fact_subscription_revenue time order,0,0,PASS
+fact_candidate_activity schema,0,0,PASS
+fact_candidate_activity key,3000000,3000000,PASS
+fact_candidate_activity time order,0,0,PASS
+fact_gig_activity schema,0,0,PASS
+fact_gig_activity key,80000,80000,PASS
+fact_gig_activity time order,0,0,PASS
+aggregate_job_performance schema,0,0,PASS
+aggregate_job_performance key,3610688,3610688,PASS
+aggregate_job_performance time order,0,0,PASS
+aggregate_organisation_performance schema,0,0,PASS
+aggregate_organisation_performance key,3476382,3476382,PASS
+aggregate_organisation_performance time order,0,0,PASS
+analytics_refresh_log schema,0,0,PASS
+analytics_refresh_log key,1000,1000,PASS
+analytics_refresh_log time order,0,0,PASS
+country.created_by -> user_account,0,0,PASS
+country.updated_by -> user_account,0,0,PASS
+state.country_id -> country,0,0,PASS
+state.created_by -> user_account,0,0,PASS
+state.updated_by -> user_account,0,0,PASS
+city.state_id -> state,0,0,PASS
+city.country_id -> country,0,0,PASS
+city.created_by -> user_account,0,0,PASS
+city.updated_by -> user_account,0,0,PASS
+skill_category.created_by -> user_account,0,0,PASS
+skill_category.updated_by -> user_account,0,0,PASS
+skill.skill_category_id -> skill_category,0,0,PASS
+skill.created_by -> user_account,0,0,PASS
+skill.updated_by -> user_account,0,0,PASS
+skill_alias.skill_id -> skill,0,0,PASS
+skill_alias.created_by -> user_account,0,0,PASS
+skill_alias.updated_by -> user_account,0,0,PASS
+qualification_level.ui_label_id -> ui_label,0,0,PASS
+qualification_level.created_by -> user_account,0,0,PASS
+qualification_level.updated_by -> user_account,0,0,PASS
+qualification.qualification_level_id -> qualification_level,0,0,PASS
+qualification.created_by -> user_account,0,0,PASS
+qualification.updated_by -> user_account,0,0,PASS
+specialisation.created_by -> user_account,0,0,PASS
+specialisation.updated_by -> user_account,0,0,PASS
+qualification_specialisation.qualification_id -> qualification,0,0,PASS
+qualification_specialisation.specialisation_id -> specialisation,0,0,PASS
+qualification_specialisation.created_by -> user_account,0,0,PASS
+qualification_specialisation.updated_by -> user_account,0,0,PASS
+industry.created_by -> user_account,0,0,PASS
+industry.updated_by -> user_account,0,0,PASS
+job_role.created_by -> user_account,0,0,PASS
+job_role.updated_by -> user_account,0,0,PASS
+industry_job_role.industry_id -> industry,0,0,PASS
+industry_job_role.job_role_id -> job_role,0,0,PASS
+industry_job_role.created_by -> user_account,0,0,PASS
+industry_job_role.updated_by -> user_account,0,0,PASS
+job_role_skill.job_role_id -> job_role,0,0,PASS
+job_role_skill.skill_id -> skill,0,0,PASS
+job_role_skill.created_by -> user_account,0,0,PASS
+job_role_skill.updated_by -> user_account,0,0,PASS
+employment_type.ui_label_id -> ui_label,0,0,PASS
+employment_type.created_by -> user_account,0,0,PASS
+employment_type.updated_by -> user_account,0,0,PASS
+work_type.ui_label_id -> ui_label,0,0,PASS
+work_type.created_by -> user_account,0,0,PASS
+work_type.updated_by -> user_account,0,0,PASS
+language.created_by -> user_account,0,0,PASS
+language.updated_by -> user_account,0,0,PASS
+currency.created_by -> user_account,0,0,PASS
+currency.updated_by -> user_account,0,0,PASS
+ui_label.created_by -> user_account,0,0,PASS
+ui_label.updated_by -> user_account,0,0,PASS
+ui_translation.ui_label_id -> ui_label,0,0,PASS
+ui_translation.language_id -> language,0,0,PASS
+ui_translation.created_by -> user_account,0,0,PASS
+ui_translation.updated_by -> user_account,0,0,PASS
+lookup_category.created_by -> user_account,0,0,PASS
+lookup_category.updated_by -> user_account,0,0,PASS
+lookup_value.lookup_category_id -> lookup_category,0,0,PASS
+lookup_value.ui_label_id -> ui_label,0,0,PASS
+lookup_value.created_by -> user_account,0,0,PASS
+lookup_value.updated_by -> user_account,0,0,PASS
+candidate_profile.user_account_id -> user_account,0,0,PASS
+candidate_profile.gender_id -> lookup_value,0,0,PASS
+candidate_profile.city_id -> city,0,0,PASS
+candidate_profile.employment_status_id -> lookup_value,0,0,PASS
+candidate_profile.notice_period_id -> lookup_value,0,0,PASS
+candidate_profile.created_by -> user_account,0,0,PASS
+candidate_profile.updated_by -> user_account,0,0,PASS
+candidate_contact.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_contact.country_id -> country,0,0,PASS
+candidate_contact.created_by -> user_account,0,0,PASS
+candidate_contact.updated_by -> user_account,0,0,PASS
+candidate_education.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_education.qualification_id -> qualification,0,0,PASS
+candidate_education.specialisation_id -> specialisation,0,0,PASS
+candidate_education.grading_system_id -> lookup_value,0,0,PASS
+candidate_education.education_status_id -> lookup_value,0,0,PASS
+candidate_education.created_by -> user_account,0,0,PASS
+candidate_education.updated_by -> user_account,0,0,PASS
+candidate_experience.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_experience.job_role_id -> job_role,0,0,PASS
+candidate_experience.employment_type_id -> employment_type,0,0,PASS
+candidate_experience.industry_id -> industry,0,0,PASS
+candidate_experience.city_id -> city,0,0,PASS
+candidate_experience.created_by -> user_account,0,0,PASS
+candidate_experience.updated_by -> user_account,0,0,PASS
+candidate_skill.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_skill.skill_id -> skill,0,0,PASS
+candidate_skill.proficiency_level_id -> lookup_value,0,0,PASS
+candidate_skill.created_by -> user_account,0,0,PASS
+candidate_skill.updated_by -> user_account,0,0,PASS
+candidate_language.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_language.language_id -> language,0,0,PASS
+candidate_language.proficiency_level_id -> lookup_value,0,0,PASS
+candidate_language.created_by -> user_account,0,0,PASS
+candidate_language.updated_by -> user_account,0,0,PASS
+candidate_project.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_project.created_by -> user_account,0,0,PASS
+candidate_project.updated_by -> user_account,0,0,PASS
+candidate_certification.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_certification.created_by -> user_account,0,0,PASS
+candidate_certification.updated_by -> user_account,0,0,PASS
+candidate_salary.current_currency_code -> currency,0,0,PASS
+candidate_salary.expected_currency_code -> currency,0,0,PASS
+candidate_salary.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_salary.salary_frequency_id -> lookup_value,0,0,PASS
+candidate_salary.created_by -> user_account,0,0,PASS
+candidate_salary.updated_by -> user_account,0,0,PASS
+resume_template.created_by -> user_account,0,0,PASS
+resume_template.updated_by -> user_account,0,0,PASS
+resume_version.candidate_profile_id -> candidate_profile,0,0,PASS
+resume_version.resume_template_id -> resume_template,0,0,PASS
+resume_version.language_id -> language,0,0,PASS
+resume_version.created_by -> user_account,0,0,PASS
+resume_version.updated_by -> user_account,0,0,PASS
+assessment.assessment_type_id -> lookup_value,0,0,PASS
+assessment.created_by -> user_account,0,0,PASS
+assessment.updated_by -> user_account,0,0,PASS
+candidate_assessment.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_assessment.assessment_id -> assessment,0,0,PASS
+candidate_assessment.assessment_status_id -> lookup_value,0,0,PASS
+candidate_assessment.created_by -> user_account,0,0,PASS
+candidate_assessment.updated_by -> user_account,0,0,PASS
+course.created_by -> user_account,0,0,PASS
+course.updated_by -> user_account,0,0,PASS
+course_enrolment.candidate_profile_id -> candidate_profile,0,0,PASS
+course_enrolment.course_id -> course,0,0,PASS
+course_enrolment.enrolment_status_id -> lookup_value,0,0,PASS
+course_enrolment.created_by -> user_account,0,0,PASS
+course_enrolment.updated_by -> user_account,0,0,PASS
+profile_completion.candidate_profile_id -> candidate_profile,0,0,PASS
+profile_completion.created_by -> user_account,0,0,PASS
+profile_completion.updated_by -> user_account,0,0,PASS
+profile_view.candidate_profile_id -> candidate_profile,0,0,PASS
+profile_view.viewer_user_account_id -> user_account,0,0,PASS
+profile_view.organisation_id -> organisation,0,0,PASS
+profile_view.wallet_ledger_id -> wallet_ledger,0,0,PASS
+profile_view.created_by -> user_account,0,0,PASS
+profile_view.updated_by -> user_account,0,0,PASS
+candidate_activity.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_activity.activity_type_id -> lookup_value,0,0,PASS
+candidate_activity.created_by -> user_account,0,0,PASS
+candidate_activity.updated_by -> user_account,0,0,PASS
+candidate_bookmark_history.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_bookmark_history.user_account_id -> user_account,0,0,PASS
+candidate_bookmark_history.organisation_id -> organisation,0,0,PASS
+candidate_bookmark_history.action_type_id -> lookup_value,0,0,PASS
+candidate_bookmark_history.created_by -> user_account,0,0,PASS
+candidate_bookmark_history.updated_by -> user_account,0,0,PASS
+candidate_referral.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_referral.referrer_user_account_id -> user_account,0,0,PASS
+candidate_referral.job_requirement_id -> job_requirement,0,0,PASS
+candidate_referral.referral_status_id -> lookup_value,0,0,PASS
+candidate_referral.created_by -> user_account,0,0,PASS
+candidate_referral.updated_by -> user_account,0,0,PASS
+job_requirement.organisation_id -> organisation,0,0,PASS
+job_requirement.posted_by -> user_account,0,0,PASS
+job_requirement.job_role_id -> job_role,0,0,PASS
+job_requirement.industry_id -> industry,0,0,PASS
+job_requirement.job_category_id -> lookup_value,0,0,PASS
+job_requirement.employment_type_id -> employment_type,0,0,PASS
+job_requirement.work_type_id -> work_type,0,0,PASS
+job_requirement.language_id -> language,0,0,PASS
+job_requirement.job_status_id -> lookup_value,0,0,PASS
+job_requirement.created_by -> user_account,0,0,PASS
+job_requirement.updated_by -> user_account,0,0,PASS
+job_location.job_requirement_id -> job_requirement,0,0,PASS
+job_location.city_id -> city,0,0,PASS
+job_location.created_by -> user_account,0,0,PASS
+job_location.updated_by -> user_account,0,0,PASS
+job_skill.job_requirement_id -> job_requirement,0,0,PASS
+job_skill.skill_id -> skill,0,0,PASS
+job_skill.proficiency_level_id -> lookup_value,0,0,PASS
+job_skill.created_by -> user_account,0,0,PASS
+job_skill.updated_by -> user_account,0,0,PASS
+job_qualification.job_requirement_id -> job_requirement,0,0,PASS
+job_qualification.qualification_id -> qualification,0,0,PASS
+job_qualification.specialisation_id -> specialisation,0,0,PASS
+job_qualification.created_by -> user_account,0,0,PASS
+job_qualification.updated_by -> user_account,0,0,PASS
+job_salary.currency_code -> currency,0,0,PASS
+job_salary.job_requirement_id -> job_requirement,0,0,PASS
+job_salary.salary_frequency_id -> lookup_value,0,0,PASS
+job_salary.created_by -> user_account,0,0,PASS
+job_salary.updated_by -> user_account,0,0,PASS
+job_position.job_requirement_id -> job_requirement,0,0,PASS
+job_position.position_status_id -> lookup_value,0,0,PASS
+job_position.created_by -> user_account,0,0,PASS
+job_position.updated_by -> user_account,0,0,PASS
+job_status_history.job_requirement_id -> job_requirement,0,0,PASS
+job_status_history.previous_status_id -> lookup_value,0,0,PASS
+job_status_history.new_status_id -> lookup_value,0,0,PASS
+job_status_history.changed_by -> user_account,0,0,PASS
+job_status_history.created_by -> user_account,0,0,PASS
+job_status_history.updated_by -> user_account,0,0,PASS
+job_questionnaire.job_requirement_id -> job_requirement,0,0,PASS
+job_questionnaire.created_by -> user_account,0,0,PASS
+job_questionnaire.updated_by -> user_account,0,0,PASS
+questionnaire_question.job_questionnaire_id -> job_questionnaire,0,0,PASS
+questionnaire_question.question_type_id -> lookup_value,0,0,PASS
+questionnaire_question.created_by -> user_account,0,0,PASS
+questionnaire_question.updated_by -> user_account,0,0,PASS
+question_option.questionnaire_question_id -> questionnaire_question,0,0,PASS
+question_option.created_by -> user_account,0,0,PASS
+question_option.updated_by -> user_account,0,0,PASS
+job_application.resume_version_id -> resume_version,0,0,PASS
+job_application.job_requirement_id -> job_requirement,0,0,PASS
+job_application.candidate_profile_id -> candidate_profile,0,0,PASS
+job_application.application_source_id -> lookup_value,0,0,PASS
+job_application.application_status_id -> lookup_value,0,0,PASS
+job_application.created_by -> user_account,0,0,PASS
+job_application.updated_by -> user_account,0,0,PASS
+application_answer.job_application_id -> job_application,0,0,PASS
+application_answer.questionnaire_question_id -> questionnaire_question,0,0,PASS
+application_answer.question_option_id -> question_option,0,0,PASS
+application_answer.created_by -> user_account,0,0,PASS
+application_answer.updated_by -> user_account,0,0,PASS
+application_status_history.job_application_id -> job_application,0,0,PASS
+application_status_history.previous_status_id -> lookup_value,0,0,PASS
+application_status_history.new_status_id -> lookup_value,0,0,PASS
+application_status_history.changed_by -> user_account,0,0,PASS
+application_status_history.created_by -> user_account,0,0,PASS
+application_status_history.updated_by -> user_account,0,0,PASS
+candidate_shortlist.job_requirement_id -> job_requirement,0,0,PASS
+candidate_shortlist.candidate_profile_id -> candidate_profile,0,0,PASS
+candidate_shortlist.job_application_id -> job_application,0,0,PASS
+candidate_shortlist.shortlisted_by -> user_account,0,0,PASS
+candidate_shortlist.shortlist_status_id -> lookup_value,0,0,PASS
+candidate_shortlist.created_by -> user_account,0,0,PASS
+candidate_shortlist.updated_by -> user_account,0,0,PASS
+interview.job_application_id -> job_application,0,0,PASS
+interview.interviewer_user_account_id -> user_account,0,0,PASS
+interview.interview_type_id -> lookup_value,0,0,PASS
+interview.interview_status_id -> lookup_value,0,0,PASS
+interview.created_by -> user_account,0,0,PASS
+interview.updated_by -> user_account,0,0,PASS
+interview_feedback.interview_id -> interview,0,0,PASS
+interview_feedback.evaluator_user_account_id -> user_account,0,0,PASS
+interview_feedback.recommendation_id -> lookup_value,0,0,PASS
+interview_feedback.created_by -> user_account,0,0,PASS
+interview_feedback.updated_by -> user_account,0,0,PASS
+job_offer.currency_code -> currency,0,0,PASS
+job_offer.job_application_id -> job_application,0,0,PASS
+job_offer.job_position_id -> job_position,0,0,PASS
+job_offer.salary_frequency_id -> lookup_value,0,0,PASS
+job_offer.offer_status_id -> lookup_value,0,0,PASS
+job_offer.created_by -> user_account,0,0,PASS
+job_offer.updated_by -> user_account,0,0,PASS
+candidate_joining.job_offer_id -> job_offer,0,0,PASS
+candidate_joining.job_position_id -> job_position,0,0,PASS
+candidate_joining.joining_status_id -> lookup_value,0,0,PASS
+candidate_joining.created_by -> user_account,0,0,PASS
+candidate_joining.updated_by -> user_account,0,0,PASS
+application_rejection.job_application_id -> job_application,0,0,PASS
+application_rejection.rejection_reason_id -> lookup_value,0,0,PASS
+application_rejection.rejected_by -> user_account,0,0,PASS
+application_rejection.created_by -> user_account,0,0,PASS
+application_rejection.updated_by -> user_account,0,0,PASS
+job_search_history.candidate_profile_id -> candidate_profile,0,0,PASS
+job_search_history.city_id -> city,0,0,PASS
+job_search_history.job_role_id -> job_role,0,0,PASS
+job_search_history.employment_type_id -> employment_type,0,0,PASS
+job_search_history.work_type_id -> work_type,0,0,PASS
+job_search_history.created_by -> user_account,0,0,PASS
+job_search_history.updated_by -> user_account,0,0,PASS
+saved_job.candidate_profile_id -> candidate_profile,0,0,PASS
+saved_job.job_requirement_id -> job_requirement,0,0,PASS
+saved_job.created_by -> user_account,0,0,PASS
+saved_job.updated_by -> user_account,0,0,PASS
+user_account.country_id -> country,0,0,PASS
+user_account.account_status_id -> lookup_value,0,0,PASS
+user_account.created_by -> user_account,0,0,PASS
+user_account.updated_by -> user_account,0,0,PASS
+user_credential.user_account_id -> user_account,0,0,PASS
+user_credential.created_by -> user_account,0,0,PASS
+user_credential.updated_by -> user_account,0,0,PASS
+access_role.ui_label_id -> ui_label,0,0,PASS
+access_role.created_by -> user_account,0,0,PASS
+access_role.updated_by -> user_account,0,0,PASS
+permission.created_by -> user_account,0,0,PASS
+permission.updated_by -> user_account,0,0,PASS
+user_role.user_account_id -> user_account,0,0,PASS
+user_role.access_role_id -> access_role,0,0,PASS
+user_role.organisation_id -> organisation,0,0,PASS
+user_role.assigned_by -> user_account,0,0,PASS
+user_role.created_by -> user_account,0,0,PASS
+user_role.updated_by -> user_account,0,0,PASS
+role_permission.access_role_id -> access_role,0,0,PASS
+role_permission.permission_id -> permission,0,0,PASS
+role_permission.created_by -> user_account,0,0,PASS
+role_permission.updated_by -> user_account,0,0,PASS
+identity_verification.user_account_id -> user_account,0,0,PASS
+identity_verification.verification_type_id -> lookup_value,0,0,PASS
+identity_verification.verification_status_id -> lookup_value,0,0,PASS
+identity_verification.created_by -> user_account,0,0,PASS
+identity_verification.updated_by -> user_account,0,0,PASS
+consent_record.user_account_id -> user_account,0,0,PASS
+consent_record.consent_type_id -> lookup_value,0,0,PASS
+consent_record.created_by -> user_account,0,0,PASS
+consent_record.updated_by -> user_account,0,0,PASS
+identity_session.user_account_id -> user_account,0,0,PASS
+identity_session.registered_device_id -> registered_device,0,0,PASS
+identity_session.session_status_id -> lookup_value,0,0,PASS
+identity_session.created_by -> user_account,0,0,PASS
+identity_session.updated_by -> user_account,0,0,PASS
+login_history.user_account_id -> user_account,0,0,PASS
+login_history.registered_device_id -> registered_device,0,0,PASS
+login_history.login_status_id -> lookup_value,0,0,PASS
+login_history.failure_reason_id -> lookup_value,0,0,PASS
+login_history.created_by -> user_account,0,0,PASS
+login_history.updated_by -> user_account,0,0,PASS
+password_reset.user_account_id -> user_account,0,0,PASS
+password_reset.created_by -> user_account,0,0,PASS
+password_reset.updated_by -> user_account,0,0,PASS
+user_block.blocker_user_account_id -> user_account,0,0,PASS
+user_block.blocked_user_account_id -> user_account,0,0,PASS
+user_block.block_reason_id -> lookup_value,0,0,PASS
+user_block.created_by -> user_account,0,0,PASS
+user_block.updated_by -> user_account,0,0,PASS
+organisation_block.blocker_user_account_id -> user_account,0,0,PASS
+organisation_block.organisation_id -> organisation,0,0,PASS
+organisation_block.block_reason_id -> lookup_value,0,0,PASS
+organisation_block.created_by -> user_account,0,0,PASS
+organisation_block.updated_by -> user_account,0,0,PASS
+account_status_history.user_account_id -> user_account,0,0,PASS
+account_status_history.previous_status_id -> lookup_value,0,0,PASS
+account_status_history.new_status_id -> lookup_value,0,0,PASS
+account_status_history.changed_by -> user_account,0,0,PASS
+account_status_history.created_by -> user_account,0,0,PASS
+account_status_history.updated_by -> user_account,0,0,PASS
+audit_log.actor_user_account_id -> user_account,0,0,PASS
+audit_log.action_type_id -> lookup_value,0,0,PASS
+audit_log.action_status_id -> lookup_value,0,0,PASS
+audit_log.created_by -> user_account,0,0,PASS
+audit_log.updated_by -> user_account,0,0,PASS
+error_log.user_account_id -> user_account,0,0,PASS
+error_log.severity_id -> lookup_value,0,0,PASS
+error_log.created_by -> user_account,0,0,PASS
+error_log.updated_by -> user_account,0,0,PASS
+organisation.organisation_type_id -> lookup_value,0,0,PASS
+organisation.industry_id -> industry,0,0,PASS
+organisation.created_by -> user_account,0,0,PASS
+organisation.updated_by -> user_account,0,0,PASS
+organisation_location.organisation_id -> organisation,0,0,PASS
+organisation_location.city_id -> city,0,0,PASS
+organisation_location.country_id -> country,0,0,PASS
+organisation_location.created_by -> user_account,0,0,PASS
+organisation_location.updated_by -> user_account,0,0,PASS
+organisation_identifier.organisation_id -> organisation,0,0,PASS
+organisation_identifier.country_id -> country,0,0,PASS
+organisation_identifier.identifier_type_id -> lookup_value,0,0,PASS
+organisation_identifier.created_by -> user_account,0,0,PASS
+organisation_identifier.updated_by -> user_account,0,0,PASS
+organisation_verification.organisation_id -> organisation,0,0,PASS
+organisation_verification.organisation_identifier_id -> organisation_identifier,0,0,PASS
+organisation_verification.verification_status_id -> lookup_value,0,0,PASS
+organisation_verification.created_by -> user_account,0,0,PASS
+organisation_verification.updated_by -> user_account,0,0,PASS
+organisation_account.organisation_id -> organisation,0,0,PASS
+organisation_account.account_status_id -> lookup_value,0,0,PASS
+organisation_account.created_by -> user_account,0,0,PASS
+organisation_account.updated_by -> user_account,0,0,PASS
+recruiter_mapping.organisation_id -> organisation,0,0,PASS
+recruiter_mapping.user_account_id -> user_account,0,0,PASS
+recruiter_mapping.assigned_by -> user_account,0,0,PASS
+recruiter_mapping.created_by -> user_account,0,0,PASS
+recruiter_mapping.updated_by -> user_account,0,0,PASS
+organisation_relationship.parent_organisation_id -> organisation,0,0,PASS
+organisation_relationship.child_organisation_id -> organisation,0,0,PASS
+organisation_relationship.relationship_type_id -> lookup_value,0,0,PASS
+organisation_relationship.created_by -> user_account,0,0,PASS
+organisation_relationship.updated_by -> user_account,0,0,PASS
+gig_worker_profile.user_account_id -> user_account,0,0,PASS
+gig_worker_profile.city_id -> city,0,0,PASS
+gig_worker_profile.country_id -> country,0,0,PASS
+gig_worker_profile.profile_status_id -> lookup_value,0,0,PASS
+gig_worker_profile.created_by -> user_account,0,0,PASS
+gig_worker_profile.updated_by -> user_account,0,0,PASS
+gig_worker_service.gig_worker_profile_id -> gig_worker_profile,0,0,PASS
+gig_worker_service.skill_id -> skill,0,0,PASS
+gig_worker_service.created_by -> user_account,0,0,PASS
+gig_worker_service.updated_by -> user_account,0,0,PASS
+gig_worker_availability.gig_worker_profile_id -> gig_worker_profile,0,0,PASS
+gig_worker_availability.availability_type_id -> lookup_value,0,0,PASS
+gig_worker_availability.recurring_day_id -> lookup_value,0,0,PASS
+gig_worker_availability.created_by -> user_account,0,0,PASS
+gig_worker_availability.updated_by -> user_account,0,0,PASS
+gig_request.organisation_id -> organisation,0,0,PASS
+gig_request.requested_by -> user_account,0,0,PASS
+gig_request.city_id -> city,0,0,PASS
+gig_request.work_type_id -> work_type,0,0,PASS
+gig_request.pricing_type_id -> lookup_value,0,0,PASS
+gig_request.currency_id -> currency,0,0,PASS
+gig_request.rate_unit_id -> lookup_value,0,0,PASS
+gig_request.request_status_id -> lookup_value,0,0,PASS
+gig_request.created_by -> user_account,0,0,PASS
+gig_request.updated_by -> user_account,0,0,PASS
+gig_request_skill.gig_request_id -> gig_request,0,0,PASS
+gig_request_skill.skill_id -> skill,0,0,PASS
+gig_request_skill.required_proficiency_level_id -> lookup_value,0,0,PASS
+gig_request_skill.created_by -> user_account,0,0,PASS
+gig_request_skill.updated_by -> user_account,0,0,PASS
+gig_application.gig_request_id -> gig_request,0,0,PASS
+gig_application.gig_worker_profile_id -> gig_worker_profile,0,0,PASS
+gig_application.application_status_id -> lookup_value,0,0,PASS
+gig_application.requester_decision_by -> user_account,0,0,PASS
+gig_application.created_by -> user_account,0,0,PASS
+gig_application.updated_by -> user_account,0,0,PASS
+gig_assignment.gig_application_id -> gig_application,0,0,PASS
+gig_assignment.assignment_status_id -> lookup_value,0,0,PASS
+gig_assignment.created_by -> user_account,0,0,PASS
+gig_assignment.updated_by -> user_account,0,0,PASS
+gig_worker_list.organisation_id -> organisation,0,0,PASS
+gig_worker_list.gig_worker_profile_id -> gig_worker_profile,0,0,PASS
+gig_worker_list.list_type_id -> lookup_value,0,0,PASS
+gig_worker_list.added_by -> user_account,0,0,PASS
+gig_worker_list.created_by -> user_account,0,0,PASS
+gig_worker_list.updated_by -> user_account,0,0,PASS
+gig_earning_reference.gig_assignment_id -> gig_assignment,0,0,PASS
+gig_earning_reference.earning_type_id -> lookup_value,0,0,PASS
+gig_earning_reference.currency_id -> currency,0,0,PASS
+gig_earning_reference.created_by -> user_account,0,0,PASS
+gig_earning_reference.updated_by -> user_account,0,0,PASS
+gig_rating.gig_assignment_id -> gig_assignment,0,0,PASS
+gig_rating.gig_worker_profile_id -> gig_worker_profile,0,0,PASS
+gig_rating.organisation_id -> organisation,0,0,PASS
+gig_rating.rated_by -> user_account,0,0,PASS
+gig_rating.created_by -> user_account,0,0,PASS
+gig_rating.updated_by -> user_account,0,0,PASS
+licence.organisation_id -> organisation,0,0,PASS
+licence.organisation_subscription_id -> organisation_subscription,0,0,PASS
+licence.licence_status_id -> lookup_value,0,0,PASS
+licence.created_by -> user_account,0,0,PASS
+licence.updated_by -> user_account,0,0,PASS
+licence_seat.licence_id -> licence,0,0,PASS
+licence_seat.user_account_id -> user_account,0,0,PASS
+licence_seat.assigned_by -> user_account,0,0,PASS
+licence_seat.seat_status_id -> lookup_value,0,0,PASS
+licence_seat.created_by -> user_account,0,0,PASS
+licence_seat.updated_by -> user_account,0,0,PASS
+registered_device.user_account_id -> user_account,0,0,PASS
+registered_device.device_type_id -> lookup_value,0,0,PASS
+registered_device.device_status_id -> lookup_value,0,0,PASS
+registered_device.created_by -> user_account,0,0,PASS
+registered_device.updated_by -> user_account,0,0,PASS
+device_status_history.registered_device_id -> registered_device,0,0,PASS
+device_status_history.previous_status_id -> lookup_value,0,0,PASS
+device_status_history.new_status_id -> lookup_value,0,0,PASS
+device_status_history.changed_by -> user_account,0,0,PASS
+device_status_history.revocation_reason_id -> lookup_value,0,0,PASS
+device_status_history.created_by -> user_account,0,0,PASS
+device_status_history.updated_by -> user_account,0,0,PASS
+sourcing_request.job_requirement_id -> job_requirement,0,0,PASS
+sourcing_request.organisation_id -> organisation,0,0,PASS
+sourcing_request.requested_by -> user_account,0,0,PASS
+sourcing_request.sourcing_request_type_id -> lookup_value,0,0,PASS
+sourcing_request.request_status_id -> lookup_value,0,0,PASS
+sourcing_request.created_by -> user_account,0,0,PASS
+sourcing_request.updated_by -> user_account,0,0,PASS
+consultant_request.sourcing_request_id -> sourcing_request,0,0,PASS
+consultant_request.consultant_user_account_id -> user_account,0,0,PASS
+consultant_request.requested_by -> user_account,0,0,PASS
+consultant_request.request_status_id -> lookup_value,0,0,PASS
+consultant_request.created_by -> user_account,0,0,PASS
+consultant_request.updated_by -> user_account,0,0,PASS
+outreach_batch.sourcing_request_id -> sourcing_request,0,0,PASS
+outreach_batch.created_by -> user_account,0,0,PASS
+outreach_batch.outreach_channel_id -> lookup_value,0,0,PASS
+outreach_batch.batch_status_id -> lookup_value,0,0,PASS
+outreach_batch.updated_by -> user_account,0,0,PASS
+outreach_recipient.outreach_batch_id -> outreach_batch,0,0,PASS
+outreach_recipient.candidate_profile_id -> candidate_profile,0,0,PASS
+outreach_recipient.recipient_status_id -> lookup_value,0,0,PASS
+outreach_recipient.response_type_id -> lookup_value,0,0,PASS
+outreach_recipient.created_by -> user_account,0,0,PASS
+outreach_recipient.updated_by -> user_account,0,0,PASS
+sourcing_request_shortlist.candidate_shortlist_id -> candidate_shortlist,0,0,PASS
+sourcing_request_shortlist.sourcing_request_id -> sourcing_request,0,0,PASS
+sourcing_request_shortlist.added_by -> user_account,0,0,PASS
+sourcing_request_shortlist.created_by -> user_account,0,0,PASS
+sourcing_request_shortlist.updated_by -> user_account,0,0,PASS
+subscription_plan.billing_cycle_id -> lookup_value,0,0,PASS
+subscription_plan.currency_id -> currency,0,0,PASS
+subscription_plan.created_by -> user_account,0,0,PASS
+subscription_plan.updated_by -> user_account,0,0,PASS
+plan_entitlement.subscription_plan_id -> subscription_plan,0,0,PASS
+plan_entitlement.entitlement_type_id -> lookup_value,0,0,PASS
+plan_entitlement.created_by -> user_account,0,0,PASS
+plan_entitlement.updated_by -> user_account,0,0,PASS
+organisation_subscription.organisation_id -> organisation,0,0,PASS
+organisation_subscription.subscription_plan_id -> subscription_plan,0,0,PASS
+organisation_subscription.subscription_status_id -> lookup_value,0,0,PASS
+organisation_subscription.created_by -> user_account,0,0,PASS
+organisation_subscription.updated_by -> user_account,0,0,PASS
+subscription_history.organisation_subscription_id -> organisation_subscription,0,0,PASS
+subscription_history.previous_status_id -> lookup_value,0,0,PASS
+subscription_history.new_status_id -> lookup_value,0,0,PASS
+subscription_history.changed_by -> user_account,0,0,PASS
+subscription_history.created_by -> user_account,0,0,PASS
+subscription_history.updated_by -> user_account,0,0,PASS
+payment_order.organisation_id -> organisation,0,0,PASS
+payment_order.organisation_subscription_id -> organisation_subscription,0,0,PASS
+payment_order.currency_id -> currency,0,0,PASS
+payment_order.payment_status_id -> lookup_value,0,0,PASS
+payment_order.created_by -> user_account,0,0,PASS
+payment_order.updated_by -> user_account,0,0,PASS
+payment_transaction.payment_order_id -> payment_order,0,0,PASS
+payment_transaction.transaction_type_id -> lookup_value,0,0,PASS
+payment_transaction.transaction_status_id -> lookup_value,0,0,PASS
+payment_transaction.currency_id -> currency,0,0,PASS
+payment_transaction.created_by -> user_account,0,0,PASS
+payment_transaction.updated_by -> user_account,0,0,PASS
+invoice.organisation_id -> organisation,0,0,PASS
+invoice.organisation_subscription_id -> organisation_subscription,0,0,PASS
+invoice.payment_order_id -> payment_order,0,0,PASS
+invoice.currency_id -> currency,0,0,PASS
+invoice.invoice_status_id -> lookup_value,0,0,PASS
+invoice.created_by -> user_account,0,0,PASS
+invoice.updated_by -> user_account,0,0,PASS
+refund.payment_transaction_id -> payment_transaction,0,0,PASS
+refund.currency_id -> currency,0,0,PASS
+refund.refund_status_id -> lookup_value,0,0,PASS
+refund.requested_by -> user_account,0,0,PASS
+refund.created_by -> user_account,0,0,PASS
+refund.updated_by -> user_account,0,0,PASS
+wallet.organisation_id -> organisation,0,0,PASS
+wallet.user_account_id -> user_account,0,0,PASS
+wallet.currency_id -> currency,0,0,PASS
+wallet.wallet_status_id -> lookup_value,0,0,PASS
+wallet.created_by -> user_account,0,0,PASS
+wallet.updated_by -> user_account,0,0,PASS
+wallet_ledger.wallet_id -> wallet,0,0,PASS
+wallet_ledger.transaction_type_id -> lookup_value,0,0,PASS
+wallet_ledger.created_by -> user_account,0,0,PASS
+wallet_ledger.updated_by -> user_account,0,0,PASS
+credit_consumption.wallet_id -> wallet,0,0,PASS
+credit_consumption.service_type_id -> lookup_value,0,0,PASS
+credit_consumption.consumption_status_id -> lookup_value,0,0,PASS
+credit_consumption.created_by -> user_account,0,0,PASS
+credit_consumption.updated_by -> user_account,0,0,PASS
+profile_download_history.organisation_id -> organisation,0,0,PASS
+profile_download_history.downloaded_by -> user_account,0,0,PASS
+profile_download_history.candidate_profile_id -> candidate_profile,0,0,PASS
+profile_download_history.wallet_ledger_id -> wallet_ledger,0,0,PASS
+profile_download_history.created_by -> user_account,0,0,PASS
+profile_download_history.updated_by -> user_account,0,0,PASS
+notification_preference.user_account_id -> user_account,0,0,PASS
+notification_preference.notification_type_id -> lookup_value,0,0,PASS
+notification_preference.channel_id -> lookup_value,0,0,PASS
+notification_preference.created_by -> user_account,0,0,PASS
+notification_preference.updated_by -> user_account,0,0,PASS
+job_alert_preference.user_account_id -> user_account,0,0,PASS
+job_alert_preference.job_role_id -> job_role,0,0,PASS
+job_alert_preference.city_id -> city,0,0,PASS
+job_alert_preference.employment_type_id -> employment_type,0,0,PASS
+job_alert_preference.work_type_id -> work_type,0,0,PASS
+job_alert_preference.currency_id -> currency,0,0,PASS
+job_alert_preference.frequency_id -> lookup_value,0,0,PASS
+job_alert_preference.created_by -> user_account,0,0,PASS
+job_alert_preference.updated_by -> user_account,0,0,PASS
+notification.user_account_id -> user_account,0,0,PASS
+notification.notification_type_id -> lookup_value,0,0,PASS
+notification.created_by -> user_account,0,0,PASS
+notification.updated_by -> user_account,0,0,PASS
+notification_delivery.notification_id -> notification,0,0,PASS
+notification_delivery.channel_id -> lookup_value,0,0,PASS
+notification_delivery.delivery_status_id -> lookup_value,0,0,PASS
+notification_delivery.created_by -> user_account,0,0,PASS
+notification_delivery.updated_by -> user_account,0,0,PASS
+user_language_preference.user_account_id -> user_account,0,0,PASS
+user_language_preference.language_id -> language,0,0,PASS
+user_language_preference.created_by -> user_account,0,0,PASS
+user_language_preference.updated_by -> user_account,0,0,PASS
+user_privacy_setting.user_account_id -> user_account,0,0,PASS
+user_privacy_setting.privacy_setting_type_id -> lookup_value,0,0,PASS
+user_privacy_setting.created_by -> user_account,0,0,PASS
+user_privacy_setting.updated_by -> user_account,0,0,PASS
+community_post.user_account_id -> user_account,0,0,PASS
+community_post.post_status_id -> lookup_value,0,0,PASS
+community_post.created_by -> user_account,0,0,PASS
+community_post.updated_by -> user_account,0,0,PASS
+community_reaction.community_post_id -> community_post,0,0,PASS
+community_reaction.user_account_id -> user_account,0,0,PASS
+community_reaction.reaction_type_id -> lookup_value,0,0,PASS
+community_reaction.created_by -> user_account,0,0,PASS
+community_reaction.updated_by -> user_account,0,0,PASS
+support_ticket.user_account_id -> user_account,0,0,PASS
+support_ticket.organisation_id -> organisation,0,0,PASS
+support_ticket.priority_id -> lookup_value,0,0,PASS
+support_ticket.ticket_status_id -> lookup_value,0,0,PASS
+support_ticket.assigned_to -> user_account,0,0,PASS
+support_ticket.created_by -> user_account,0,0,PASS
+support_ticket.updated_by -> user_account,0,0,PASS
+support_ticket_history.support_ticket_id -> support_ticket,0,0,PASS
+support_ticket_history.previous_status_id -> lookup_value,0,0,PASS
+support_ticket_history.new_status_id -> lookup_value,0,0,PASS
+support_ticket_history.changed_by -> user_account,0,0,PASS
+support_ticket_history.created_by -> user_account,0,0,PASS
+support_ticket_history.updated_by -> user_account,0,0,PASS
+faq.language_id -> language,0,0,PASS
+faq.category_id -> lookup_value,0,0,PASS
+faq.created_by -> user_account,0,0,PASS
+faq.updated_by -> user_account,0,0,PASS
+referral_event.referrer_user_account_id -> user_account,0,0,PASS
+referral_event.referred_user_account_id -> user_account,0,0,PASS
+referral_event.referral_status_id -> lookup_value,0,0,PASS
+referral_event.created_by -> user_account,0,0,PASS
+referral_event.updated_by -> user_account,0,0,PASS
+dim_candidate.candidate_profile_id -> candidate_profile,0,0,PASS
+dim_candidate.qualification_level_id -> qualification_level,0,0,PASS
+dim_candidate.city_id -> city,0,0,PASS
+dim_candidate.employment_status_id -> lookup_value,0,0,PASS
+dim_job.job_requirement_id -> job_requirement,0,0,PASS
+dim_job.job_role_id -> job_role,0,0,PASS
+dim_job.industry_id -> industry,0,0,PASS
+dim_job.employment_type_id -> employment_type,0,0,PASS
+dim_job.work_type_id -> work_type,0,0,PASS
+dim_job.job_status_id -> lookup_value,0,0,PASS
+dim_organisation.organisation_id -> organisation,0,0,PASS
+dim_organisation.organisation_type_id -> lookup_value,0,0,PASS
+dim_organisation.industry_id -> industry,0,0,PASS
+dim_organisation.country_id -> country,0,0,PASS
+dim_organisation.city_id -> city,0,0,PASS
+dim_location.city_id -> city,0,0,PASS
+dim_location.state_id -> state,0,0,PASS
+dim_location.country_id -> country,0,0,PASS
+dim_subscription.subscription_plan_id -> subscription_plan,0,0,PASS
+dim_subscription.billing_cycle_id -> lookup_value,0,0,PASS
+fact_job_application.application_id -> job_application,0,0,PASS
+fact_job_application.candidate_key -> dim_candidate,0,0,PASS
+fact_job_application.job_key -> dim_job,0,0,PASS
+fact_job_application.organisation_key -> dim_organisation,0,0,PASS
+fact_job_application.application_date_key -> dim_date,0,0,PASS
+fact_job_application.application_status_id -> lookup_value,0,0,PASS
+fact_hiring.application_id -> job_application,0,0,PASS
+fact_hiring.candidate_key -> dim_candidate,0,0,PASS
+fact_hiring.job_key -> dim_job,0,0,PASS
+fact_hiring.organisation_key -> dim_organisation,0,0,PASS
+fact_hiring.joining_date_key -> dim_date,0,0,PASS
+fact_job_posting.job_requirement_id -> job_requirement,0,0,PASS
+fact_job_posting.organisation_key -> dim_organisation,0,0,PASS
+fact_job_posting.job_key -> dim_job,0,0,PASS
+fact_job_posting.posted_date_key -> dim_date,0,0,PASS
+fact_job_posting.closed_date_key -> dim_date,0,0,PASS
+fact_subscription_revenue.payment_transaction_id -> payment_transaction,0,0,PASS
+fact_subscription_revenue.organisation_key -> dim_organisation,0,0,PASS
+fact_subscription_revenue.subscription_key -> dim_subscription,0,0,PASS
+fact_subscription_revenue.transaction_date_key -> dim_date,0,0,PASS
+fact_subscription_revenue.currency_id -> currency,0,0,PASS
+fact_candidate_activity.candidate_profile_id -> candidate_profile,0,0,PASS
+fact_candidate_activity.candidate_key -> dim_candidate,0,0,PASS
+fact_candidate_activity.activity_date_key -> dim_date,0,0,PASS
+fact_candidate_activity.activity_type_id -> lookup_value,0,0,PASS
+fact_gig_activity.gig_assignment_id -> gig_assignment,0,0,PASS
+fact_gig_activity.organisation_key -> dim_organisation,0,0,PASS
+fact_gig_activity.activity_date_key -> dim_date,0,0,PASS
+fact_gig_activity.assignment_status_id -> lookup_value,0,0,PASS
+fact_gig_activity.currency_id -> currency,0,0,PASS
+aggregate_job_performance.job_key -> dim_job,0,0,PASS
+aggregate_job_performance.organisation_key -> dim_organisation,0,0,PASS
+aggregate_job_performance.date_key -> dim_date,0,0,PASS
+aggregate_organisation_performance.organisation_key -> dim_organisation,0,0,PASS
+aggregate_organisation_performance.date_key -> dim_date,0,0,PASS
+analytics_refresh_log.refresh_status_id -> lookup_value,0,0,PASS
+Lookup domain candidate_profile.gender_id,0,0,PASS
+Lookup domain candidate_profile.employment_status_id,0,0,PASS
+Lookup domain candidate_profile.notice_period_id,0,0,PASS
+Lookup domain candidate_education.grading_system_id,0,0,PASS
+Lookup domain candidate_education.education_status_id,0,0,PASS
+Lookup domain candidate_skill.proficiency_level_id,0,0,PASS
+Lookup domain candidate_language.proficiency_level_id,0,0,PASS
+Lookup domain candidate_salary.salary_frequency_id,0,0,PASS
+Lookup domain assessment.assessment_type_id,0,0,PASS
+Lookup domain candidate_assessment.assessment_status_id,0,0,PASS
+Lookup domain course_enrolment.enrolment_status_id,0,0,PASS
+Lookup domain candidate_activity.activity_type_id,0,0,PASS
+Lookup domain candidate_bookmark_history.action_type_id,0,0,PASS
+Lookup domain candidate_referral.referral_status_id,0,0,PASS
+Lookup domain job_requirement.job_category_id,0,0,PASS
+Lookup domain job_requirement.job_status_id,0,0,PASS
+Lookup domain job_skill.proficiency_level_id,0,0,PASS
+Lookup domain job_salary.salary_frequency_id,0,0,PASS
+Lookup domain job_position.position_status_id,0,0,PASS
+Lookup domain job_status_history.previous_status_id,0,0,PASS
+Lookup domain job_status_history.new_status_id,0,0,PASS
+Lookup domain questionnaire_question.question_type_id,0,0,PASS
+Lookup domain job_application.application_source_id,0,0,PASS
+Lookup domain job_application.application_status_id,0,0,PASS
+Lookup domain application_status_history.previous_status_id,0,0,PASS
+Lookup domain application_status_history.new_status_id,0,0,PASS
+Lookup domain candidate_shortlist.shortlist_status_id,0,0,PASS
+Lookup domain interview.interview_type_id,0,0,PASS
+Lookup domain interview.interview_status_id,0,0,PASS
+Lookup domain interview_feedback.recommendation_id,0,0,PASS
+Lookup domain job_offer.salary_frequency_id,0,0,PASS
+Lookup domain job_offer.offer_status_id,0,0,PASS
+Lookup domain candidate_joining.joining_status_id,0,0,PASS
+Lookup domain application_rejection.rejection_reason_id,0,0,PASS
+Lookup domain user_account.account_status_id,0,0,PASS
+Lookup domain identity_verification.verification_type_id,0,0,PASS
+Lookup domain identity_verification.verification_status_id,0,0,PASS
+Lookup domain consent_record.consent_type_id,0,0,PASS
+Lookup domain identity_session.session_status_id,0,0,PASS
+Lookup domain login_history.login_status_id,0,0,PASS
+Lookup domain login_history.failure_reason_id,0,0,PASS
+Lookup domain user_block.block_reason_id,0,0,PASS
+Lookup domain organisation_block.block_reason_id,0,0,PASS
+Lookup domain account_status_history.previous_status_id,0,0,PASS
+Lookup domain account_status_history.new_status_id,0,0,PASS
+Lookup domain audit_log.action_type_id,0,0,PASS
+Lookup domain audit_log.action_status_id,0,0,PASS
+Lookup domain error_log.severity_id,0,0,PASS
+Lookup domain organisation.organisation_type_id,0,0,PASS
+Lookup domain organisation_identifier.identifier_type_id,0,0,PASS
+Lookup domain organisation_verification.verification_status_id,0,0,PASS
+Lookup domain organisation_account.account_status_id,0,0,PASS
+Lookup domain organisation_relationship.relationship_type_id,0,0,PASS
+Lookup domain gig_worker_profile.profile_status_id,0,0,PASS
+Lookup domain gig_worker_availability.availability_type_id,0,0,PASS
+Lookup domain gig_worker_availability.recurring_day_id,0,0,PASS
+Lookup domain gig_request.pricing_type_id,0,0,PASS
+Lookup domain gig_request.rate_unit_id,0,0,PASS
+Lookup domain gig_request.request_status_id,0,0,PASS
+Lookup domain gig_request_skill.required_proficiency_level_id,0,0,PASS
+Lookup domain gig_application.application_status_id,0,0,PASS
+Lookup domain gig_assignment.assignment_status_id,0,0,PASS
+Lookup domain gig_worker_list.list_type_id,0,0,PASS
+Lookup domain gig_earning_reference.earning_type_id,0,0,PASS
+Lookup domain licence.licence_status_id,0,0,PASS
+Lookup domain licence_seat.seat_status_id,0,0,PASS
+Lookup domain registered_device.device_type_id,0,0,PASS
+Lookup domain registered_device.device_status_id,0,0,PASS
+Lookup domain device_status_history.previous_status_id,0,0,PASS
+Lookup domain device_status_history.new_status_id,0,0,PASS
+Lookup domain device_status_history.revocation_reason_id,0,0,PASS
+Lookup domain sourcing_request.sourcing_request_type_id,0,0,PASS
+Lookup domain sourcing_request.request_status_id,0,0,PASS
+Lookup domain consultant_request.request_status_id,0,0,PASS
+Lookup domain outreach_batch.outreach_channel_id,0,0,PASS
+Lookup domain outreach_batch.batch_status_id,0,0,PASS
+Lookup domain outreach_recipient.recipient_status_id,0,0,PASS
+Lookup domain outreach_recipient.response_type_id,0,0,PASS
+Lookup domain subscription_plan.billing_cycle_id,0,0,PASS
+Lookup domain plan_entitlement.entitlement_type_id,0,0,PASS
+Lookup domain organisation_subscription.subscription_status_id,0,0,PASS
+Lookup domain subscription_history.previous_status_id,0,0,PASS
+Lookup domain subscription_history.new_status_id,0,0,PASS
+Lookup domain payment_order.payment_status_id,0,0,PASS
+Lookup domain payment_transaction.transaction_type_id,0,0,PASS
+Lookup domain payment_transaction.transaction_status_id,0,0,PASS
+Lookup domain invoice.invoice_status_id,0,0,PASS
+Lookup domain refund.refund_status_id,0,0,PASS
+Lookup domain wallet.wallet_status_id,0,0,PASS
+Lookup domain wallet_ledger.transaction_type_id,0,0,PASS
+Lookup domain credit_consumption.service_type_id,0,0,PASS
+Lookup domain credit_consumption.consumption_status_id,0,0,PASS
+Lookup domain notification_preference.notification_type_id,0,0,PASS
+Lookup domain notification_preference.channel_id,0,0,PASS
+Lookup domain job_alert_preference.frequency_id,0,0,PASS
+Lookup domain notification.notification_type_id,0,0,PASS
+Lookup domain notification_delivery.channel_id,0,0,PASS
+Lookup domain notification_delivery.delivery_status_id,0,0,PASS
+Lookup domain user_privacy_setting.privacy_setting_type_id,0,0,PASS
+Lookup domain community_post.post_status_id,0,0,PASS
+Lookup domain community_reaction.reaction_type_id,0,0,PASS
+Lookup domain support_ticket.priority_id,0,0,PASS
+Lookup domain support_ticket.ticket_status_id,0,0,PASS
+Lookup domain support_ticket_history.previous_status_id,0,0,PASS
+Lookup domain support_ticket_history.new_status_id,0,0,PASS
+Lookup domain faq.category_id,0,0,PASS
+Lookup domain referral_event.referral_status_id,0,0,PASS
+Lookup domain dim_candidate.employment_status_id,0,0,PASS
+Lookup domain dim_job.job_status_id,0,0,PASS
+Lookup domain dim_organisation.organisation_type_id,0,0,PASS
+Lookup domain dim_subscription.billing_cycle_id,0,0,PASS
+Lookup domain fact_job_application.application_status_id,0,0,PASS
+Lookup domain fact_candidate_activity.activity_type_id,0,0,PASS
+Lookup domain fact_gig_activity.assignment_status_id,0,0,PASS
+Lookup domain analytics_refresh_log.refresh_status_id,0,0,PASS
+candidate_profile rows,1000000,1000000,PASS
+job_requirement rows,100000,100000,PASS
+job_application rows,5000000,5000000,PASS
+user_account rows,1067105,1067105,PASS
+fact_hiring rows,50000,50000,PASS
+application_rejection rows,700000,700000,PASS
+fact_job_application rows,5000000,5000000,PASS
+Unique user_account (email),0,0,PASS
+Unique candidate_contact (candidate_profile_id),0,0,PASS
+Unique candidate_profile (user_account_id),0,0,PASS
+"Unique candidate_skill (candidate_profile_id,skill_id)",0,0,PASS
+"Unique candidate_language (candidate_profile_id,language_id)",0,0,PASS
+Unique skill (lower(skill_name)),0,0,PASS
+Unique job_role (lower(role_name)),0,0,PASS
+Unique skill_alias (lower(alias_name)),0,0,PASS
+"Unique candidate_shortlist (candidate_profile_id,job_requirement_id)",0,0,PASS
+"Unique job_application (candidate_profile_id,job_requirement_id)",0,0,PASS
+"Unique job_position (job_requirement_id,position_number)",0,0,PASS
+"Unique job_role_skill (job_role_id,skill_id)",0,0,PASS
+"Unique industry_job_role (job_role_id,industry_id)",0,0,PASS
+Unique candidate_joining (job_position_id),0,0,PASS
+Unique application_rejection (job_application_id),0,0,PASS
+"Unique resume_version (candidate_profile_id,version_number)",0,0,PASS
+"Unique gig_application (gig_request_id,gig_worker_profile_id)",0,0,PASS
+Unique gig_assignment (gig_application_id),0,0,PASS
+"Unique gig_rating (gig_assignment_id,rated_by)",0,0,PASS
+"Unique gig_earning_reference (external_system_id,external_earning_reference)",0,0,PASS
+"Unique outreach_recipient (outreach_batch_id,candidate_profile_id)",0,0,PASS
+"Unique credit_consumption (reference_type,reference_id)",0,0,PASS
+"Unique ui_translation (ui_label_id,language_id)",0,0,PASS
+"Unique lookup_value (lookup_category_id,code)",0,0,PASS
+Unique payment_transaction (provider_transaction_reference),0,0,PASS
+Unique invoice (invoice_number),0,0,PASS
+Unique identity_session (session_token_hash),0,0,PASS
+Unique registered_device (device_identifier_hash),0,0,PASS
+"Unique saved_job (candidate_profile_id,job_requirement_id)",0,0,PASS
+"Unique user_role (user_account_id,access_role_id,organisation_id)",0,0,PASS
+"Unique recruiter_mapping (user_account_id,organisation_id)",0,0,PASS
+"Unique community_reaction (community_post_id,user_account_id)",0,0,PASS
+job_requirement status draft,10000,10000,PASS
+job_requirement status published,55000,55000,PASS
+job_requirement status paused,10000,10000,PASS
+job_requirement status closed,15000,15000,PASS
+job_requirement status expired,10000,10000,PASS
+job_application status applied,2500000,2500000,PASS
+job_application status shortlisted,1000000,1000000,PASS
+job_application status interviewed,500000,500000,PASS
+job_application status offered,250000,250000,PASS
+job_application status joined,50000,50000,PASS
+job_application status rejected,700000,700000,PASS
+candidate_profile through 0,300000,300000,PASS
+candidate_profile through 24,250000,250000,PASS
+candidate_profile through 60,200000,200000,PASS
+candidate_profile through 120,150000,150000,PASS
+candidate_profile through 999,100000,100000,PASS
+profile_completion through 25,100000,100000,PASS
+profile_completion through 50,200000,200000,PASS
+profile_completion through 75,300000,300000,PASS
+profile_completion through 99,250000,250000,PASS
+profile_completion through 100,150000,150000,PASS
+Controlled duplicate-like pairs,30000,30000,PASS
+Offer experience fits vacancy,0,0,PASS
+Offer covers mandatory skills,0,0,PASS
+Offer salary fits published band,0,0,PASS
+Offer qualification fits at least one option,0,0,PASS
+Country and state agree,0,0,PASS
+Non-routable account emails,0,0,PASS
+Candidate ages,0,0,PASS
+Education pairing,0,0,PASS
+Education timeline,0,0,PASS
+Experience timeline,0,0,PASS
+Experience totals,0,0,PASS
+Primary resume,0,0,PASS
+Application resume ownership,0,0,PASS
+Application dates,0,0,PASS
+Published vacancy capacity,0,0,PASS
+Latest application event,0,0,PASS
+Initial application history coverage,0,0,PASS
+Permitted transitions,0,0,PASS
+Event ordering and previous state,0,0,PASS
+Answers match questions and jobs,0,0,PASS
+Mandatory answers,0,0,PASS
+Interviews follow application,0,0,PASS
+Accepted offers and positions,0,0,PASS
+Offer windows,0,0,PASS
+Rejected status and reason,0,0,PASS
+Recruiter ownership,0,0,PASS
+Sourcing scope,0,0,PASS
+Sourcing shortlist link,0,0,PASS
+Accepted gig handoff,0,0,PASS
+Gig windows,0,0,PASS
+Completed gig ratings,0,0,PASS
+Licence ownership,0,0,PASS
+Active seat limits,0,0,PASS
+Device and session identity,0,0,PASS
+Login status and account state,0,0,PASS
+Subscription overlap,0,0,PASS
+Refund limits,0,0,PASS
+Wallet closing balances,0,0,PASS
+Running ledger,0,0,PASS
+Profile download debits,0,0,PASS
+Outreach debits,0,0,PASS
+Application fact lineage,0,0,PASS
+Successful hires in facts,0,0,PASS
+Correct publication grain,0,0,PASS
+aggregate_organisation_performance application_count,5000000,5000000,PASS
+aggregate_organisation_performance hiring_count,50000,50000,PASS
+aggregate_job_performance application_count,5000000,5000000,PASS
+aggregate_job_performance joining_count,50000,50000,PASS
+aggregate_job_performance offer_count,350000,350000,PASS
+aggregate_job_performance shortlist_count,2150000,2150000,PASS
+aggregate_organisation_performance revenue_amount,803979500.00,803979500.00,PASS

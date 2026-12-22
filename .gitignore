@@ -24,3 +24,8 @@ data/
 # Compressed archives
 *.zip
 *.tar.gz
+
+# Optional local check runs
+audit/
+audit-v1/
+rebuilt/

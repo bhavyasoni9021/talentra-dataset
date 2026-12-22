@@ -1,0 +1,13 @@
+﻿version,stage,current,ever_reached
+v1,applied,2500000,5000000
+v1,shortlisted,1000000,2150000
+v1,interviewed,500000,950000
+v1,offered,250000,350000
+v1,joined,50000,50000
+v1,rejected,700000,700000
+v2,applied,2500000,5000000
+v2,shortlisted,1000000,2150000
+v2,interviewed,500000,950000
+v2,offered,250000,350000
+v2,joined,50000,50000
+v2,rejected,700000,700000

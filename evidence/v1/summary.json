@@ -1,0 +1,8 @@
+{
+  "tables": 144,
+  "rows": 100311895,
+  "parquet_bytes": 1113928089,
+  "relationships_checked": 666,
+  "checks": 1325,
+  "failed": 0
+}

@@ -1,0 +1,12 @@
+﻿category,weight_pct,v1,v2,passed,tests,points
+Business validity,15,10.0,10.0,4,4,1.5
+Referential integrity,15,10.0,10.0,2,2,1.5
+Production realism,20,0.0,8.75,7,8,1.75
+Completeness,10,10.0,10.0,5,5,1.0
+Uniqueness,5,10.0,10.0,2,2,0.5
+Cross-module consistency,10,10.0,10.0,5,5,1.0
+Temporal realism,10,1.4285714285714286,8.571428571428571,6,7,0.8571428571428571
+Distribution and diversity,5,0.0,8.0,4,5,0.4
+Synthetic data safeguards,5,10.0,10.0,4,4,0.5
+Reproducibility,5,10.0,10.0,2,2,0.5
+Total,100,6.642857142857143,9.507142857142856,41,44,9.507142857142856

@@ -34,6 +34,8 @@ def put(t,q,actor='1067105',stamp=None,active='true',up=None):
    exp='"'+a+'"' if a in fs else add[a]
    fields.append(f'({exp})::{sqltype(t,a)} as "{a}"')
   query=f"select {','.join(fields)} from ({q}) as v({names})"
+  # Cluster submissions for local date-range scans. IDs and timestamps stay unchanged.
+  if t=='job_application':query+=' order by applied_at,id'
   tmp=path.with_suffix('.partial')
   try:sql(f"COPY ({query}) TO {lit(tmp)} (FORMAT PARQUET, COMPRESSION ZSTD, COMPRESSION_LEVEL 5, ROW_GROUP_SIZE 65536)")
   except Exception:
@@ -104,6 +106,12 @@ vals('job_role',jobs);vals('industry_job_role',maps);vals('job_role_skill',bridg
 vals('qualification',levels);vals('specialisation',spec);vals('qualification_specialisation',pairs)
 config("""
 create macro draw(n,b,s) as ((hash(n::bigint,s::bigint,20261218::bigint)%b::ubigint)::bigint);
+-- Each block of four employers contributes four hires. Keep position 2
+-- reserved for the early offer that fell through and its replacement.
+create macro hirecount(x) as (if(draw((x-1)//4,10,802)<3,[0,0,1,3],[0,1,1,2])[1+((x-1)%4+draw((x-1)//4,4,803))%4]);
+create macro hired(x,y) as (y<=6 and y<>2 and ((if(y=1,0,y-2)+draw(x,5,804))%5)<hirecount(x));
+create macro filldays(x) as (40+draw(x,50,510)+draw(x,14,511));
+create macro recent(x) as (timestamp '2026-12-18 10:00:00'-draw(x,60,512)*interval 1 day-draw(x,900,513)*interval 1 minute);
 create macro cityof(n) as (case when draw(n,10,55)<6 then 1+draw(n,20,8) when draw(n,10,55)<9 then 21+draw(n,700,8) else 721+draw(n,457,8) end);
 create macro emp(o) as (1000001+(o-1)%30000);
 create macro rec(o) as (1030001+(o-1)%20000);
@@ -153,7 +161,7 @@ when i between 975001 and 980000 then @account_status.inactive else @account_sta
 case when i<=100 then '+120255501'||lpad((i-1)::varchar,2,'0') end phone,
 case when i>1067100 then timestamp '2021-01-01' else timestamp '2022-01-01'+draw(i,730,10)::int*interval 1 day end reg from {rng(1067105)}""")
 put('user_account',"""select i, 'member.'||i||'@talentra.invalid',phone,case when phone is not null then 2 end,st,
-st<>@account_status.pending_verification,phone is not null and i%4<>0,reg,case when i<=850000 then timestamp '2026-12-18 10:00:00'+(i%60)*interval 1 minute end from _accounts""")
+st<>@account_status.pending_verification,phone is not null and i%4<>0,reg,case when i<=810000 or i between 1000001 and 1040000 then recent(i) end from _accounts""")
 put('user_credential',"""select i,i,'!synthetic-disabled!'||sha256('credential-20261218-'||i),reg,if(st=@account_status.locked,5,0),
 if(st=@account_status.locked,'2026-12-21',null) from _accounts""")
 put('account_status_history',"select i,i,null,st,1067105,reg,'Initial account state' from _accounts")
@@ -178,7 +186,7 @@ put('user_block',f"select i,980000+i,rec(i),@block_reason.privacy,'2026-12-17',n
 put('organisation_block',f"select i,980000+i,i,@block_reason.unwanted_contact,'2026-12-17',null from {rng(10000)}",actor='blocker_user_account_id')
 put('error_log',f"select i,if(i%2=0,null,i),'SIM-408','Synthetic provider timeout','Notifications',@severity.warning,iso(i),md5('trace'||i)::uuid from {rng(10000)}")
 put('candidate_profile',"""select p.i,p.i,nm,dob,@gender.woman+draw(x,4,9),city,if(quality<10,null,role_name),
-if(quality<35,null,'Interested in '||lower(role_name)||' opportunities. Key skill: '||s.skill_name||'.'),xp,
+if(quality<35,null,['Interested in ','Exploring ','Looking for ','Open to '][1+draw(x,4,724)]||lower(role_name)||' opportunities. '||['My focus is ','I enjoy working with ','My background includes '][1+draw(x,3,725)]||s.skill_name||'.'),xp,
 case when xp=0 then @employment_status.fresher when employed then @employment_status.employed else @employment_status.seeking end,
 if(employed,@notice_period.days_15+draw(x,3,12),@notice_period.immediate) from _person p join job_role j on j.id=p.r join skill s on s.id=skillof(p.r,0)""",actor='user_account_id',stamp="'2024-01-04'")
 put('candidate_contact',"select id,id,email,phone_number,country_id,is_email_verified,is_phone_verified from user_account where id<=1000000",actor='candidate_profile_id',stamp="'2024-01-04'")
@@ -207,12 +215,12 @@ put('course_enrolment',"""select i,i,skillof(r,2),'2026-01-01',if(i%3=0,'2026-04
 put('profile_completion',"""select i,i,20+10*(quality>=10)::int+15*(quality>=15)::int+8*(quality>=30)::int+8*(quality>=30)::int+7*(quality>=35)::int+7*(quality>=48)::int+15*(quality>=60)::int+10*(quality>=85)::int,1,'2026-12-15' from _person""")
 # Organisations, recruitment jobs, and the hiring pipeline.
 temp('org',f"""select i,cityof(i) city,area(i) sector,
-['Orchid','Cobalt','Juniper','Blue Oak','Nava','Horizon','Beacon','Marigold','Delta','Cedar','नवीन','Aster','Silver','Nimbus','Solstice','Saffron'][1+draw(i,16,51)]||' '||industry_name||' '||i nm from {rng(50000)} join industry on id=area(i)""")
-put('organisation',"select i,if(i%7=0,@organisation_type.client,@organisation_type.employer),nm,nm||' Ltd',sector,'https://org-'||i||'.talentra.invalid',null from _org",stamp="'2024-01-01'")
+['Orchid','Cobalt','Juniper','Blue Oak','Nava','Horizon','Beacon','Marigold','Delta','Cedar','नवीन','Aster','Silver','Nimbus','Solstice','Saffron'][1+draw(i,16,51)]||' '||['Bridge','Grove','Hill','Valley','Harbour','Vista','Park','Point','Rock','Bay','Brook','Field','Lake','Wood','Spring','Crest','River','Peak','Stone','Leaf'][1+draw(i,20,713)]||' '||industry_name||' '||['Partners','Group','Works','Associates','Services','India','Network','Collective','Solutions','International','Enterprises','Cooperative'][1+draw(i,12,714)] nm from {rng(50000)} join industry on id=area(i)""")
+put('organisation',"select i,if(i%7=0,@organisation_type.client,@organisation_type.employer),nm,nm||' Ltd',sector,'https://org-'||i||'.talentra.invalid',if(draw(i,10,714)=0,null,['Regional','Independent','National','Specialist'][1+draw(i,4,715)]||' team focused on '||lower((select industry_name from industry where id=sector))||'.') from _org",stamp="'2024-01-01'")
 put('organisation_location',"""select i+50000*k,i,if(k=0,'Head office','Regional office'),(10+i%970)||' Example Avenue',null,v.city,c.country_id,null,k=0 from
 (select i,k,if(k=0,city,1+city%720) city from _org cross join range(2) z(k) where k=0 or i<=25000)v join city c on c.id=v.city""",stamp="'2024-01-01'")
 put('organisation_identifier',"""select i+k*50000,i,c.country_id,@identifier_type.registration+k,'TEST-'||c.country_id||'-'||k||'-'||i,k=0 from _org o join city c on c.id=o.city cross join range(2) z(k) where k=0 or i<=15000""",stamp="'2024-01-01'")
-put('organisation_verification',"""select id,organisation_id,id,if(id>50000 and id%4=0,@verification_status.pending,@verification_status.verified),'Demo Registry','SIM-REG-'||id,'2024-02-01',if(id>50000 and id%4=0,null,'2024-02-02'),null from organisation_identifier""")
+put('organisation_verification',"""select id,organisation_id,id,case when id<=50000 or draw(id,10,726)>3 then @verification_status.verified when draw(id,10,726)<2 then @verification_status.pending when draw(id,10,726)=2 then @verification_status.rejected else @verification_status.expired end,'Demo Registry','SIM-REG-'||id,'2024-02-01',if(id>50000 and draw(id,10,726)<3,null,'2024-02-02'),if(id>50000 and draw(id,10,726)=2,'Identifier needs review',null) from organisation_identifier""")
 put('organisation_account',"select i,i,@account_status.active,nm,'2024-02-03',null,null from _org")
 put('recruiter_mapping',"select i+k*50000,i,rec(i+k),adm(i),'2024-03-01',null from _org cross join range(2) z(k)",actor='assigned_by')
 put('organisation_relationship',f"select i,i,40000+i,@relationship_type.subsidiary,'2025-01-01',null from {rng(10000)}",stamp="'2025-01-01'")
@@ -224,58 +232,86 @@ if(i<=90000,if(i<=65000,date '2027-01-15',date '2026-10-31'),null) deadline,
 if(i<=90000 and i>55000,timestamp '2026-11-01',null) changed,
 1+draw(i,3,84) wt,1+draw(i,if(bandof(i)>=30,3,5),61) et,if(roleof(i)%10 in (6,7,8,9,0),36,0) mn from {rng(100000)}""")
 put('job_requirement',"""select i,o,emp(o),role_name,r,area(i),case et when 1 then @job_category.permanent when 2 then @job_category.professional when 3 then @job_category.general_staffing when 4 then @job_category.apprenticeship else @job_category.campus end,et,wt,
-'Join the '||lower(industry_name)||' team as a '||role_name||'. '||j.description,1,n,mn,if(mn=0,60,480),st,i<=55000,i<=35000,pub,deadline from _job join job_role j on j.id=r join industry d on d.id=area(i)""",actor='posted_by',stamp="'2026-01-01'",up="coalesce(published_at,'2026-01-01')")
+['Join our ','We are expanding our ','Work with our ','Help develop our '][1+draw(i,4,722)]||lower(industry_name)||' team as a '||role_name||'. '||j.description||' '||['You will work closely with clients.','The role includes regular mentoring sessions.','You will coordinate with several teams.','The team works in short project cycles.','We welcome examples of recent work.'][1+draw(i,5,723)],1,n,mn,if(mn=0,60,480),st,i<=55000,i<=35000,pub,deadline from _job join job_role j on j.id=r join industry d on d.id=area(i)""",actor='posted_by',stamp="'2026-01-01'",up="coalesce(published_at,'2026-01-01')")
 put('job_location',"""select row_number() over(order by i,k),i,if(k=0,cityof(o),1+cityof(o)%720) from _job cross join range(2)z(k) where wt<>3 and (k=0 or i%3<>0)""",stamp="'2026-01-01'")
 put('job_skill',"select (i-1)*4+k+1,i,skillof(r,k),@proficiency_level.beginner+if(mn=0,0,2),k<2 from _job cross join range(4) z(k)",stamp="'2026-01-01'")
 put('job_qualification',"select row_number() over(order by i,k),i,2*area(i)-1+k,null,if(k=0,50,60) from _job cross join range(2) z(k) where i%5<>0 and (k=0 or i%3=0)",stamp="'2026-01-01'")
 put('job_salary',"""select i,i,if(i%5=0,null,pay(r,mn)),if(i%5=0,null,pay(r,if(mn=0,60,480))+120000),if(i%5=0,null,'INR'),@salary_frequency.annual,i%5<>0 from _job""",stamp="'2026-01-01'")
-put('job_position',"""select pos+k,i,k,case when k=1 and i<=50000 then @position_status.filled when st in (@job_status.closed,@job_status.expired) then @position_status.closed else @position_status.open end,if(k=1 and i<=50000,pub+interval 60 day,null)
-from _job cross join range(1,7)z(k) where k<=n""",stamp="'2026-01-01'")
+put('job_position',"""select pos+k,i,k,case when hired(i,k) and i<=50000 then @position_status.filled when st in (@job_status.closed,@job_status.expired) then @position_status.closed else @position_status.open end,if(hired(i,k) and i<=50000,pub+filldays(pos+k)*interval 1 day,null)
+from _job cross join range(1,7)z(k) where k<=n""",stamp="'2026-01-01'",up="coalesce(filled_at,timestamp '2026-01-01')")
 put('job_status_history',"""select row_number() over(order by i,k),i,case k when 1 then @job_status.draft when 2 then @job_status.published end,
 case k when 0 then @job_status.draft when 1 then @job_status.published else st end,emp(o),case k when 0 then timestamp '2026-01-01' when 1 then pub else changed end,null from _job cross join range(3) z(k) where k=0 or k=1 and pub is not null or k=2 and changed is not null""",actor='changed_by')
 put('job_questionnaire',"select i,i,'Screening questions','Before applying, confirm your availability.',true from _job where i<=20000",stamp="'2026-01-02'")
 put('questionnaire_question',"""select (id-1)*3+k,id,['When can you start?','Can you attend a remote interview?','Which project best shows your skills?'][k],
 @question_type.single_choice+k-1,k<=2,k from job_questionnaire cross join range(1,4)z(k)""",stamp="'2026-01-02'")
 put('question_option',"""select (id-1)*5+k,(id-1)*3+if(k<=3,1,2),['Immediately','Within a month','Later','Yes','No'][k],if(k<=3,k,k-3) from job_questionnaire cross join range(1,6)z(k)""",stamp="'2026-01-02'")
-# Fifty thousand cohorts of 100 applications. Slot permutations keep the first
-# six offers on the same vacancy set. Popular jobs take an extra 250 applications.
-temp('app',"""with b as (select i,1+(i-1)%50000 g,1+(i-1)//50000 s,1+(((i-1)//50000)*37)%100 rawslot from range(1,5000001)q(i)),
+# Keep offer eligibility fixed. Redistribute early-stage demand within industry.
+temp('allocation',"""with b as (select i,1+(i-1)%50000 g,1+(i-1)//50000 s,1+(((i-1)//50000)*37)%100 rawslot from range(1,5000001)q(i)),
 a as (select *,case rawslot when 38 then 2 when 2 then 38 when 49 then 3 when 3 then 49 when 33 then 4 when 4 then 33 when 75 then 5 when 5 then 75 when 86 then 6 when 6 then 86 else rawslot end slot from b),
 p as (select *,case when slot<=70 then g when slot<=90 then 50001+(g-1)%40000 else 1+(g-1)%2000 end j,
 case when slot<=90 then 1+(g-1+50000*((slot-1)%19)+950*((slot-1)//19))%950000
 else 1+(g-1+50*(slot-90)+2000*((slot-91)%2))%100000 end cp,
-case when s=1 then 5 when s<=6 then 4 when s<=16 then 3 when s<=36 then 2 when s<=50 then 6 else 1 end currentstep,
-case when s=1 then 5 when s<=6 or s=37 then 4 when s<=16 or s in (38,39) then 3 when s<=36 or s between 40 and 43 then 2 else 1 end laststep
+case when hired(g,s) then 5 when s<=6 then 4 when s<=16 then 3 when s<=36 then 2 when s<=50 then 6 else 1 end currentstep,
+case when hired(g,s) then 5 when s<=6 or s=37 then 4 when s<=16 or s in (38,39) then 3 when s<=36 or s between 40 and 43 then 2 else 1 end laststep
 from a)
-select p.i,g,s,j,cp,currentstep,laststep,
-case when s between 2 and 6 then timestamp '2026-12-03'+draw(p.i,4,62)*interval 1 day
-else pub+if(s=1,3,if(s=37,1,1+draw(p.i,110,27)))*interval 1 day end+draw(p.i,720,5)*interval 1 minute applied,
-if(s=1,pub+interval 60 day,null) joined
-from p join _job jb on jb.i=p.j""")
+select *,case when s>50 and j<=55000 and draw(i,100,701)<80 then
+area(j)+50*floor(1100*pow(draw(i,1000000,702)/1000000.0,1.8))::bigint else j end target_j from p""")
+# Reject collisions against original pairs and between new proposals.
+temp('routing',"""select a.* exclude(j,target_j,slot,rawslot),
+if(b.i is null and count(*) over(partition by a.cp,a.target_j)=1,a.target_j,a.j) j
+from _allocation a left join _allocation b on b.cp=a.cp and b.j=a.target_j""")
+sql('drop table _allocation')
+# Permute application IDs within each cohort. Stage quotas remain fixed.
+temp('app',"""with base as (
+select g+50000*((37*(s-1)+draw(g,100,789))%100) i,g,s,j,cp,currentstep,laststep,
+if(currentstep=5,pub+filldays(jb.pos+s)*interval 1 day,null) joined,
+case when draw(p.i,10000,671)<case when currentstep=5 then 460 when s<=6 then 280 else 90 end then @application_source.referral
+when jb.et=5 and draw(p.i,10,672)<6 then @application_source.campus
+when draw(p.i,100,673)<32 then @application_source.direct else @application_source.search end src,
+(1+draw(p.i,5,541)) d1,(2+draw(p.i,8,542)) d2,(1+draw(p.i,7,543)) d3,
+case when currentstep=4 then timestamp '2026-12-17'-(draw(p.i,17,540)+d1+d2+d3)*interval 1 day
+when currentstep=5 then pub+(1+draw(p.i,13,544))*interval 1 day
+when s=37 then pub+(3+draw(p.i,64,545))*interval 1 day
+when j<=55000 and s>50 and draw(p.i,100,546)<52 then timestamp '2026-12-17'-draw(p.i,65,547)*interval 1 day
+else pub+(1+draw(p.i,145,548))*interval 1 day end dt,
+draw(p.i,100,554)<9 and s=37 withdrew
+from _routing p join _job jb on jb.i=p.j),
+timed as (select *,dt+if(isodow(dt) in (6,7) and draw(i,10,555)<6 and s not between 1 and 6 and dt<date '2026-12-14',(8-isodow(dt))*interval 1 day,interval 0 day)
++(if(draw(i,10,550)<8,210+draw(i,640,551),draw(i,1440,552)))*interval 1 minute applied from base),
+events as (select *,applied+d1*interval 1 day short_at,short_at+d2*interval 1 day meet_at,meet_at+d3*interval 1 day offer_at from timed)
+select * exclude(dt,d1,d2,d3),
+case laststep when 1 then applied when 2 then short_at when 3 then meet_at else offer_at end+
+(if(withdrew,10,1)+draw(i,7,553))*interval 1 day reject_at
+from events order by i""")
+sql('drop table _routing')
 put('job_application',"""select a.i,j,cp,case when quality>=85 then cp+1000000 when quality>=15 then cp end,
-case when a.i<=50000 then @application_source.referral when a.i%7=0 then @application_source.direct else @application_source.search end,
-@application_status.applied+currentstep-1,applied,if(a.i%11=0,'I would like to discuss my experience with the team.',null) from _app a join _person p on p.i=a.cp""",actor='candidate_profile_id')
+src,@application_status.applied+currentstep-1,applied,
+if(draw(a.i,100,560)<if(quality>=60,17,5),
+['I am interested in the ','I would like to apply for the ','Please consider me for the ','I am writing about the '][1+draw(a.i,4,561)]||role_name||' position. '||
+['I can share a sample of my work in ','My recent training covered ','I would welcome a chance to discuss ','I am especially interested in '][1+draw(a.i,4,562)]||skill_name||'.',null)
+from _app a join _person p on p.i=a.cp join job_role jr on jr.id=roleof(j) join skill sk on sk.id=skillof(p.r,draw(a.i,4,563))""",actor='candidate_profile_id')
 put('application_status_history',"""select (i-1)*5+k,i,if(k=1,null,@application_status.applied+k-2),
 if(k>laststep,@application_status.rejected,@application_status.applied+k-1),
-if(k=1,cp,rec(org(j))),if(k=5 and currentstep=5,joined,applied+[0,2,5,9,14][k]*interval 1 day),null
+if(k=1,cp,rec(org(j))),if(k>laststep,reject_at,[applied,short_at,meet_at,offer_at,joined][k]),null
 from _app cross join range(1,6)z(k) where k<=laststep+if(currentstep=6,1,0)""",actor='changed_by')
 put('application_answer',"""select (i-1)*3+k,i,(j-1)*3+k,
-case when k=1 then (j-1)*5+1+draw(i,3,8) when k=2 then (j-1)*5+4+draw(i,2,11) end,if(k=3,'My most recent field study.',null)
-from _app cross join range(1,4)z(k) where j<=20000 and (k<=2 or i%4=0)""",stamp="'2026-10-01'")
-put('candidate_shortlist',"""select i,j,cp,i,rec(org(j)),applied+interval 2 day,case when currentstep=6 then @shortlist_status.removed when laststep>=3 then @shortlist_status.advanced else @shortlist_status.active end from _app where laststep>=2
+case when k=1 then (j-1)*5+1+draw(i,3,8) when k=2 then (j-1)*5+4+draw(i,2,11) end,if(k=3,['A client delivery project','A supervised research project','An independent portfolio project','A team assignment'][1+draw(i,4,564)],null)
+from _app cross join range(1,4)z(k) where j<=20000 and (k<=2 or i%4=0)""",stamp="(select applied_at from job_application x where x.id=v.job_application_id)")
+put('candidate_shortlist',"""select i,j,cp,i,rec(org(j)),short_at,case when currentstep=6 then @shortlist_status.removed when laststep>=3 then @shortlist_status.advanced else @shortlist_status.active end from _app where laststep>=2
 union all select 5000000+i,i,950000+(i-1)%10000+1,null,rec(i),pub+interval 5 day,@shortlist_status.active from _job where i<=30000""",actor='shortlisted_by')
 put('interview',"""select i+5000000*k,i,rec(org(j)),@interview_type.phone+draw(i,3,3),k+1,
-if(k=0,applied+interval 4 day,timestamp '2026-12-20'),if(k=0,applied+interval 5 day,null),
-if(k=0,@interview_status.completed,@interview_status.scheduled+i%3) from _app cross join range(2)z(k) where laststep>=3 and (k=0 or s=7)""",actor='interviewer_user_account_id',stamp='scheduled_at')
+if(k=0,meet_at-interval 1 hour,timestamp '2026-12-20'+draw(i,12,565)*interval 1 day),if(k=0,meet_at,null),
+if(k=0,@interview_status.completed,@interview_status.scheduled+i%3) from _app cross join range(2)z(k) where laststep>=3 and (k=0 or s=7)""",actor='interviewer_user_account_id',stamp="if(round_number=1,scheduled_at-interval 12 hour, timestamp '2026-12-16')")
 put('interview_feedback',"""select id,id,interviewer_user_account_id,1+draw(id,5,33),
-case when id<=300000 then 'Recommended for the next stage.' else 'Reviewed practical experience and communication.' end,if(id<=300000,@recommendation_id.advance,@recommendation_id.hold) from interview where completed_at is not null""",stamp="'2026-12-17'",actor='evaluator_user_account_id')
-put('job_offer',"""select a.i,a.i,pos+if(s=37,2,s),pay(r,applicant.xp)+90000,'INR',@salary_frequency.annual,applied+interval 9 day,applied+if(s=37,interval 13 day,interval 19 day),
-if(s=1,joined,applied+interval 45 day),case when s=1 then @offer_status.accepted when s=37 then if(a.i%2=0,@offer_status.declined,@offer_status.expired) else @offer_status.pending end from _app a join _job b on b.i=a.j join (select i person_key,xp from _person) applicant on applicant.person_key=a.cp where laststep>=4""",stamp='offered_at')
-put('candidate_joining',"select id,id,job_position_id,expected_joining_date,@joining_status.joined from job_offer where offer_status_id=@offer_status.accepted",stamp='joining_date')
-put('application_rejection',"""select i,i,case when s=37 then @rejection_reason.offer_declined+i%2 else @rejection_reason.skills+draw(i,4,9) end,rec(org(j)),applied+[2,5,9,14][laststep]*interval 1 day,null from _app where currentstep=6""",actor='rejected_by')
+case when exists(select 1 from _app m where m.i=interview.job_application_id and m.laststep>=4) then 'Recommended for the next stage.' else 'Reviewed practical experience and communication.' end,if(exists(select 1 from _app m where m.i=interview.job_application_id and m.laststep>=4),@recommendation_id.advance,@recommendation_id.hold) from interview where completed_at is not null""",stamp="(select completed_at + (5+draw(x.id,320,785))*interval 1 minute from interview x where x.id=v.interview_id)",actor='evaluator_user_account_id')
+put('job_offer',"""select a.i,a.i,pos+if(s=37,2,s),pay(r,applicant.xp)+90000,'INR',@salary_frequency.annual,offer_at,
+case when s=37 and not withdrew and a.i%2=1 then reject_at else offer_at+case when s=37 then 8 when currentstep=5 then 5+draw(a.i,7,566) else 18+draw(a.i,8,566) end*interval 1 day end,
+if(currentstep=5,joined,offer_at+(26+draw(a.i,36,567))*interval 1 day),case when currentstep=5 or withdrew then @offer_status.accepted when s=37 then if(a.i%2=0,@offer_status.declined,@offer_status.expired) else @offer_status.pending end from _app a join _job b on b.i=a.j join (select i person_key,xp from _person) applicant on applicant.person_key=a.cp where laststep>=4""",stamp='offered_at')
+put('candidate_joining',"select id,id,job_position_id,expected_joining_date,@joining_status.joined from job_offer where offer_status_id=@offer_status.accepted and id in (select i from _app where joined is not null)",stamp='joining_date')
+put('application_rejection',"""select i,i,case when withdrew then @rejection_reason.withdrawn_after_acceptance when s=37 then @rejection_reason.offer_declined+i%2 else @rejection_reason.skills+draw(i,4,9) end,rec(org(j)),reject_at,null from _app where currentstep=6""",actor='rejected_by')
 put('job_search_history',"""select i,(i-1)%950000+1,role_name,cityof(i),id,1+draw(i,5,12),1+draw(i,3,6),iso(i%480000),if(i%12=0,0,1+draw(i,210,3)) from range(1,2000001) r(i) join job_role on id=roleof(i)""",actor='candidate_profile_id')
 put('saved_job',"select i,cp,j,applied-interval 1 hour from _app where i<=500000",actor='candidate_profile_id')
-put('candidate_referral',"select i,cp,rec(j),j,applied-interval 3 hour,@referral_status.accepted from _app where i<=50000",actor='referrer_user_account_id',stamp='referral_date')
+put('candidate_referral',"select i,cp,rec(org(j)),j,applied-interval 3 hour,@referral_status.accepted from _app where src=@application_source.referral",actor='referrer_user_account_id',stamp='referral_date')
 put('profile_view',"""select i,cp,rec(org(j)),org(j),applied+interval 1 hour,null from _app where i<=2000000""",actor='viewer_user_account_id')
 put('candidate_bookmark_history',"select id,candidate_profile_id,viewer_user_account_id,organisation_id,@action_type.bookmark,viewed_at+interval 2 minute from profile_view where id<=250000",actor='user_account_id')
 # The gig pool reuses identities but owns its own worker profiles and assignments.
@@ -295,7 +331,7 @@ put('gig_application',"""select i+k*90000,i,1+(i-1+50*k)%90000,
 case when k=0 and i<=80000 then @gig_application_status.accepted when i>80000 then @gig_application_status.pending when k=2 and i%3=0 then @gig_application_status.withdrawn else @gig_application_status.rejected end,
 if(i<=80000,dt-15,date '2026-12-12'),if(i>80000 or k=2 and i%3=0,null,emp(o)),if(i>80000 or k=2 and i%3=0,null,dt-10),
 if(i<=80000 and k>0 and not(k=2 and i%3=0),'Another applicant was selected',null)
-from _gig cross join range(3)z(k) where i<=90000""",actor='gig_worker_profile_id')
+from _gig cross join range(9)z(k) where i<=90000 and k<=floor(pow(draw(i,100000,805)/100000.0,2)*9)""",actor='gig_worker_profile_id')
 put('gig_assignment',"""select i,i,'SIM-FULFIL-'||i%3,'TEST-HANDOFF-'||i,if(i<=70000,@assignment_status.completed,@assignment_status.assigned),dt-9,
 if(i<=70000,dt,null),if(i<=70000,dt+(days_n-1)::int+interval 18 hour,null),if(i<=70000,dt+days_n::int,dt-8) from _gig where i<=80000""")
 put('gig_earning_reference',"""select i+k*80000,i,'SIM-FULFIL-'||i%3,'TEST-EARN-'||i||'-'||k,
@@ -306,20 +342,20 @@ put('gig_rating',"""select i,i,i,o,emp(o),1+draw(i,5,429),null,dt+(days_n+1)::in
 # The same underlying accounts and devices are used by sessions, logins and audits.
 put('registered_device',f"""select i,case when i<=850000 then i when i<=950000 then i-850000 else i+50000 end,sha256('test-device-'||i),
 ['Notebook','Phone','Tablet'][1+i%3],@device_type.laptop+i%3,['Linux','Android','iPadOS'][1+i%3],'2024-03-05',
-if(i<=850000,'2026-12-18 11:00','2026-11-30'),if(i between 850001 and 900000,@device_status.inactive+i%3,@device_status.active) from {rng(1000000)}""",actor='user_account_id')
+case when i<=810000 then recent(i)+interval 5 minute when i between 950001 and 990000 then recent(i+50000)+interval 5 minute else timestamp '2026-11-30' end,if(i between 850001 and 900000,@device_status.inactive+i%3,@device_status.active) from {rng(1000000)}""",actor='user_account_id')
 put('device_status_history',"""select id-850000,id,@device_status.active,device_status_id,user_account_id,'2026-12-01',if(device_status_id=@device_status.revoked,@revocation_reason.replacement,null) from registered_device where id between 850001 and 900000""",actor='changed_by')
-temp('ses',"""select i+k*850000 sid,i,k,
-case k when 0 then timestamp '2025-04-01'+draw(i,220,88)*interval 1 day when 1 then timestamp '2026-01-01'+draw(i,145,33)*interval 1 day else timestamp '2026-12-18 10:00' end +(i%60)*interval 1 minute login_tm
+temp('ses',"""select i+k*850000 sid,if(i>810000,i+190000,i) uid,if(i>810000,i+140000,i) dev,k,
+case k when 0 then timestamp '2025-04-01'+draw(i,220,88)*interval 1 day when 1 then timestamp '2026-01-06'+draw(i,145,33)*interval 1 day else recent(uid) end login_tm
 from range(1,850001)t(i) cross join range(3)z(k)""")
-put('identity_session',"""select sid,i,i,sha256('test-session-'||sid),login_tm,login_tm+interval 5 minute,login_tm+interval 8 hour,
-if(k=2 and i%3=0,null,login_tm+if(k=0,interval 8 hour,interval 40 minute)),
-case when k=2 and i%3=0 then @session_status.active when k=0 then @session_status.expired when k=1 and i%4=0 then @session_status.revoked else @session_status.ended end from _ses""",actor='user_account_id')
-put('login_history',"""select sid,i,login_tm,'192.0.2.'||(1+i%250),i,@login_status.success,null from _ses union all
+put('identity_session',"""select sid,uid,dev,sha256('test-session-'||sid),login_tm,login_tm+interval 5 minute,login_tm+interval 8 hour,
+if(k=2 and login_tm>timestamp '2026-12-18 04:00' and uid%3=0,null,login_tm+if(k=0,interval 8 hour,interval 40 minute)),
+case when k=2 and login_tm>timestamp '2026-12-18 04:00' and uid%3=0 then @session_status.active when k=0 then @session_status.expired when k=1 and uid%4=0 then @session_status.revoked else @session_status.ended end from _ses""",actor='user_account_id')
+put('login_history',"""select sid,uid,login_tm,'192.0.2.'||(1+uid%250),dev,@login_status.success,null from _ses union all
 select 2550000+i,case when i<=240000 then i when i<=330000 then 960001+i%10000 when i<=390000 then 1000001+i%50000 else null end,
 timestamp '2026-12-12'+(i%7200)*interval 1 minute,'198.51.100.'||(1+i%250),case when i<=240000 then i end,@login_status.failed,
 case when i<=240000 then @failure_reason.invalid_credentials when i<=330000 then @failure_reason.account_restricted when i<=390000 then @failure_reason.device_limit else @failure_reason.other end
 from range(1,450001)z(i)""")
-put('candidate_activity',"""select sid,i,@activity_type.login,login_tm,'Successful login' from _ses
+put('candidate_activity',"""select sid,uid,@activity_type.login,login_tm,'Successful login' from _ses where uid<=1000000
 union all select 2550000+i,i,if(i%2=0 and quality>=15,@activity_type.resume_download,@activity_type.profile_update),iso(i),if(i%2=0 and quality>=15,'Downloaded own resume','Updated profile') from _person where i<=450000""",actor='candidate_profile_id')
 put('sourcing_request',"""select i,i,o,emp(o),@sourcing_request_type.targeted+i%2,'Identify suitable candidates for '||role_name,10,@request_status.open,pub+interval 1 day,'2026-12-30',null from _job join job_role on id=r where i<=30000""",actor='requested_by')
 put('consultant_request',"""select id+k*30000,id,1050001+(id-1+17*k)%10000,requested_by,case when k=0 then @request_status.accepted when id%3=0 then @request_status.pending else @request_status.declined end,
@@ -329,7 +365,7 @@ put('outreach_batch',"""select id,id,rec(id),'Role outreach '||id,@outreach_chan
 put('outreach_recipient',"""select (id-1)*10+k,id,1+(id-1+50000*k)%950000,
 case when k=10 then @recipient_status.failed when k<4 then @recipient_status.responded else @recipient_status.delivered end,
 started_at+k*interval 1 minute,if(k<4,started_at+interval 1 day,null),if(k<4,@response_type.interested+k%2,null),null from outreach_batch cross join range(1,11)z(k)""",stamp='contacted_at')
-put('sourcing_request_shortlist',"""select row_number() over(order by id),job_requirement_id,id,shortlisted_by,shortlisted_at from candidate_shortlist where job_requirement_id<=30000 and (job_application_id is null or (id-1)//50000 in (16,17,18,19))""",actor='added_by')
+put('sourcing_request_shortlist',"""select row_number() over(order by id),job_requirement_id,id,shortlisted_by,shortlisted_at from candidate_shortlist where job_requirement_id<=30000 and (job_application_id is null or id in (select i from _app where s between 17 and 20))""",actor='added_by')
 # Subscription periods and wallet credits. All billing is in INR.
 put('subscription_plan',"""select i,'Team '||i,'TEAM-'||i,'Team access plan '||i,@billing_cycle.monthly+if(i<=10,2,i%2),10000+1000*i,1,i<>14 from range(1,15)t(i)""")
 put('plan_entitlement',"""select (id-1)*5+k,id,@entitlement_type.seats+k-1,'quota',[5+id,2+(id%2),50*id,100*id,25*id][k] from subscription_plan cross join range(1,6)z(k)""")
@@ -343,31 +379,33 @@ adm(o),case when k=0 then least(dt-1,date '2026-12-01') when k=1 then least(dt,d
 put('licence',"""select i,o,i,'LIC-'||i,5+plan_id,2+plan_id%2,case when i<=50000 then @licence_status.active when i<=51000 then @licence_status.expired when i<=52000 then @licence_status.revoked when i<=53000 then @licence_status.suspended else @licence_status.inactive end from _sub""",stamp="if(id<=50000,'2026-01-01',if(id<=52000,'2025-01-01','2026-12-02'))")
 put('licence_seat',"""select i+50000*k,i,[emp(i),rec(i),rec(i+1),adm(i),rec(i),rec(i+1)][k+1],adm(i),
 if(k>=4,date '2026-01-01',if(k in (1,2),date '2026-01-05',date '2026-01-01')),if(k>=4,date '2026-01-04',null),
-case when k<4 then @seat_status.active when k=4 then @seat_status.revoked else @seat_status.expired end from _org cross join range(6)z(k)""",actor='assigned_by')
+case when k<4 then @seat_status.active when k=4 then @seat_status.revoked else @seat_status.expired end from _org cross join range(6)z(k) where k not in (2,3) or k=2 and draw(i,10,806)<7 or k=3 and draw(i,10,807)<6""",actor='assigned_by')
 temp('payment',"""select i,org(i) o,case when i<=50000 then i when i>250000 and i<=252000 then i-200000 end sub,
-case when i<=50000 or i between 250001 and 252000 then 10000+1000*(1+(i-1)%10) else 500 end amt,
+case when i<=50000 or i between 250001 and 252000 then 10000+1000*(1+(i-1)%10) else 100+25*draw(i,61,570) end amt,
 case when i<=252000 then 0 else 1+(i%4) end status_n,
-case when i<=50000 then timestamp '2026-01-01' when i<=250000 then timestamp '2026-01-02'+((i-50001)//50000)*interval 1 day when i<=252000 then timestamp '2025-01-01' else timestamp '2026-12-16' end dt from range(1,262001)t(i)""")
+case when i<=50000 then timestamp '2026-01-01' when i<=250000 then timestamp '2026-01-02'+(65*((i-50001)//50000)+draw(i,10,571))*interval 1 day when i<=252000 then timestamp '2025-01-01' else timestamp '2026-12-16' end dt from range(1,262001)t(i)""")
 put('payment_order',"""select i,o,sub,'ORD-'||i,'DEMO-PAY-'||i,amt,1,@payment_status.successful+status_n,dt,if(status_n=0,dt+interval 1 minute,null) from _payment""")
 put('payment_transaction',"""select i,i,'TEST-TXN-'||i,if(sub is null,@transaction_type.recharge,@transaction_type.capture),@transaction_status.successful+status_n,amt,1,if(status_n=1,null,dt+interval 1 minute) from _payment""",stamp="coalesce(processed_at,'2026-12-16')")
 put('invoice',"""select i,o,sub,i,'INV-'||i,dt,dt+interval 15 day,amt,1,@invoice_status.paid from _payment where sub is not null""",stamp="invoice_date")
-put('refund',"""select i,i,'REF-'||i,500,1,case when i%9=0 then @refund_status.pending when i%11=0 then @refund_status.failed else @refund_status.successful end,
-emp(i),'2026-02-01',if(i%9=0,null,'2026-02-02'),'Service adjustment' from _org where i<=5000""",actor='requested_by')
-put('wallet',"select i,i,null,1,1988-if(i<=30000,10,0),@wallet_status.active from _org",stamp="'2026-01-01'",up="'2026-12-17'")
-put('wallet_ledger',"""select i-50000,o,@transaction_type.recharge,'payment_transaction',i,500,500*((i-1)//50000),'Credit purchase',dt+interval 1 minute from _payment where i between 50001 and 250000
-union all select 200000+id,id,@transaction_type.debit,'outreach_batch',id,-10,1990,'Batch outreach',started_at from outreach_batch
-union all select 230000+i,g,@transaction_type.debit,'profile_download_history',i,-2,2000-if(g<=30000,10,0)-2*s,'Profile download',timestamp '2026-11-10'+s*interval 1 hour from _app where s<=6""",stamp='transaction_timestamp')
+put('refund',"""select i,i,'REF-'||i,50*(1+draw(i,100,572)),1,case when i%9=0 then @refund_status.pending when i%11=0 then @refund_status.failed when draw(i,40,811)=0 then @refund_status.cancelled else @refund_status.successful end,
+emp(i),dt,if(i%9=0,null,dt+(1+draw(i,8,573))*interval 1 day),'Service adjustment' from (select i, timestamp '2026-01-03'+draw(i,325,574)*interval 1 day dt from _org) adj where i<=5000""",actor='requested_by')
+temp('postings',"""select i-50000 entry_id,o w,@transaction_type.recharge kind,'payment_transaction' reference_kind,i rid,amt val,'Credit purchase' note,dt+interval 1 minute ts from _payment where i between 50001 and 250000
+union all select 200000+id,id,@transaction_type.debit,'outreach_batch',id,-10,'Batch outreach',started_at from outreach_batch
+union all select 230000+i,g,@transaction_type.debit,'profile_download_history',i,-2,'Profile download',applied+interval 90 minute from _app where s<=6""")
+put('wallet',"select w,w,null,1,sum(val),@wallet_status.active from _postings group by w order by w",stamp="'2026-01-01'",up="'2026-12-18 12:00'")
+put('wallet_ledger',"""select entry_id,w,kind,reference_kind,rid,val,sum(val) over(partition by w order by ts,entry_id),note,ts from _postings order by entry_id""",stamp='transaction_timestamp')
 put('credit_consumption',"""select id-200000,wallet_id,if(reference_type='outreach_batch',@service_type.outreach,@service_type.download),reference_type,reference_id,-amount,transaction_timestamp,@consumption_status.successful from wallet_ledger where amount<0""",stamp='consumed_at')
 put('profile_download_history',"""select a.i,g,rec(g),cp,l.id,2,l.transaction_timestamp from _app a join wallet_ledger l on l.id=a.i+230000 where s<=6""",actor='downloaded_by')
 # Preferences, community and support.
 put('notification_preference',"""select i,i,@notification_type.job_alert,@channel.email,i%3<>0 from _person""",actor='user_account_id',stamp="'2025-12-01'")
 put('job_alert_preference',"""select i,i,role_name||' opportunities',r,city,1+i%2,1+i%3,pay(r,xp),pay(r,xp)+240000,1,@frequency.daily+i%3,true from _person join job_role on id=r where i<=200000""",actor='user_account_id',stamp="'2025-12-01'")
-put('notification',"""select i,i,@notification_type.security,'New account activity','event/account/'||i,timestamp '2026-11-01'+(i%10)*interval 1 day,
-if(i%4=0,null,timestamp '2026-11-20') from _person where i<=950000
-union all select 950000+i,i,@notification_type.job_alert,'New opportunities','event/alert/'||i,'2026-11-11','2026-11-21' from _person where i<=50000""")
-put('notification_delivery',"""select id,id,@channel.in_app,'DEMO-IN-'||id,@delivery_status.delivered,created_at,created_at+interval 1 second,null from notification
-union all select id+1000000,id,@channel.email,'DEMO-EMAIL-'||id,if(id%20=0,@delivery_status.failed,@delivery_status.delivered),created_at,
-if(id%20=0,null,created_at+interval 5 second),if(id%20=0,'Synthetic delivery failure',null) from notification where id<=500000""",stamp='attempted_at')
+put('notification',"""with messages as (
+select i n,i u,@notification_type.security typ,['New sign-in','Device activity','Account activity summary','Security settings updated','Login confirmation'][1+draw(i,5,575)] title,'event/account/'||i message_ref from _person where i<=950000
+union all select 950000+i,i,@notification_type.job_alert,'New openings for '||role_name,'event/alert/'||i from _person join job_role on id=r where i<=50000)
+select *,timestamp '2026-11-01'+draw(n,58000,576)*interval 1 minute sent,if(draw(n,100,577)<if(typ=@notification_type.security,62,39),sent+(1+draw(n,3600,578))*interval 1 minute,null) from messages""")
+put('notification_delivery',"""select id,id,@channel.in_app,'DEMO-IN-'||id,@delivery_status.delivered,created_at,created_at+(1+draw(id,8,579))*interval 1 second,null from notification
+union all select id+1000000,id,@channel.email,'DEMO-EMAIL-'||id,if(draw(id,20,750)=0,@delivery_status.failed,@delivery_status.delivered),created_at,
+if(draw(id,20,750)=0,null,created_at+(2+draw(id,50,580))*interval 1 second),if(draw(id,20,750)=0,'Synthetic delivery failure',null) from notification where id<=500000""",stamp='attempted_at')
 put('user_language_preference',"select i,i,if(i%3=0,2,1),'2025-12-01' from _person",actor='user_account_id',stamp="'2025-12-01'")
 put('user_privacy_setting',"select i,i,@privacy_setting_type.profile_visibility,if(i>950000,'private','registered'),'2025-12-01' from _person",actor='user_account_id',stamp="'2025-12-01'")
 put('community_post',"""select i,i,'Preparing for a '||role_name||' interview','Which tools do you use for '||lower(skill_name)||'?',@post_status.published,'2026-03-01','2026-03-02' from _person join job_role j on j.id=r join skill v on v.id=skillof(r,0) where i<=60000""")

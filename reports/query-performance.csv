@@ -1,0 +1,37 @@
+﻿version,case,task,readers,runs,p50_ms,p95_ms,p99_ms,completed_per_second,cpu_seconds,wall_seconds,errors
+v1,Q01,City autocomplete,1,100,0.954,1.149,1.303,980.28,0.148,0.102,0
+v1,Q02,Candidates in one city with two to eight years of experience,1,100,10.437,10.616,10.683,93.25,3.504,1.072,0
+v1,Q03,Application pipeline by current stage for a one-day intake cohort,1,100,6.582,7.02,7.316,147.06,1.639,0.68,0
+v1,Q03,Application pipeline by current stage for a one-day intake cohort,4,100,11.834,16.399,17.073,299.63,2.199,0.334,0
+v1,Q04,Account login history,1,100,6.259,8.49,9.17,137.9,1.394,0.725,0
+v1,Q05,Current recruiters for an organisation,1,100,2.08,2.579,2.677,451.35,0.244,0.222,0
+v1,Q06,Upcoming published gigs by city,1,100,4.784,6.104,7.155,193.67,0.784,0.516,0
+v1,Q07,Seat usage and remaining capacity,1,100,3.045,3.689,4.335,311.18,0.442,0.321,0
+v1,Q08,Outreach responses by status for one batch,1,100,0.922,1.035,1.072,1024.34,0.159,0.098,0
+v1,Q09,Latest ledger movements,1,100,6.917,8.546,8.679,135.16,2.462,0.74,0
+v1,Q10,Delivery attempts for one message,1,100,2.765,3.249,3.32,338.86,0.533,0.295,0
+v1,Q11,Job funnel totals from daily facts,1,100,22.874,23.651,32.623,43.59,8.326,2.294,0
+v2 before sorting,Q01,City autocomplete,1,100,0.949,1.109,1.227,992.4,0.147,0.101,0
+v2 before sorting,Q02,Candidates in one city with two to eight years of experience,1,100,12.069,15.067,15.793,79.53,4.105,1.257,0
+v2 before sorting,Q03,Application pipeline by current stage for a one-day intake cohort,1,100,68.993,70.522,84.034,14.22,26.216,7.033,0
+v2 before sorting,Q03,Application pipeline by current stage for a one-day intake cohort,4,100,158.833,185.978,198.303,22.58,27.438,4.429,0
+v2 before sorting,Q04,Account login history,1,100,5.953,12.837,18.223,127.1,1.408,0.787,0
+v2 before sorting,Q05,Current recruiters for an organisation,1,100,2.071,2.285,2.327,462.28,0.23,0.216,0
+v2 before sorting,Q06,Upcoming published gigs by city,1,100,4.628,4.843,4.901,207.71,0.748,0.481,0
+v2 before sorting,Q07,Seat usage and remaining capacity,1,100,2.948,3.381,3.606,319.83,0.446,0.313,0
+v2 before sorting,Q08,Outreach responses by status for one batch,1,100,1.007,1.135,1.195,945.08,0.173,0.106,0
+v2 before sorting,Q09,Latest ledger movements,1,100,8.371,12.147,12.617,107.98,3.126,0.926,0
+v2 before sorting,Q10,Delivery attempts for one message,1,100,4.507,5.333,5.44,210.13,1.103,0.476,0
+v2 before sorting,Q11,Job funnel totals from daily facts,1,100,34.494,36.526,42.727,28.7,12.763,3.484,0
+v2,Q01,City autocomplete,1,100,0.986,1.179,1.418,943.56,0.155,0.106,0
+v2,Q02,Candidates in one city with two to eight years of experience,1,100,14.867,17.307,21.788,68.58,4.56,1.458,0
+v2,Q03,Application pipeline by current stage for a one-day intake cohort,1,100,7.412,11.635,14.396,121.84,1.279,0.821,0
+v2,Q03,Application pipeline by current stage for a one-day intake cohort,4,100,12.503,17.585,20.479,280.27,1.636,0.357,0
+v2,Q04,Account login history,1,100,6.429,6.876,7.236,145.17,1.342,0.689,0
+v2,Q05,Current recruiters for an organisation,1,100,2.124,2.573,3.126,438.27,0.247,0.228,0
+v2,Q06,Upcoming published gigs by city,1,100,4.609,4.892,5.195,207.72,0.729,0.481,0
+v2,Q07,Seat usage and remaining capacity,1,100,2.943,3.164,3.282,328.1,0.408,0.305,0
+v2,Q08,Outreach responses by status for one batch,1,100,0.956,1.085,1.317,992.23,0.163,0.101,0
+v2,Q09,Latest ledger movements,1,100,12.0,13.149,14.197,82.27,3.902,1.215,0
+v2,Q10,Delivery attempts for one message,1,100,5.502,6.607,6.656,169.82,1.366,0.589,0
+v2,Q11,Job funnel totals from daily facts,1,100,34.972,38.543,42.461,27.66,13.089,3.615,0

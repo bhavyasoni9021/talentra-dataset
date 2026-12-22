@@ -1,0 +1,45 @@
+﻿category,test,threshold,critical,v1,v2,v1_pass,v2_pass,query
+Business validity,Offer eligibility and salary,'= 4,True,4,4,True,True,See quality.py and evidence files
+Business validity,State machine and rejection reasons,'= 3,True,3,3,True,True,See quality.py and evidence files
+Business validity,Money and non-overlap rules,'= 4,True,4,4,True,True,See quality.py and evidence files
+Business validity,Impossible pay ranges,'= 0,True,0,0,True,True,select count(*) from job_salary where is_disclosed and (minimum_salary<0 or maximum_salary<minimum_salary)
+Referential integrity,Declared foreign keys,'= 666,True,666,666,True,True,See quality.py and evidence files
+Referential integrity,Lookup values in the correct category,'= 115,True,115,115,True,True,See quality.py and evidence files
+Production realism,Channels with both hires and non-hires,'>= 3,False,0,4,False,True,select count(*) from (select application_source_id from job_application a join lookup_value l on l.id=a.application_status_id group by 1 having countif(code='joined') between 1 and count(*)-1)
+Production realism,Accepted offers without a joining (%),'>= 1,False,0.0,8.401421609936614,False,True,select 100.0*countif(j.id is null)/count(*) from job_offer o join lookup_value v on v.id=o.offer_status_id left join candidate_joining j on j.job_offer_id=o.id where v.code='accepted'
+Production realism,Active seat holders with a recent session (%),'>= 10,False,0.0,36.09883816069383,False,True,with a as (select distinct user_account_id from licence_seat where revoked_at is null) select 100.0*count(distinct s.user_account_id)/count(distinct a.user_account_id) from a left join identity_session s on a.user_account_id=s.user_account_id and s.started_at>=timestamp '2026-11-19' and s.started_at<timestamp '2026-12-19'
+Production realism,Different hire counts among hiring employers,'>= 3,False,1,3,False,True,"select count(distinct n) from (select organisation_key,count(*) n from fact_hiring group by 1)"
+Production realism,Different gig applicant counts,'>= 5,False,1,9,False,True,"select count(distinct n) from (select gig_request_id,count(*) n from gig_application group by 1)"
+Production realism,Different active seat counts per licence,'>= 3,False,1,3,False,True,"select count(distinct n) from (select licence_id,count(*) n from licence_seat where revoked_at is null group by 1)"
+Production realism,Most frequent cover letter (%),'<= 10,False,100.0,0.042903022824408145,False,True,"select 100.0*max(n)/sum(n) from (select cover_letter,count(*) n from job_application where cover_letter is not null group by 1)"
+Production realism,"Jobs posted per active posting organisation, distinct counts",'>= 5,False,2,2,False,False,"select count(distinct n) from (select organisation_id,count(*) n from job_requirement where published_at is not null group by 1)"
+Completeness,Core candidate fields missing (rows),'= 0,True,0,0,True,True,"select count(*) from candidate_profile where nullif(trim(full_name::varchar),'') is null or nullif(trim(date_of_birth::varchar),'') is null or nullif(trim(city_id::varchar),'') is null or nullif(trim(user_account_id::varchar),'') is null"
+Completeness,Core application fields missing (rows),'= 0,True,0,0,True,True,"select count(*) from job_application where nullif(trim(candidate_profile_id::varchar),'') is null or nullif(trim(job_requirement_id::varchar),'') is null or nullif(trim(application_status_id::varchar),'') is null or nullif(trim(applied_at::varchar),'') is null or nullif(trim(application_source_id::varchar),'') is null"
+Completeness,Core job fields missing (rows),'= 0,True,0,0,True,True,"select count(*) from job_requirement where nullif(trim(organisation_id::varchar),'') is null or nullif(trim(job_title::varchar),'') is null or nullif(trim(job_role_id::varchar),'') is null or nullif(trim(vacancy_count::varchar),'') is null or nullif(trim(job_status_id::varchar),'') is null"
+Completeness,Core offer fields missing (rows),'= 0,True,0,0,True,True,"select count(*) from job_offer where nullif(trim(job_application_id::varchar),'') is null or nullif(trim(job_position_id::varchar),'') is null or nullif(trim(offered_at::varchar),'') is null or nullif(trim(currency_code::varchar),'') is null or nullif(trim(offered_salary::varchar),'') is null"
+Completeness,Incomplete disclosed salaries,'= 0,True,0,0,True,True,select count(*) from job_salary where is_disclosed and (minimum_salary is null or maximum_salary is null or currency_code is null)
+Uniqueness,Primary keys,'= 144,True,144,144,True,True,See quality.py and evidence files
+Uniqueness,Natural and composite keys,'= 32,True,32,32,True,True,See quality.py and evidence files
+Cross-module consistency,Application and hiring facts,'= 3,True,3,3,True,True,See quality.py and evidence files
+Cross-module consistency,Job and organisation totals,'= 7,True,7,7,True,True,See quality.py and evidence files
+Cross-module consistency,Referral applications without matching referral,'= 0,True,0,0,True,True,"select count(*) from job_application a join lookup_value l on l.id=a.application_source_id anti join candidate_referral r using(candidate_profile_id,job_requirement_id) where l.code='referral'"
+Cross-module consistency,Ledger recharges unlike payment amount,'= 0,True,0,0,True,True,select count(*) from wallet_ledger l left join payment_transaction p on l.reference_id=p.id where l.reference_type='payment_transaction' and l.amount is distinct from p.amount
+Cross-module consistency,Unexplained accepted offers without a join,'= 0,True,0,0,True,True,select count(*) from job_offer o join lookup_value v on v.id=o.offer_status_id left join candidate_joining j on j.job_offer_id=o.id left join application_rejection r on r.job_application_id=o.job_application_id left join lookup_value w on w.id=r.rejection_reason_id where v.code='accepted' and j.id is null and w.code is distinct from 'withdrawn_after_acceptance'
+Temporal realism,Audit timestamp ordering,'= 144,True,144,144,True,True,See quality.py and evidence files
+Temporal realism,Answers created before application,'= 0,True,225000,0,False,True,select count(*) from application_answer b join job_application a on a.id=b.job_application_id where b.created_at<a.applied_at
+Temporal realism,Distinct application-to-join day counts,'>= 20,False,1,75,False,True,"select count(distinct date_diff('day',applied_at,joining_date)) from job_application a join job_offer o on o.job_application_id=a.id join candidate_joining j on j.job_offer_id=o.id"
+Temporal realism,Distinct application-to-offer day counts,'>= 10,False,1,18,False,True,"select count(distinct date_diff('day',applied_at,offered_at)) from job_application a join job_offer o on o.job_application_id=a.id"
+Temporal realism,Distinct refund request days,'>= 30,False,1,325,False,True,select count(distinct requested_at::date) from refund
+Temporal realism,Current offers by distinct application day,'>= 15,False,4,34,False,True,select count(distinct applied_at::date) from job_application a join lookup_value v on v.id=a.application_status_id where code='offered'
+Temporal realism,Largest share of offers issued in one month (%),'<= 50,False,71.42857142857143,71.42857142857143,False,False,"select 100.0*max(n)/sum(n) from (select date_trunc('month',offered_at),count(*) n from job_offer group by 1)"
+Distribution and diversity,Distinct closing balances,'>= 50,False,2,432,False,True,select count(distinct current_balance) from wallet
+Distribution and diversity,Distinct refund amounts,'>= 20,False,1,100,False,True,select count(distinct refund_amount) from refund
+Distribution and diversity,Distinct notification titles,'>= 20,False,2,505,False,True,select count(distinct notification_title) from notification
+Distribution and diversity,Distinct completion scores,'>= 20,False,8,8,False,False,select count(distinct completion_percentage) from profile_completion
+Distribution and diversity,Distinct applicant counts by job,'>= 30,False,4,386,False,True,"select count(distinct n) from (select job_requirement_id,count(*) n from job_application group by 1)"
+Synthetic data safeguards,Emails outside reserved domain,'= 0,True,0,0,True,True,"select count(*) from (select email from user_account union all select email from candidate_contact) where email is null or not ends_with(email,'@talentra.invalid')"
+Synthetic data safeguards,Unexpected credential markers,'= 0,True,0,0,True,True,"select count(*) from user_credential where password_hash is null or not starts_with(password_hash,'!synthetic-disabled!')"
+Synthetic data safeguards,Identifiers without test prefix,'= 0,True,0,0,True,True,"select count(*) from organisation_identifier where identifier_value is null or not starts_with(identifier_value,'TEST-')"
+Synthetic data safeguards,Non-fictional phone format,'= 0,True,0,0,True,True,"select count(*) from user_account where phone_number is not null and not regexp_full_match(phone_number,'[+]120255501[0-9]{2}')"
+Reproducibility,Files matching SHA-256 manifest,'= 144,True,144,144,True,True,See quality.py and evidence files
+Reproducibility,Rebuilt logical table fingerprints,'= 144,True,144,144,True,True,See quality.py and evidence files

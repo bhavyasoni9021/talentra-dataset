@@ -1,103 +1,71 @@
-# Talentra synthetic dataset
+# Talentra synthetic recruitment dataset · v2.0.0
 
-This package contains 1,000,000 candidate profiles, 100,000 job requirements and 5,000,000 applications. Across 144 tables there are 100,311,895 rows, including audit events, status history, reference data and analytics. The snapshot date is 18 December 2026. Use the data only for testing and the hackathon.
+[Download the full v2 dataset (ZIP)](https://github.com/bhavyasoni9021/talentra-dataset/releases/download/v2.0.0/talentra-dataset-v2.0.0.zip) · [View the KPI scorecard](Talentra-KPI-Scorecard.pdf) · [Browse all releases](https://github.com/bhavyasoni9021/talentra-dataset/releases)
 
-## Start here
+Talentra models recruitment from a candidate’s first application to joining an employer. It includes 1,000,000 candidate profiles, 100,000 job requirements and 5,000,000 applications across 11 modules.
 
-Open [preview.csv](preview.csv) for a 120-row joined sample covering all six application stages. It samples each stage equally, so use the full tables to estimate prevalence. The [manifest](reports/manifest.csv) lists the row count, column count, compressed size and SHA-256 hash of each full table. The [validation results](reports/checks.csv) list all 1,325 checks.
+## Getting started
 
-The release ZIP includes the following folders.
+For the full dataset, choose **talentra-dataset-v2.0.0.zip** under the v2 release assets. Extract it and run the commands below from the extracted `Talentra` directory. The main branch and GitHub’s automatic source archives include the generator, SQL, KPI evidence and small sample only. The full dataset contains 144 Parquet files in `data/`.
 
-- `data/` contains one Zstandard-compressed Parquet file for each table. The files retain native timestamps, integers, decimal values and nulls.
-- `sample/` contains a 1,795-row subset across 144 tables with all referenced parent records. This is a small import test. Its totals do not represent the full dataset.
-- `reference/` includes geography, occupations and lookup categories used by the generator.
-- `reports/` contains the checks, manifest and summary.
+## Quality and coverage
 
-For upload, keep the ZIP intact. Extract it only when you need to use the files. The separate source folder and preview take up very little space. They omit the full tables and test subset.
+**Start with [the four-page KPI scorecard](Talentra-KPI-Scorecard.pdf).** The 18 December 2026 UTC snapshot has 101,514,358 synthetic rows across 144 tables in 11 modules. The score rose from **6.64 to 9.51 out of 10** under one project rubric. The brief set a target above seven. The [scoring rules](quality.py) apply the same thresholds to both versions.
 
-## Use the data
+The [original v1 release](https://github.com/bhavyasoni9021/talentra-dataset/releases/tag/v1.0.0) remains available for comparison. Use one version at a time. IDs and lookup codes can change between releases. The [preview](preview.csv) deliberately selects 20 applications in each of six stages. The [sample](sample) contains 2,358 rows with all declared parent references and serves as a small import fixture. Neither sample represents the full population.
 
-Run the following commands from the extracted Talentra folder. Python 3.12 and DuckDB 1.4.4 were used for generation. With a different Python version, use a compatible 3.12 environment for the pinned dependency.
+## What the team can demonstrate
 
-```sh
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python use.py verify
-```
+The project preserves one million profiles, 100,000 requirements, five million applications, 50,000 confirmed joins and the six required stage totals. The generator now varies demand within industries, hiring volume, decision delays, referral outcomes, withdrawals, licence activity, gig demand, wallet credits, refunds, notification titles and delivery times. It orders applications by date for local scans.
 
-The verification command compares the data against the saved manifest. To inspect a single table in a spreadsheet, export the first thousand rows or a full table as needed.
+- Start with [the source breakdown](reports/sources.csv). In v1, every referral turned into a hire. In v2, 2,289 of 51,334 referrals joined. Direct applications, campus hiring and search produced hires too. These outcomes reflect generator choices.
+- Show the difference between current and historical stages in [the pipeline](reports/pipeline.csv). Of 350,000 offers issued, 250,000 remain pending, 54,586 were accepted, 22,689 were declined and 22,725 expired. Of the acceptances, 4,586 later withdrew. The application closes as rejected with the explicit reason withdrawn_after_acceptance. Offer acceptance excludes pending and expired offers. The snapshot includes unresolved cases, so conversion can change over time.
+- Open [the business measures](reports/business-kpis.csv) for 25 definitions, proposed owners, units, numerators, denominators and SQL. Each count or sum uses a denominator of one. Rates use the stated population. Job summaries group by application day, organisation summaries by event day. Net subscription revenue uses capture dates, excludes recharges and deducts only successfully paid refunds. Counts of applications and hires and the revenue total reconcile to the source records.
+- Show [local read performance](reports/query-performance.csv). Q03 counts applications and distinct jobs per stage for the 4 December intake. Ordering the same v2 records by application date lowered single-reader p95 from 70.522 ms to 11.635 ms in this run. V1 took 7.020 ms. The data distributions differ between versions. The sort comparison within v2 is more informative. Times vary by machine and workload.
 
-```sh
-python use.py csv job_application --limit 1000 --out preview-export
-python use.py csv job_requirement --out job-export
-```
+## How the grade works
 
-Running `python use.py csv all` exports all tables. This consumes considerably more space than the ZIP. Large tables also exceed spreadsheet row limits.
+[Scorecard totals](reports/scorecard.csv) link to [44 criteria](reports/quality-rules.csv) and [1,325 validation checks](reports/checks.csv). Within each dimension, divide the number of passed criteria by the total and multiply by ten. Multiply each dimension by its percentage weight and sum the unrounded results. Groups of related assertions pass only if every assertion passes. Core validations and critical criteria must all pass, even when the weighted score is high. Green starts above 7, excellent at 8.5, amber covers 5 through 7, red is below 5. A failed critical check overrides the grade. V1 failed the answer chronology check even though all core checks passed. V2 passed 41 of 44 criteria including every critical check.
 
-### PostgreSQL
+Integrity and validity get 30% together because broken joins or impossible transactions undermine reports. Behaviour, time and diversity get 35% together to expose repetitive patterns. The remaining 35% covers completeness, uniqueness, consistency, synthetic safeguards and repeatability. The realism thresholds test for variety and excessive concentration. They are project judgements chosen for this simulation. They do not establish statistical similarity to a real employer population. The score excludes the business outcomes and timing measurements.
 
-The loader requires the PostgreSQL client tools on PATH and a running server. Use a fresh local database with enough space for tables, indexes and transaction logs. The following example loads just the small subset.
+Three issues remain. Posting organisations publish only one or two jobs. December contains 71.43% of offers. Completion has only eight scores. A future version could vary employer size, move pending offers into realistic rolling windows and break completion into finer components. Other limitations include fixed target counts, template text, 30,000 intentional lookalike profile pairs, a single billing currency and synthetic authentication data. The privacy checks cover selected fields only. These records should not guide real hiring or labour-market decisions.
+
+## Repeat the checks
+
+Use Python 3.12 and run these commands from this directory. The checked-in evidence files contain the measured release results. The commands below write separate audit results so the original measurements stay available.
 
 ```sh
-createdb talentra_demo
-python use.py postgres --data sample --dbname talentra_demo
-psql -d talentra_demo -c 'SELECT count(*) FROM talentra.job_application'
+python3 -m pip install -r requirements.txt
+python3 use.py verify
+python3 validate.py data --report audit
+python3 quality.py data audit evidence/rebuild_v2.csv audit/quality.json
+python3 business.py data audit/business.json
+python3 benchmark.py data audit/benchmark
 ```
 
-Use a separate database for the full load.
+The quick check reuses the recorded second-build comparison. To independently test reproducibility, allow space for another full build and temporary sorting files. The generator uses seed 20261218. The manifest verifies the exact release files. Regenerated physical file hashes may differ with row ordering. The comparison uses counts, XOR and sums of DuckDB row hashes over all columns. These are practical reproducibility checks, not a proof of equality.
 
 ```sh
-createdb talentra_full
-python use.py postgres --dbname talentra_full
+python3 generate.py rebuilt
+python3 compare.py data rebuilt audit/rebuild.csv
+python3 quality.py data audit audit/rebuild.csv audit/quality.json
 ```
 
-The loader creates the `talentra` schema in one transaction. It stops if that schema already exists. It streams each table through a temporary compressed CSV and installs keys after loading. The two SQL files show the table definitions and post-load constraints. The Python loader runs these steps itself. The final sample was imported into PostgreSQL 14 with all 666 foreign keys validated. Full-size data checks ran against Parquet in DuckDB. Full-scale PostgreSQL import, performance benchmarking, security controls, and restore testing remain separate tasks.
-
-### Rebuild from source
+To repeat the baseline comparison with v1 extracted into a neighbouring directory named `Talentra-v1`, use the following commands. The quality command deliberately returns a failing exit status for v1.
 
 ```sh
-python generate.py regenerated
-python validate.py regenerated --report recheck
+python3 validate.py ../Talentra-v1/data --report audit-v1
+python3 business.py ../Talentra-v1/data audit-v1/business.json
+python3 quality.py ../Talentra-v1/data audit-v1 evidence/rebuild_v1.csv audit-v1/quality.json
 ```
 
-The generator uses fixed seed 20261218, deterministic assignment rules, a fixed calendar and the included reference files. The validation program checks keys, ranges, distributions, time order, application transitions, interview and offer links, non-overlapping worker assignments, wallet balances and reporting totals. Parallel execution can change physical row order and file hashes. Compare logical records by ID and validate a rebuild using its own report. Use `--resume` only for an interrupted generation with unchanged code and reference files.
+The [evidence folder](evidence) stores baseline and revised results, repeat-build comparisons, the before-sort timings and the raw read tests. Run `python3 scorecard.py` with ReportLab installed to render this release's PDF and CSVs from the saved evidence. The narrative is specific to v2.0.0. Review it after any data changes.
 
-## Contents
+## PostgreSQL and scope
 
-| Module | Tables | Rows |
-|---|---:|---:|
-| 01 Master data | 22 | 8,073 |
-| 02 Profile | 20 | 20,228,696 |
-| 03 Jobs and applications | 21 | 27,901,840 |
-| 04 Administration | 16 | 23,617,771 |
-| 05 Organisations | 7 | 415,000 |
-| 06 Gig marketplace | 10 | 1,530,000 |
-| 07 Licences and devices | 4 | 1,404,000 |
-| 08 Sourcing | 5 | 590,000 |
-| 09 Subscriptions and payments | 12 | 1,954,084 |
-| 10 Notifications and community | 12 | 6,145,692 |
-| 11 Analytics | 15 | 16,516,739 |
-| **Total** | **144** | **100,311,895** |
+[Schema](postgres-schema.sql), [constraints](postgres-constraints.sql) and [business SQL](business.sql) accompany the dataset. To test the sample, use an empty PostgreSQL database and `python3 use.py postgres --data sample --dbname talentra_demo`. Use a different fresh database for a full load. The loader creates a schema named talentra. Set the search path to talentra and pg_catalog, and the session time zone to UTC before using the queries.
 
-| Current application stage | Applications | Share |
-|---|---:|---:|
-| Applied | 2,500,000 | 50% |
-| Shortlisted | 1,000,000 | 20% |
-| Interviewed | 500,000 | 10% |
-| Offered | 250,000 | 5% |
-| Joined | 50,000 | 1% |
-| Rejected | 700,000 | 14% |
+This run checked v2 with DuckDB 1.4.4. The isolated PostgreSQL test could not initialise shared memory. No v2 PostgreSQL validation, write throughput, service latency, recovery, real access control or live integration is claimed. [Negative cases](negative-cases.csv) are proposed application tests.
 
-The snapshot has 55,000 open, 10,000 paused, 15,000 closed, 10,000 expired and 10,000 draft requirements. Historical submissions on closed, paused and expired jobs predate those status changes. The 350,000 offer records include people who subsequently joined or were rejected. The 250,000 offered applications are those still in the offered stage.
-
-## Assumptions and limits
-
-- Candidate identity data is synthetic. There are 30,000 intentionally duplicate-like profiles with distinct accounts and 146,922 names containing non-ASCII characters. The 950,000 people who applied have unique candidate and job pairs. The remaining 50,000 have no applications. Name combinations, organisations, documents, and employment histories are simulated. Any resemblance to real people or employers is incidental.
-- Emails and web references use the reserved .invalid domain. Phone examples are limited to 100 fictional numbers. Other phone fields are null. Credentials are deliberately disabled synthetic placeholders. Integration identifiers and message delivery records are simulated. No live services were contacted to create events.
-- Profile completion uses a baseline of 20 points and awards points for a headline, resume, additional language, salary information, summary, project, certification and a second resume version. The experience and completion bands match the supplied target percentages. Hiring is simulated in occupational cohorts. This produces deliberate correlations and is unsuitable for drawing conclusions about real labour markets.
-- Geography is real. Coordinates, region codes and country information are adapted from [GeoNames](https://www.geonames.org/export/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [GeoNamesCache 3.0.0](https://pypi.org/project/geonamescache/3.0.0/) and the [administrative code list](https://download.geonames.org/export/dump/admin1CodesASCII.txt). The generator selects population-ranked cities, normalises keys and uses 10 countries, 141 regions and 1,177 locations. Populations are weighted toward Indian cities.
-- The source schema has 983 explicit fields before shared business columns. The extra field `licence.organisation_subscription_id` implements the proposed link in the ER diagram. Financial examples use INR. Subscription revenue counts successful subscription captures less successful refunds attributed to the original capture day. Wallet recharges are excluded. The daily job summary groups applications by submission date. The organisation summary groups events by actual event date.
-- Supporting counts are design choices. Examples include 400 curated skills, 16 aliases, 500 roles, and 52,000 subscription revenue facts. These are below some suggested supporting volumes. There are 90,000 posting facts because 10,000 draft jobs were never published. Twenty languages are represented in master data. English labels and selected Hindi translations use English fallback. Analytics dimensions are current snapshots. Refresh log entries are simulated.
-- The supplied design is a seed schema. The loader includes primary, foreign and selected unique and check constraints. Runtime access policies, all concurrent transaction rules, external reconciliation and retention mechanisms require application or database work. [negative-cases.csv](negative-cases.csv) contains suggested failure scenarios kept separate from the valid rows. These scenarios have not been executed against a live application.
-# talentra-dataset
+The geography reference data is adapted from [GeoNames](https://www.geonames.org/export/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) via GeoNamesCache and the administrative code list. The project selects cities and normalises keys. Singapore has no state in this model. Names and employers are simulated. Emails use the reserved .invalid suffix and example identifiers are synthetic.

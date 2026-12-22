@@ -54,16 +54,16 @@ currency schema,0,0,PASS
 currency key,9,9,PASS
 currency time order,0,0,PASS
 ui_label schema,0,0,PASS
-ui_label key,346,346,PASS
+ui_label key,348,348,PASS
 ui_label time order,0,0,PASS
 ui_translation schema,0,0,PASS
-ui_translation key,434,434,PASS
+ui_translation key,437,437,PASS
 ui_translation time order,0,0,PASS
 lookup_category schema,0,0,PASS
 lookup_category key,83,83,PASS
 lookup_category time order,0,0,PASS
 lookup_value schema,0,0,PASS
-lookup_value key,319,319,PASS
+lookup_value key,321,321,PASS
 lookup_value time order,0,0,PASS
 candidate_profile schema,0,0,PASS
 candidate_profile key,1000000,1000000,PASS
@@ -117,13 +117,13 @@ profile_view schema,0,0,PASS
 profile_view key,2000000,2000000,PASS
 profile_view time order,0,0,PASS
 candidate_activity schema,0,0,PASS
-candidate_activity key,3000000,3000000,PASS
+candidate_activity key,2880000,2880000,PASS
 candidate_activity time order,0,0,PASS
 candidate_bookmark_history schema,0,0,PASS
 candidate_bookmark_history key,250000,250000,PASS
 candidate_bookmark_history time order,0,0,PASS
 candidate_referral schema,0,0,PASS
-candidate_referral key,50000,50000,PASS
+candidate_referral key,51334,51334,PASS
 candidate_referral time order,0,0,PASS
 job_requirement schema,0,0,PASS
 job_requirement key,100000,100000,PASS
@@ -159,7 +159,7 @@ job_application schema,0,0,PASS
 job_application key,5000000,5000000,PASS
 job_application time order,0,0,PASS
 application_answer schema,0,0,PASS
-application_answer key,4275000,4275000,PASS
+application_answer key,4698968,4698968,PASS
 application_answer time order,0,0,PASS
 application_status_history schema,0,0,PASS
 application_status_history key,9200000,9200000,PASS
@@ -231,7 +231,7 @@ account_status_history schema,0,0,PASS
 account_status_history key,1067105,1067105,PASS
 account_status_history time order,0,0,PASS
 audit_log schema,0,0,PASS
-audit_log key,11164106,11164106,PASS
+audit_log key,11469325,11469325,PASS
 audit_log time order,0,0,PASS
 error_log schema,0,0,PASS
 error_log key,10000,10000,PASS
@@ -273,7 +273,7 @@ gig_request_skill schema,0,0,PASS
 gig_request_skill key,200000,200000,PASS
 gig_request_skill time order,0,0,PASS
 gig_application schema,0,0,PASS
-gig_application key,270000,270000,PASS
+gig_application key,322283,322283,PASS
 gig_application time order,0,0,PASS
 gig_assignment schema,0,0,PASS
 gig_assignment key,80000,80000,PASS
@@ -291,7 +291,7 @@ licence schema,0,0,PASS
 licence key,54000,54000,PASS
 licence time order,0,0,PASS
 licence_seat schema,0,0,PASS
-licence_seat key,300000,300000,PASS
+licence_seat key,265116,265116,PASS
 licence_seat time order,0,0,PASS
 registered_device schema,0,0,PASS
 registered_device key,1000000,1000000,PASS
@@ -381,7 +381,7 @@ support_ticket_history schema,0,0,PASS
 support_ticket_history key,70000,70000,PASS
 support_ticket_history time order,0,0,PASS
 faq schema,0,0,PASS
-faq key,692,692,PASS
+faq key,696,696,PASS
 faq time order,0,0,PASS
 referral_event schema,0,0,PASS
 referral_event key,50000,50000,PASS
@@ -417,16 +417,16 @@ fact_subscription_revenue schema,0,0,PASS
 fact_subscription_revenue key,52000,52000,PASS
 fact_subscription_revenue time order,0,0,PASS
 fact_candidate_activity schema,0,0,PASS
-fact_candidate_activity key,3000000,3000000,PASS
+fact_candidate_activity key,2880000,2880000,PASS
 fact_candidate_activity time order,0,0,PASS
 fact_gig_activity schema,0,0,PASS
 fact_gig_activity key,80000,80000,PASS
 fact_gig_activity time order,0,0,PASS
 aggregate_job_performance schema,0,0,PASS
-aggregate_job_performance key,3610688,3610688,PASS
+aggregate_job_performance key,3937526,3937526,PASS
 aggregate_job_performance time order,0,0,PASS
 aggregate_organisation_performance schema,0,0,PASS
-aggregate_organisation_performance key,3476382,3476382,PASS
+aggregate_organisation_performance key,3844076,3844076,PASS
 aggregate_organisation_performance time order,0,0,PASS
 analytics_refresh_log schema,0,0,PASS
 analytics_refresh_log key,1000,1000,PASS
@@ -566,10 +566,10 @@ course_enrolment.updated_by -> user_account,0,0,PASS
 profile_completion.candidate_profile_id -> candidate_profile,0,0,PASS
 profile_completion.created_by -> user_account,0,0,PASS
 profile_completion.updated_by -> user_account,0,0,PASS
+profile_view.wallet_ledger_id -> wallet_ledger,0,0,PASS
 profile_view.candidate_profile_id -> candidate_profile,0,0,PASS
 profile_view.viewer_user_account_id -> user_account,0,0,PASS
 profile_view.organisation_id -> organisation,0,0,PASS
-profile_view.wallet_ledger_id -> wallet_ledger,0,0,PASS
 profile_view.created_by -> user_account,0,0,PASS
 profile_view.updated_by -> user_account,0,0,PASS
 candidate_activity.candidate_profile_id -> candidate_profile,0,0,PASS
@@ -973,10 +973,10 @@ credit_consumption.service_type_id -> lookup_value,0,0,PASS
 credit_consumption.consumption_status_id -> lookup_value,0,0,PASS
 credit_consumption.created_by -> user_account,0,0,PASS
 credit_consumption.updated_by -> user_account,0,0,PASS
+profile_download_history.wallet_ledger_id -> wallet_ledger,0,0,PASS
 profile_download_history.organisation_id -> organisation,0,0,PASS
 profile_download_history.downloaded_by -> user_account,0,0,PASS
 profile_download_history.candidate_profile_id -> candidate_profile,0,0,PASS
-profile_download_history.wallet_ledger_id -> wallet_ledger,0,0,PASS
 profile_download_history.created_by -> user_account,0,0,PASS
 profile_download_history.updated_by -> user_account,0,0,PASS
 notification_preference.user_account_id -> user_account,0,0,PASS
@@ -1323,4 +1323,4 @@ aggregate_job_performance application_count,5000000,5000000,PASS
 aggregate_job_performance joining_count,50000,50000,PASS
 aggregate_job_performance offer_count,350000,350000,PASS
 aggregate_job_performance shortlist_count,2150000,2150000,PASS
-aggregate_organisation_performance revenue_amount,803979500.00,803979500.00,PASS
+aggregate_organisation_performance revenue_amount,795974400.00,795974400.00,PASS

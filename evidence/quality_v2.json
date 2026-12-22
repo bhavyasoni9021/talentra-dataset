@@ -1,0 +1,465 @@
+{
+  "score": 9.507142857142856,
+  "gate": true,
+  "status": "Excellent",
+  "scores": {
+    "Business validity": {
+      "weight": 15,
+      "passed": 4,
+      "total": 4,
+      "score": 10.0
+    },
+    "Referential integrity": {
+      "weight": 15,
+      "passed": 2,
+      "total": 2,
+      "score": 10.0
+    },
+    "Production realism": {
+      "weight": 20,
+      "passed": 7,
+      "total": 8,
+      "score": 8.75
+    },
+    "Completeness": {
+      "weight": 10,
+      "passed": 5,
+      "total": 5,
+      "score": 10.0
+    },
+    "Uniqueness": {
+      "weight": 5,
+      "passed": 2,
+      "total": 2,
+      "score": 10.0
+    },
+    "Cross-module consistency": {
+      "weight": 10,
+      "passed": 5,
+      "total": 5,
+      "score": 10.0
+    },
+    "Temporal realism": {
+      "weight": 10,
+      "passed": 6,
+      "total": 7,
+      "score": 8.571428571428571
+    },
+    "Distribution and diversity": {
+      "weight": 5,
+      "passed": 4,
+      "total": 5,
+      "score": 8.0
+    },
+    "Synthetic data safeguards": {
+      "weight": 5,
+      "passed": 4,
+      "total": 4,
+      "score": 10.0
+    },
+    "Reproducibility": {
+      "weight": 5,
+      "passed": 2,
+      "total": 2,
+      "score": 10.0
+    }
+  },
+  "detail": [
+    {
+      "category": "Business validity",
+      "test": "Offer eligibility and salary",
+      "observed": 4,
+      "rule": "= 4",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Business validity",
+      "test": "State machine and rejection reasons",
+      "observed": 3,
+      "rule": "= 3",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Business validity",
+      "test": "Money and non-overlap rules",
+      "observed": 4,
+      "rule": "= 4",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Business validity",
+      "test": "Impossible pay ranges",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from job_salary where is_disclosed and (minimum_salary<0 or maximum_salary<minimum_salary)"
+    },
+    {
+      "category": "Referential integrity",
+      "test": "Declared foreign keys",
+      "observed": 666,
+      "rule": "= 666",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Referential integrity",
+      "test": "Lookup values in the correct category",
+      "observed": 115,
+      "rule": "= 115",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Production realism",
+      "test": "Channels with both hires and non-hires",
+      "observed": 4,
+      "rule": ">= 3",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(*) from (select application_source_id from job_application a join lookup_value l on l.id=a.application_status_id group by 1 having countif(code='joined') between 1 and count(*)-1)"
+    },
+    {
+      "category": "Production realism",
+      "test": "Accepted offers without a joining (%)",
+      "observed": 8.401421609936614,
+      "rule": ">= 1",
+      "passed": true,
+      "gate": false,
+      "sql": "select 100.0*countif(j.id is null)/count(*) from job_offer o join lookup_value v on v.id=o.offer_status_id left join candidate_joining j on j.job_offer_id=o.id where v.code='accepted'"
+    },
+    {
+      "category": "Production realism",
+      "test": "Active seat holders with a recent session (%)",
+      "observed": 36.09883816069383,
+      "rule": ">= 10",
+      "passed": true,
+      "gate": false,
+      "sql": "with a as (select distinct user_account_id from licence_seat where revoked_at is null) select 100.0*count(distinct s.user_account_id)/count(distinct a.user_account_id) from a left join identity_session s on a.user_account_id=s.user_account_id and s.started_at>=timestamp '2026-11-19' and s.started_at<timestamp '2026-12-19'"
+    },
+    {
+      "category": "Production realism",
+      "test": "Different hire counts among hiring employers",
+      "observed": 3,
+      "rule": ">= 3",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct n) from (select organisation_key,count(*) n from fact_hiring group by 1)"
+    },
+    {
+      "category": "Production realism",
+      "test": "Different gig applicant counts",
+      "observed": 9,
+      "rule": ">= 5",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct n) from (select gig_request_id,count(*) n from gig_application group by 1)"
+    },
+    {
+      "category": "Production realism",
+      "test": "Different active seat counts per licence",
+      "observed": 3,
+      "rule": ">= 3",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct n) from (select licence_id,count(*) n from licence_seat where revoked_at is null group by 1)"
+    },
+    {
+      "category": "Production realism",
+      "test": "Most frequent cover letter (%)",
+      "observed": 0.042903022824408145,
+      "rule": "<= 10",
+      "passed": true,
+      "gate": false,
+      "sql": "select 100.0*max(n)/sum(n) from (select cover_letter,count(*) n from job_application where cover_letter is not null group by 1)"
+    },
+    {
+      "category": "Production realism",
+      "test": "Jobs posted per active posting organisation, distinct counts",
+      "observed": 2,
+      "rule": ">= 5",
+      "passed": false,
+      "gate": false,
+      "sql": "select count(distinct n) from (select organisation_id,count(*) n from job_requirement where published_at is not null group by 1)"
+    },
+    {
+      "category": "Completeness",
+      "test": "Core candidate fields missing (rows)",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from candidate_profile where nullif(trim(full_name::varchar),'') is null or nullif(trim(date_of_birth::varchar),'') is null or nullif(trim(city_id::varchar),'') is null or nullif(trim(user_account_id::varchar),'') is null"
+    },
+    {
+      "category": "Completeness",
+      "test": "Core application fields missing (rows)",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from job_application where nullif(trim(candidate_profile_id::varchar),'') is null or nullif(trim(job_requirement_id::varchar),'') is null or nullif(trim(application_status_id::varchar),'') is null or nullif(trim(applied_at::varchar),'') is null or nullif(trim(application_source_id::varchar),'') is null"
+    },
+    {
+      "category": "Completeness",
+      "test": "Core job fields missing (rows)",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from job_requirement where nullif(trim(organisation_id::varchar),'') is null or nullif(trim(job_title::varchar),'') is null or nullif(trim(job_role_id::varchar),'') is null or nullif(trim(vacancy_count::varchar),'') is null or nullif(trim(job_status_id::varchar),'') is null"
+    },
+    {
+      "category": "Completeness",
+      "test": "Core offer fields missing (rows)",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from job_offer where nullif(trim(job_application_id::varchar),'') is null or nullif(trim(job_position_id::varchar),'') is null or nullif(trim(offered_at::varchar),'') is null or nullif(trim(currency_code::varchar),'') is null or nullif(trim(offered_salary::varchar),'') is null"
+    },
+    {
+      "category": "Completeness",
+      "test": "Incomplete disclosed salaries",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from job_salary where is_disclosed and (minimum_salary is null or maximum_salary is null or currency_code is null)"
+    },
+    {
+      "category": "Uniqueness",
+      "test": "Primary keys",
+      "observed": 144,
+      "rule": "= 144",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Uniqueness",
+      "test": "Natural and composite keys",
+      "observed": 32,
+      "rule": "= 32",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Cross-module consistency",
+      "test": "Application and hiring facts",
+      "observed": 3,
+      "rule": "= 3",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Cross-module consistency",
+      "test": "Job and organisation totals",
+      "observed": 7,
+      "rule": "= 7",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Cross-module consistency",
+      "test": "Referral applications without matching referral",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from job_application a join lookup_value l on l.id=a.application_source_id anti join candidate_referral r using(candidate_profile_id,job_requirement_id) where l.code='referral'"
+    },
+    {
+      "category": "Cross-module consistency",
+      "test": "Ledger recharges unlike payment amount",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from wallet_ledger l left join payment_transaction p on l.reference_id=p.id where l.reference_type='payment_transaction' and l.amount is distinct from p.amount"
+    },
+    {
+      "category": "Cross-module consistency",
+      "test": "Unexplained accepted offers without a join",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from job_offer o join lookup_value v on v.id=o.offer_status_id left join candidate_joining j on j.job_offer_id=o.id left join application_rejection r on r.job_application_id=o.job_application_id left join lookup_value w on w.id=r.rejection_reason_id where v.code='accepted' and j.id is null and w.code is distinct from 'withdrawn_after_acceptance'"
+    },
+    {
+      "category": "Temporal realism",
+      "test": "Audit timestamp ordering",
+      "observed": 144,
+      "rule": "= 144",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Temporal realism",
+      "test": "Answers created before application",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from application_answer b join job_application a on a.id=b.job_application_id where b.created_at<a.applied_at"
+    },
+    {
+      "category": "Temporal realism",
+      "test": "Distinct application-to-join day counts",
+      "observed": 75,
+      "rule": ">= 20",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct date_diff('day',applied_at,joining_date)) from job_application a join job_offer o on o.job_application_id=a.id join candidate_joining j on j.job_offer_id=o.id"
+    },
+    {
+      "category": "Temporal realism",
+      "test": "Distinct application-to-offer day counts",
+      "observed": 18,
+      "rule": ">= 10",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct date_diff('day',applied_at,offered_at)) from job_application a join job_offer o on o.job_application_id=a.id"
+    },
+    {
+      "category": "Temporal realism",
+      "test": "Distinct refund request days",
+      "observed": 325,
+      "rule": ">= 30",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct requested_at::date) from refund"
+    },
+    {
+      "category": "Temporal realism",
+      "test": "Current offers by distinct application day",
+      "observed": 34,
+      "rule": ">= 15",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct applied_at::date) from job_application a join lookup_value v on v.id=a.application_status_id where code='offered'"
+    },
+    {
+      "category": "Temporal realism",
+      "test": "Largest share of offers issued in one month (%)",
+      "observed": 71.42857142857143,
+      "rule": "<= 50",
+      "passed": false,
+      "gate": false,
+      "sql": "select 100.0*max(n)/sum(n) from (select date_trunc('month',offered_at),count(*) n from job_offer group by 1)"
+    },
+    {
+      "category": "Distribution and diversity",
+      "test": "Distinct closing balances",
+      "observed": 432,
+      "rule": ">= 50",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct current_balance) from wallet"
+    },
+    {
+      "category": "Distribution and diversity",
+      "test": "Distinct refund amounts",
+      "observed": 100,
+      "rule": ">= 20",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct refund_amount) from refund"
+    },
+    {
+      "category": "Distribution and diversity",
+      "test": "Distinct notification titles",
+      "observed": 505,
+      "rule": ">= 20",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct notification_title) from notification"
+    },
+    {
+      "category": "Distribution and diversity",
+      "test": "Distinct completion scores",
+      "observed": 8,
+      "rule": ">= 20",
+      "passed": false,
+      "gate": false,
+      "sql": "select count(distinct completion_percentage) from profile_completion"
+    },
+    {
+      "category": "Distribution and diversity",
+      "test": "Distinct applicant counts by job",
+      "observed": 386,
+      "rule": ">= 30",
+      "passed": true,
+      "gate": false,
+      "sql": "select count(distinct n) from (select job_requirement_id,count(*) n from job_application group by 1)"
+    },
+    {
+      "category": "Synthetic data safeguards",
+      "test": "Emails outside reserved domain",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from (select email from user_account union all select email from candidate_contact) where email is null or not ends_with(email,'@talentra.invalid')"
+    },
+    {
+      "category": "Synthetic data safeguards",
+      "test": "Unexpected credential markers",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from user_credential where password_hash is null or not starts_with(password_hash,'!synthetic-disabled!')"
+    },
+    {
+      "category": "Synthetic data safeguards",
+      "test": "Identifiers without test prefix",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from organisation_identifier where identifier_value is null or not starts_with(identifier_value,'TEST-')"
+    },
+    {
+      "category": "Synthetic data safeguards",
+      "test": "Non-fictional phone format",
+      "observed": 0,
+      "rule": "= 0",
+      "passed": true,
+      "gate": true,
+      "sql": "select count(*) from user_account where phone_number is not null and not regexp_full_match(phone_number,'[+]120255501[0-9]{2}')"
+    },
+    {
+      "category": "Reproducibility",
+      "test": "Files matching SHA-256 manifest",
+      "observed": 144,
+      "rule": "= 144",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    },
+    {
+      "category": "Reproducibility",
+      "test": "Rebuilt logical table fingerprints",
+      "observed": 144,
+      "rule": "= 144",
+      "passed": true,
+      "gate": true,
+      "sql": "See quality.py and evidence files"
+    }
+  ]
+}

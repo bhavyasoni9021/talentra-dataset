@@ -1,0 +1,312 @@
+{
+  "metrics": [
+    {
+      "module": "M01",
+      "owner": "Master data",
+      "metric": "Invalid city links",
+      "unit": "rows",
+      "definition": "Cities without a valid country or matching state, allowing a null state for Singapore",
+      "numerator": "0",
+      "denominator": "1",
+      "value": 0.0,
+      "sql": "SELECT count(*),1 FROM city c LEFT JOIN state s ON s.id=c.state_id AND s.country_id=c.country_id LEFT JOIN country y ON y.id=c.country_id WHERE y.id IS NULL OR (s.id IS NULL AND (c.state_id IS NOT NULL OR y.country_code<>'SG'))"
+    },
+    {
+      "module": "M02",
+      "owner": "Candidate success",
+      "metric": "Fully completed profiles",
+      "unit": "%",
+      "definition": "Profiles at 100 points / all scored profiles",
+      "numerator": "150000",
+      "denominator": "1000000",
+      "value": 15.0,
+      "sql": "SELECT count(*) FILTER (WHERE completion_percentage=100),count(*) FROM profile_completion"
+    },
+    {
+      "module": "M02",
+      "owner": "Candidate success",
+      "metric": "Candidate participation",
+      "unit": "%",
+      "definition": "Distinct applicants / total candidate profiles",
+      "numerator": "950000",
+      "denominator": "1000000",
+      "value": 95.0,
+      "sql": "SELECT count(DISTINCT candidate_profile_id),(SELECT count(*) FROM candidate_profile) FROM job_application"
+    },
+    {
+      "module": "M03",
+      "owner": "Recruitment",
+      "metric": "Applications per posting",
+      "unit": "ratio",
+      "definition": "Applications / all ever-published requirements, including closed jobs",
+      "numerator": "5000000",
+      "denominator": "90000",
+      "value": 55.55555555555556,
+      "sql": "SELECT count(*),(SELECT count(*) FROM job_requirement WHERE published_at IS NOT NULL) FROM job_application"
+    },
+    {
+      "module": "M03",
+      "owner": "Recruitment",
+      "metric": "Application to joining",
+      "unit": "%",
+      "definition": "Confirmed joins / all applications, including unresolved cases",
+      "numerator": "50000",
+      "denominator": "5000000",
+      "value": 1.0,
+      "sql": "SELECT count(*),(SELECT count(*) FROM job_application) FROM candidate_joining"
+    },
+    {
+      "module": "M03",
+      "owner": "Recruitment",
+      "metric": "Decision acceptance",
+      "unit": "%",
+      "definition": "Accepted offers / accepted plus declined, excluding pending and expired",
+      "numerator": "50000",
+      "denominator": "75000",
+      "value": 66.66666666666666,
+      "sql": "SELECT count(*) FILTER (WHERE v.code='accepted'),count(*) FILTER (WHERE v.code IN ('accepted','declined')) FROM job_offer o JOIN lookup_value v ON v.id=o.offer_status_id"
+    },
+    {
+      "module": "M03",
+      "owner": "Recruitment",
+      "metric": "Acceptance to joining",
+      "unit": "%",
+      "definition": "Confirmed joins / accepted offers, including later withdrawals",
+      "numerator": "50000",
+      "denominator": "50000",
+      "value": 100.0,
+      "sql": "SELECT (SELECT count(*) FROM candidate_joining),count(*) FROM job_offer o JOIN lookup_value v ON v.id=o.offer_status_id WHERE v.code='accepted'"
+    },
+    {
+      "module": "M03",
+      "owner": "Recruitment",
+      "metric": "Time to offer",
+      "unit": "days",
+      "definition": "Median calendar days from application to offer, all issued offers",
+      "numerator": "9.0",
+      "denominator": "1",
+      "value": 9.0,
+      "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY CAST(o.offered_at AS date)-CAST(a.applied_at AS date)),1 FROM job_offer o JOIN job_application a ON a.id=o.job_application_id"
+    },
+    {
+      "module": "M03",
+      "owner": "Recruitment",
+      "metric": "Time to fill",
+      "unit": "days",
+      "definition": "Median calendar days from publication to filling a position, filled positions only",
+      "numerator": "60.0",
+      "denominator": "1",
+      "value": 60.0,
+      "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY CAST(p.filled_at AS date)-CAST(j.published_at AS date)),1 FROM job_position p JOIN job_requirement j ON j.id=p.job_requirement_id WHERE p.filled_at IS NOT NULL"
+    },
+    {
+      "module": "M03",
+      "owner": "Recruitment",
+      "metric": "Time to join",
+      "unit": "days",
+      "definition": "Median calendar days from application to confirmed start, joiners only",
+      "numerator": "57.0",
+      "denominator": "1",
+      "value": 57.0,
+      "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY j.joining_date-CAST(a.applied_at AS date)),1 FROM candidate_joining j JOIN job_offer o ON o.id=j.job_offer_id JOIN job_application a ON a.id=o.job_application_id"
+    },
+    {
+      "module": "M04",
+      "owner": "Identity",
+      "metric": "Login success",
+      "unit": "%",
+      "definition": "Successful attempts / all attempts including unknown accounts",
+      "numerator": "2550000",
+      "denominator": "3000000",
+      "value": 85.0,
+      "sql": "SELECT count(*) FILTER (WHERE code='success'),count(*) FROM login_history h JOIN lookup_value v ON h.login_status_id=v.id"
+    },
+    {
+      "module": "M05",
+      "owner": "Employer operations",
+      "metric": "Identifier verification",
+      "unit": "%",
+      "definition": "Verified identifier records / all verification records",
+      "numerator": "61250",
+      "denominator": "65000",
+      "value": 94.23076923076923,
+      "sql": "SELECT count(*) FILTER (WHERE code='verified'),count(*) FROM organisation_verification h JOIN lookup_value v ON h.verification_status_id=v.id"
+    },
+    {
+      "module": "M05",
+      "owner": "Employer operations",
+      "metric": "Hiring employers",
+      "unit": "%",
+      "definition": "Distinct employers with confirmed hires / organisations that published",
+      "numerator": "50000",
+      "denominator": "50000",
+      "value": 100.0,
+      "sql": "SELECT count(DISTINCT organisation_key),(SELECT count(DISTINCT organisation_id) FROM job_requirement WHERE published_at IS NOT NULL) FROM fact_hiring"
+    },
+    {
+      "module": "M06",
+      "owner": "Gig operations",
+      "metric": "Assignment completion",
+      "unit": "%",
+      "definition": "Completed assignments / all assignments including future starts",
+      "numerator": "70000",
+      "denominator": "80000",
+      "value": 87.5,
+      "sql": "SELECT count(*) FILTER (WHERE completed_at IS NOT NULL),count(*) FROM gig_assignment"
+    },
+    {
+      "module": "M07",
+      "owner": "Licensing",
+      "metric": "Seat utilisation",
+      "unit": "%",
+      "definition": "Unrevoked seats / capacity on active licences, weighted by capacity",
+      "numerator": "200000",
+      "denominator": "525000",
+      "value": 38.095238095238095,
+      "sql": "WITH live AS (SELECT l.id,max_users FROM licence l JOIN lookup_value v ON v.id=l.licence_status_id WHERE v.code='active') SELECT (SELECT count(*) FROM licence_seat s JOIN live l ON s.licence_id=l.id WHERE revoked_at IS NULL),sum(max_users) FROM live"
+    },
+    {
+      "module": "M07",
+      "owner": "Licensing",
+      "metric": "Active holders in 30 days",
+      "unit": "%",
+      "definition": "Unique current holders with a session starting Nov 19 to Dec 18 / unique current holders",
+      "numerator": "0",
+      "denominator": "55000",
+      "value": 0.0,
+      "sql": "WITH a AS (SELECT DISTINCT user_account_id FROM licence_seat WHERE revoked_at IS NULL) SELECT count(DISTINCT s.user_account_id),count(DISTINCT a.user_account_id) FROM a LEFT JOIN identity_session s ON s.user_account_id=a.user_account_id AND s.started_at>=DATE '2026-11-19' AND s.started_at<DATE '2026-12-19'"
+    },
+    {
+      "module": "M08",
+      "owner": "Sourcing",
+      "metric": "Consultant acceptance",
+      "unit": "%",
+      "definition": "Accepted requests / all consultant requests including pending",
+      "numerator": "30000",
+      "denominator": "60000",
+      "value": 50.0,
+      "sql": "SELECT count(*) FILTER (WHERE code='accepted'),count(*) FROM consultant_request h JOIN lookup_value v ON v.id=h.request_status_id"
+    },
+    {
+      "module": "M08",
+      "owner": "Sourcing",
+      "metric": "Outreach response",
+      "unit": "%",
+      "definition": "Recipients who responded / all recipients",
+      "numerator": "90000",
+      "denominator": "300000",
+      "value": 30.0,
+      "sql": "SELECT count(responded_at),count(*) FROM outreach_recipient"
+    },
+    {
+      "module": "M09",
+      "owner": "Finance",
+      "metric": "Net subscription revenue",
+      "unit": "INR",
+      "definition": "Successful subscription captures less successful refunds, excluding wallet recharges",
+      "numerator": "803979500.00",
+      "denominator": "1",
+      "value": 803979500.0,
+      "sql": "SELECT sum(amount),1 FROM fact_subscription_revenue"
+    },
+    {
+      "module": "M09",
+      "owner": "Finance",
+      "metric": "Refunds paid",
+      "unit": "INR",
+      "definition": "Sum of successful refund amounts only",
+      "numerator": "2020500.00",
+      "denominator": "1",
+      "value": 2020500.0,
+      "sql": "SELECT sum(refund_amount),1 FROM refund r JOIN lookup_value v ON v.id=r.refund_status_id WHERE code='successful'"
+    },
+    {
+      "module": "M10",
+      "owner": "Communications",
+      "metric": "Delivery success",
+      "unit": "%",
+      "definition": "Delivered attempts / all channel attempts",
+      "numerator": "1475000",
+      "denominator": "1500000",
+      "value": 98.33333333333333,
+      "sql": "SELECT count(delivered_at),count(*) FROM notification_delivery"
+    },
+    {
+      "module": "M10",
+      "owner": "Communications",
+      "metric": "Messages read",
+      "unit": "%",
+      "definition": "Read messages / all notifications, counted once per notification",
+      "numerator": "762500",
+      "denominator": "1000000",
+      "value": 76.25,
+      "sql": "SELECT count(read_at),count(*) FROM notification"
+    },
+    {
+      "module": "M11",
+      "owner": "Reporting",
+      "metric": "Application count gap",
+      "unit": "rows",
+      "definition": "Absolute difference between job cohort totals and source applications",
+      "numerator": "0",
+      "denominator": "1",
+      "value": 0.0,
+      "sql": "SELECT abs(sum(application_count)-(SELECT count(*) FROM job_application)),1 FROM aggregate_job_performance"
+    },
+    {
+      "module": "M11",
+      "owner": "Reporting",
+      "metric": "Hiring count gap",
+      "unit": "rows",
+      "definition": "Absolute difference between organisation totals and actual joins",
+      "numerator": "0",
+      "denominator": "1",
+      "value": 0.0,
+      "sql": "SELECT abs(sum(hiring_count)-(SELECT count(*) FROM candidate_joining)),1 FROM aggregate_organisation_performance"
+    },
+    {
+      "module": "M11",
+      "owner": "Reporting",
+      "metric": "Revenue gap",
+      "unit": "INR",
+      "definition": "Absolute difference between reported revenue and captured subscriptions net of paid refunds",
+      "numerator": "0.00",
+      "denominator": "1",
+      "value": 0.0,
+      "sql": "WITH sales AS (SELECT sum(t.amount) a FROM payment_transaction t JOIN payment_order p ON t.payment_order_id=p.id JOIN lookup_value v ON v.id=t.transaction_status_id WHERE v.code='successful' AND p.organisation_subscription_id IS NOT NULL), credits AS (SELECT sum(r.refund_amount) a FROM refund r JOIN lookup_value v ON v.id=r.refund_status_id JOIN payment_transaction t ON t.id=r.payment_transaction_id JOIN payment_order p ON p.id=t.payment_order_id WHERE v.code='successful' AND p.organisation_subscription_id IS NOT NULL) SELECT abs(sum(revenue_amount)-(SELECT a FROM sales)+(SELECT a FROM credits)),1 FROM aggregate_organisation_performance"
+    }
+  ],
+  "snapshot": {
+    "joined": 50000,
+    "interviewed": 500000,
+    "rejected": 700000,
+    "applied": 2500000,
+    "offered": 250000,
+    "shortlisted": 1000000
+  },
+  "ever": {
+    "shortlisted": 2150000,
+    "applied": 5000000,
+    "offered": 350000,
+    "joined": 50000,
+    "interviewed": 950000,
+    "rejected": 700000
+  },
+  "sources": [
+    [
+      "direct",
+      707143,
+      0
+    ],
+    [
+      "referral",
+      50000,
+      50000
+    ],
+    [
+      "search",
+      4242857,
+      0
+    ]
+  ]
+}

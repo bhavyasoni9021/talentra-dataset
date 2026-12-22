@@ -24,7 +24,7 @@ interview_status completed scheduled cancelled rescheduled
 recommendation_id advance hold decline
 offer_status pending accepted declined expired
 joining_status joined no_show
-rejection_reason skills availability experience position_filled offer_declined offer_expired
+rejection_reason skills availability experience position_filled offer_declined offer_expired withdrawn_after_acceptance
 account_status active inactive suspended locked pending_verification
 verification_type email mobile identity
 verification_status pending verified rejected expired
@@ -65,7 +65,7 @@ payment_status initiated successful pending failed cancelled expired
 transaction_type capture recharge debit refund adjustment
 transaction_status successful pending failed cancelled expired
 invoice_status paid draft issued cancelled overdue
-refund_status successful pending failed
+refund_status successful pending failed cancelled
 wallet_status active suspended
 service_type download outreach posting profile_view
 consumption_status successful failed
