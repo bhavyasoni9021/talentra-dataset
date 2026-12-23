@@ -1,0 +1,30 @@
+{
+  "K01": {
+    "label": "Employers without starts",
+    "sql": "WITH employers AS (\n  SELECT organisation_id, count(*) AS postings\n  FROM job_requirement WHERE published_at IS NOT NULL GROUP BY 1\n)\nSELECT e.organisation_id, o.organisation_name, e.postings\nFROM employers e JOIN organisation o ON o.id=e.organisation_id\nWHERE NOT EXISTS (SELECT 1 FROM fact_hiring h WHERE h.organisation_key=e.organisation_id)\nORDER BY e.postings DESC, e.organisation_id LIMIT 100"
+  },
+  "K04": {
+    "label": "Fill time by employer",
+    "sql": "SELECT j.organisation_id, count(*) AS positions_filled,\n median(p.filled_at::date-j.published_at::date) AS median_days\nFROM job_position p JOIN job_requirement j ON j.id=p.job_requirement_id\nWHERE p.filled_at IS NOT NULL AND j.published_at IS NOT NULL\nGROUP BY 1 ORDER BY median_days DESC, j.organisation_id LIMIT 100"
+  },
+  "K08": {
+    "label": "Withdrawals by role",
+    "sql": "SELECT j.job_title, count(*) AS acceptances,\n count(c.id) AS starts, count(*) FILTER (WHERE r.code='withdrawn_after_acceptance') AS withdrawals\nFROM job_offer o JOIN lookup_value v ON o.offer_status_id=v.id\nJOIN job_position p ON p.id=o.job_position_id\nJOIN job_requirement j ON j.id=p.job_requirement_id\nLEFT JOIN candidate_joining c ON c.job_offer_id=o.id\nLEFT JOIN application_rejection a ON a.job_application_id=o.job_application_id\nLEFT JOIN lookup_value r ON a.rejection_reason_id=r.id\nWHERE v.code='accepted' GROUP BY 1 ORDER BY withdrawals DESC LIMIT 100"
+  },
+  "K18": {
+    "label": "Aged applications by role",
+    "sql": "SELECT j.job_title, count(*) AS still_applied, min(a.applied_at)::date AS oldest_submission\nFROM job_application a JOIN lookup_value v ON v.id=a.application_status_id\nJOIN job_requirement j ON j.id=a.job_requirement_id\nWHERE a.applied_at::date<=DATE '2026-11-18' AND v.code='applied'\nGROUP BY 1 ORDER BY still_applied DESC LIMIT 100"
+  },
+  "K34": {
+    "label": "Unused seats by employer",
+    "sql": "WITH held AS (SELECT licence_id, count(*) AS seats FROM licence_seat WHERE revoked_at IS NULL GROUP BY 1)\nSELECT l.organisation_id, sum(l.max_users) AS capacity,\n sum(l.max_users-coalesce(h.seats,0)) AS unused_seats\nFROM licence l JOIN lookup_value v ON v.id=l.licence_status_id\nLEFT JOIN held h ON h.licence_id=l.id WHERE v.code='active'\nGROUP BY 1 ORDER BY unused_seats DESC, l.organisation_id LIMIT 100"
+  },
+  "K55": {
+    "label": "Urgent ticket queue",
+    "sql": "SELECT t.ticket_number, t.created_at, t.assigned_to,\n round(epoch(TIMESTAMPTZ '2026-12-19 00:00:00+00' - t.created_at)/3600, 1) AS hours_open\nFROM support_ticket t JOIN lookup_value p ON p.id=t.priority_id\nWHERE p.code='urgent' AND t.created_at<DATE '2026-12-18' AND t.resolved_at IS NULL\nORDER BY t.created_at LIMIT 100"
+  },
+  "K72": {
+    "label": "Monthly offer volumes",
+    "sql": "SELECT date_trunc('month',offered_at)::date AS offer_month, count(*) AS issued,\n count(*) FILTER (WHERE v.code='pending') AS pending\nFROM job_offer o JOIN lookup_value v ON v.id=o.offer_status_id\nGROUP BY 1 ORDER BY 1"
+  }
+}

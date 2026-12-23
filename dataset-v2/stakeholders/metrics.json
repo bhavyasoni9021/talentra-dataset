@@ -1,0 +1,1874 @@
+[
+  {
+    "role": "Business leadership",
+    "owner": "Chief operating officer",
+    "cadence": "Monthly",
+    "decision": "Is demand translating into hires across the employer base?",
+    "missing": "Margin requires acquisition and servicing costs.",
+    "id": "K01",
+    "title": "Hiring employers",
+    "target": ">=70",
+    "definition": "Distinct employers with confirmed hires / organisations that published",
+    "action": "Review employers with published jobs and no hires.",
+    "unit": "%",
+    "sql": "SELECT count(DISTINCT organisation_key),(SELECT count(DISTINCT organisation_id) FROM job_requirement WHERE published_at IS NOT NULL) FROM fact_hiring",
+    "v1": {
+      "value": 100.0,
+      "n": 50000.0,
+      "d": 50000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 67.384,
+      "n": 33692.0,
+      "d": 50000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Business leadership",
+    "owner": "Chief operating officer",
+    "cadence": "Monthly",
+    "decision": "Is demand translating into hires across the employer base?",
+    "missing": "Margin requires acquisition and servicing costs.",
+    "id": "K02",
+    "title": "Application to joining",
+    "target": ">=1.2",
+    "definition": "Confirmed joins / all applications, including unresolved cases",
+    "action": "Compare mature application cohorts before changing acquisition spend.",
+    "unit": "%",
+    "sql": "SELECT count(*),(SELECT count(*) FROM job_application) FROM candidate_joining",
+    "v1": {
+      "value": 1.0,
+      "n": 50000.0,
+      "d": 5000000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 1.0,
+      "n": 50000.0,
+      "d": 5000000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Business leadership",
+    "owner": "Chief operating officer",
+    "cadence": "Monthly",
+    "decision": "Is demand translating into hires across the employer base?",
+    "missing": "Margin requires acquisition and servicing costs.",
+    "id": "K03",
+    "title": "Net subscription revenue",
+    "target": null,
+    "definition": "Successful subscription captures less successful refunds, excluding wallet recharges",
+    "action": "Compare captures and refunds against an approved budget.",
+    "unit": "INR",
+    "sql": "SELECT sum(amount),1 FROM fact_subscription_revenue",
+    "v1": {
+      "value": 803979500.0,
+      "n": 803979500.0,
+      "d": 1.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 795974400.0,
+      "n": 795974400.0,
+      "d": 1.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Employer organisations",
+    "owner": "Employer account manager",
+    "cadence": "Weekly",
+    "decision": "Where are vacancies staying open or losing applicants?",
+    "missing": "Vacancy cost needs daily cost and productivity data.",
+    "id": "K04",
+    "title": "Time to fill",
+    "target": "<=60",
+    "definition": "Median calendar days from publication to filling a position, filled positions only",
+    "action": "Separate hard-to-fill roles from employers with slow decisions.",
+    "unit": "days",
+    "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY CAST(p.filled_at AS date)-CAST(j.published_at AS date)),1 FROM job_position p JOIN job_requirement j ON j.id=p.job_requirement_id WHERE p.filled_at IS NOT NULL",
+    "v1": {
+      "value": 60.0,
+      "n": 60.0,
+      "d": 1.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 72.0,
+      "n": 72.0,
+      "d": 1.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Employer organisations",
+    "owner": "Employer account manager",
+    "cadence": "Weekly",
+    "decision": "Where are vacancies staying open or losing applicants?",
+    "missing": "Vacancy cost needs daily cost and productivity data.",
+    "id": "K05",
+    "title": "Unfilled after 90 days",
+    "target": "<=25",
+    "definition": "Positions without a fill by day 90 / positions published at least 90 days ago, including closed vacancies.",
+    "action": "Check cancelled positions separately before committing new headcount.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE p.filled_at IS NULL OR p.filled_at::date>j.published_at::date+90) AS numerator, count(*) AS denominator FROM job_position p JOIN job_requirement j ON j.id=p.job_requirement_id WHERE j.published_at::date<=DATE '2026-09-19'",
+    "v1": {
+      "value": 88.63636363636364,
+      "n": 390000.0,
+      "d": 440000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 89.83227272727272,
+      "n": 395262.0,
+      "d": 440000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Employer organisations",
+    "owner": "Employer account manager",
+    "cadence": "Weekly",
+    "decision": "Where are vacancies staying open or losing applicants?",
+    "missing": "Vacancy cost needs daily cost and productivity data.",
+    "id": "K06",
+    "title": "Recruiter coverage",
+    "target": ">=95",
+    "definition": "Publishing organisations with an unrevoked recruiter mapping / all publishing organisations.",
+    "action": "Assign an owner to uncovered accounts.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE EXISTS (SELECT 1 FROM recruiter_mapping r WHERE r.organisation_id=j.organisation_id AND r.revoked_at IS NULL)) AS numerator, count(*) AS denominator FROM (SELECT DISTINCT organisation_id FROM job_requirement WHERE published_at IS NOT NULL) j",
+    "v1": {
+      "value": 100.0,
+      "n": 50000.0,
+      "d": 50000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 50000.0,
+      "d": 50000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Hiring managers",
+    "owner": "Head of talent acquisition",
+    "cadence": "Weekly",
+    "decision": "Which hiring decisions delay a start?",
+    "missing": "Quality of hire needs post-start performance reviews.",
+    "id": "K07",
+    "title": "Decision acceptance",
+    "target": ">=75",
+    "definition": "Accepted offers / accepted plus declined, excluding pending and expired",
+    "action": "Review declined offers by role and compensation band.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE v.code='accepted'),count(*) FILTER (WHERE v.code IN ('accepted','declined')) FROM job_offer o JOIN lookup_value v ON v.id=o.offer_status_id",
+    "v1": {
+      "value": 66.66666666666667,
+      "n": 50000.0,
+      "d": 75000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 70.63862827563895,
+      "n": 54586.0,
+      "d": 77275.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Hiring managers",
+    "owner": "Head of talent acquisition",
+    "cadence": "Weekly",
+    "decision": "Which hiring decisions delay a start?",
+    "missing": "Quality of hire needs post-start performance reviews.",
+    "id": "K08",
+    "title": "Acceptance to joining",
+    "target": ">=95",
+    "definition": "Confirmed joins / accepted offers, including later withdrawals",
+    "action": "Review withdrawal reasons before scheduling onboarding.",
+    "unit": "%",
+    "sql": "SELECT (SELECT count(*) FROM candidate_joining),count(*) FROM job_offer o JOIN lookup_value v ON v.id=o.offer_status_id WHERE v.code='accepted'",
+    "v1": {
+      "value": 100.0,
+      "n": 50000.0,
+      "d": 50000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 91.59857839006338,
+      "n": 50000.0,
+      "d": 54586.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Hiring managers",
+    "owner": "Head of talent acquisition",
+    "cadence": "Weekly",
+    "decision": "Which hiring decisions delay a start?",
+    "missing": "Quality of hire needs post-start performance reviews.",
+    "id": "K09",
+    "title": "Starts by expected date",
+    "target": ">=90",
+    "definition": "Starts on or before the expected date / starts with both dates.",
+    "action": "Check notice periods and onboarding dependencies.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE c.joining_date<=o.expected_joining_date) AS numerator, count(*) AS denominator FROM candidate_joining c JOIN job_offer o ON o.id=c.job_offer_id WHERE o.expected_joining_date IS NOT NULL AND c.joining_date IS NOT NULL",
+    "v1": {
+      "value": 100.0,
+      "n": 50000.0,
+      "d": 50000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 50000.0,
+      "d": 50000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Recruiters",
+    "owner": "Recruitment operations lead",
+    "cadence": "Daily",
+    "decision": "Which offers should the team review today?",
+    "missing": "An offer follow-up SLA needs call and reply logs.",
+    "id": "K10",
+    "title": "Time to offer",
+    "target": "<=14",
+    "definition": "Median calendar days from application to offer, all issued offers",
+    "action": "Review applications delayed at interview or approval.",
+    "unit": "days",
+    "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY CAST(o.offered_at AS date)-CAST(a.applied_at AS date)),1 FROM job_offer o JOIN job_application a ON a.id=o.job_application_id",
+    "v1": {
+      "value": 9.0,
+      "n": 9.0,
+      "d": 1.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 12.0,
+      "n": 12.0,
+      "d": 1.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Recruiters",
+    "owner": "Recruitment operations lead",
+    "cadence": "Daily",
+    "decision": "Which offers should the team review today?",
+    "missing": "An offer follow-up SLA needs call and reply logs.",
+    "id": "K11",
+    "title": "Offers due in three days",
+    "target": null,
+    "definition": "Pending offers due 19–21 Dec / all pending offers.",
+    "action": "Sort the queue by expiry date and check replies.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE o.expiry_date BETWEEN DATE '2026-12-19' AND DATE '2026-12-21') AS numerator, count(*) AS denominator FROM job_offer o JOIN lookup_value l ON o.offer_status_id=l.id WHERE l.code='pending'",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 250000.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 4.4056,
+      "n": 11014.0,
+      "d": 250000.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Recruiters",
+    "owner": "Recruitment operations lead",
+    "cadence": "Daily",
+    "decision": "Which offers should the team review today?",
+    "missing": "An offer follow-up SLA needs call and reply logs.",
+    "id": "K12",
+    "title": "Replacement offers due",
+    "target": null,
+    "definition": "Distinct positions with a new pending offer due 19–21 Dec after an earlier accepted applicant withdrew.",
+    "action": "Review the oldest withdrawal first within each deadline.",
+    "unit": "positions",
+    "sql": "SELECT count(DISTINCT b.job_position_id) AS positions, count(DISTINCT b.id) AS offers\nFROM job_offer b JOIN lookup_value v ON b.offer_status_id=v.id\nJOIN job_offer a ON b.job_position_id=a.job_position_id AND a.job_application_id<>b.job_application_id\nJOIN lookup_value av ON av.id=a.offer_status_id JOIN application_rejection r ON r.job_application_id=a.job_application_id\nJOIN lookup_value reason ON r.rejection_reason_id=reason.id\nWHERE av.code='accepted' AND reason.code='withdrawn_after_acceptance' AND r.rejected_at<b.offered_at AND v.code='pending'\nAND b.expiry_date BETWEEN DATE '2026-12-19' AND DATE '2026-12-21'",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 0.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 194.0,
+      "n": 194.0,
+      "d": 194.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Interview panel",
+    "owner": "Interview coordinator",
+    "cadence": "Daily",
+    "decision": "Where is the panel holding up decisions?",
+    "missing": "Feedback timeliness needs a submission timestamp.",
+    "id": "K13",
+    "title": "Feedback coverage",
+    "target": ">=95",
+    "definition": "Completed interviews with feedback / all completed interviews.",
+    "action": "Ask panel members to close missing evaluations.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE EXISTS (SELECT 1 FROM interview_feedback f WHERE f.interview_id=i.id)) AS numerator, count(*) AS denominator FROM interview i WHERE completed_at IS NOT NULL",
+    "v1": {
+      "value": 100.0,
+      "n": 950000.0,
+      "d": 950000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 950000.0,
+      "d": 950000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Interview panel",
+    "owner": "Interview coordinator",
+    "cadence": "Daily",
+    "decision": "Where is the panel holding up decisions?",
+    "missing": "Feedback timeliness needs a submission timestamp.",
+    "id": "K14",
+    "title": "Cancelled interviews",
+    "target": "<=5",
+    "definition": "Cancelled interview records / all rounds including future bookings.",
+    "action": "Review cancellation patterns by round.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE l.code='cancelled') AS numerator, count(*) AS denominator FROM interview i JOIN lookup_value l ON l.id=i.interview_status_id",
+    "v1": {
+      "value": 1.6667,
+      "n": 16667.0,
+      "d": 1000000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 1.6503,
+      "n": 16503.0,
+      "d": 1000000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Interview panel",
+    "owner": "Interview coordinator",
+    "cadence": "Daily",
+    "decision": "Where is the panel holding up decisions?",
+    "missing": "Feedback timeliness needs a submission timestamp.",
+    "id": "K15",
+    "title": "Overdue scheduled rounds",
+    "target": "=0",
+    "definition": "Unfinished scheduled rounds dated before 18 Dec / all scheduled rounds.",
+    "action": "Reconcile attendance before sending reminders.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE scheduled_at<DATE '2026-12-18' AND completed_at IS NULL) AS numerator, count(*) AS denominator FROM interview i JOIN lookup_value l ON l.id=i.interview_status_id WHERE l.code='scheduled'",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 16666.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 16610.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Candidates",
+    "owner": "Candidate experience lead",
+    "cadence": "Weekly",
+    "decision": "Are candidates moving through the process on time?",
+    "missing": "Satisfaction requires direct candidate surveys.",
+    "id": "K16",
+    "title": "Candidate participation",
+    "target": ">=90",
+    "definition": "Distinct applicants / total candidate profiles",
+    "action": "Explore onboarding obstacles for profiles with no applications.",
+    "unit": "%",
+    "sql": "SELECT count(DISTINCT candidate_profile_id),(SELECT count(*) FROM candidate_profile) FROM job_application",
+    "v1": {
+      "value": 95.0,
+      "n": 950000.0,
+      "d": 1000000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 95.0,
+      "n": 950000.0,
+      "d": 1000000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Candidates",
+    "owner": "Candidate experience lead",
+    "cadence": "Weekly",
+    "decision": "Are candidates moving through the process on time?",
+    "missing": "Satisfaction requires direct candidate surveys.",
+    "id": "K17",
+    "title": "Time to join",
+    "target": "<=60",
+    "definition": "Median calendar days from application to confirmed start, joiners only",
+    "action": "Identify the longest interval from application to start among joiners.",
+    "unit": "days",
+    "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY j.joining_date-CAST(a.applied_at AS date)),1 FROM candidate_joining j JOIN job_offer o ON o.id=j.job_offer_id JOIN job_application a ON a.id=o.job_application_id",
+    "v1": {
+      "value": 57.0,
+      "n": 57.0,
+      "d": 1.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 64.0,
+      "n": 64.0,
+      "d": 1.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Candidates",
+    "owner": "Candidate experience lead",
+    "cadence": "Weekly",
+    "decision": "Are candidates moving through the process on time?",
+    "missing": "Satisfaction requires direct candidate surveys.",
+    "id": "K18",
+    "title": "Still applied after 30 days",
+    "target": "<=15",
+    "definition": "Applications still at applied / submissions aged at least 30 calendar days.",
+    "action": "Review old applications for missing status updates.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE l.code='applied') AS numerator, count(*) AS denominator FROM job_application a JOIN lookup_value l ON l.id=a.application_status_id WHERE applied_at::date<=DATE '2026-11-18'",
+    "v1": {
+      "value": 52.63157894736842,
+      "n": 2500000.0,
+      "d": 4750000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 47.19666346769331,
+      "n": 2032075.0,
+      "d": 4305548.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Learning and onboarding",
+    "owner": "Product onboarding lead",
+    "cadence": "Weekly",
+    "decision": "Which onboarding steps need assistance?",
+    "missing": "Learning impact requires pre-course and post-course tests.",
+    "id": "K19",
+    "title": "Fully completed profiles",
+    "target": ">=25",
+    "definition": "Profiles at 100 points / all scored profiles",
+    "action": "Check missing sections on incomplete profiles.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE completion_percentage=100),count(*) FROM profile_completion",
+    "v1": {
+      "value": 15.0,
+      "n": 150000.0,
+      "d": 1000000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 15.0,
+      "n": 150000.0,
+      "d": 1000000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Learning and onboarding",
+    "owner": "Product onboarding lead",
+    "cadence": "Weekly",
+    "decision": "Which onboarding steps need assistance?",
+    "missing": "Learning impact requires pre-course and post-course tests.",
+    "id": "K20",
+    "title": "Course completion",
+    "target": ">=60",
+    "definition": "Dated completions / all enrolments including ongoing courses.",
+    "action": "Compare enrolment cohorts and course duration.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE completion_date IS NOT NULL) AS numerator, count(*) AS denominator FROM course_enrolment",
+    "v1": {
+      "value": 33.333,
+      "n": 66666.0,
+      "d": 200000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 33.333,
+      "n": 66666.0,
+      "d": 200000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Learning and onboarding",
+    "owner": "Product onboarding lead",
+    "cadence": "Weekly",
+    "decision": "Which onboarding steps need assistance?",
+    "missing": "Learning impact requires pre-course and post-course tests.",
+    "id": "K21",
+    "title": "Assessment completion",
+    "target": ">=85",
+    "definition": "Finished attempts / started attempts including repeat attempts.",
+    "action": "Inspect incomplete attempts for timeouts.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE completed_at IS NOT NULL) AS numerator, count(*) AS denominator FROM candidate_assessment WHERE started_at IS NOT NULL",
+    "v1": {
+      "value": 87.5,
+      "n": 262500.0,
+      "d": 300000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 87.5,
+      "n": 262500.0,
+      "d": 300000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Sourcing consultants",
+    "owner": "Sourcing manager",
+    "cadence": "Weekly",
+    "decision": "Which outreach requests need a response?",
+    "missing": "Attribution needs a verified campaign-to-application link.",
+    "id": "K22",
+    "title": "Consultant acceptance",
+    "target": ">=60",
+    "definition": "Accepted requests / all consultant requests including pending",
+    "action": "Review declined and pending requests separately.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE code='accepted'),count(*) FROM consultant_request h JOIN lookup_value v ON v.id=h.request_status_id",
+    "v1": {
+      "value": 50.0,
+      "n": 30000.0,
+      "d": 60000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 50.0,
+      "n": 30000.0,
+      "d": 60000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Sourcing consultants",
+    "owner": "Sourcing manager",
+    "cadence": "Weekly",
+    "decision": "Which outreach requests need a response?",
+    "missing": "Attribution needs a verified campaign-to-application link.",
+    "id": "K23",
+    "title": "Outreach response",
+    "target": ">=35",
+    "definition": "Recipients who responded / all recipients",
+    "action": "Compare message templates by batch before changing volume.",
+    "unit": "%",
+    "sql": "SELECT count(responded_at),count(*) FROM outreach_recipient",
+    "v1": {
+      "value": 30.0,
+      "n": 90000.0,
+      "d": 300000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 30.0,
+      "n": 90000.0,
+      "d": 300000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Sourcing consultants",
+    "owner": "Sourcing manager",
+    "cadence": "Weekly",
+    "decision": "Which outreach requests need a response?",
+    "missing": "Attribution needs a verified campaign-to-application link.",
+    "id": "K24",
+    "title": "Late sourcing requests",
+    "target": "<=5",
+    "definition": "Open or late closures / requests due before 18 Dec, including cancellations.",
+    "action": "Check the status of overdue briefs with their owner.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE closed_at IS NULL OR closed_at::date>due_date) AS numerator, count(*) AS denominator FROM sourcing_request WHERE due_date<DATE '2026-12-18'",
+    "v1": {
+      "value": null,
+      "n": 0.0,
+      "d": 0.0,
+      "state": "No data"
+    },
+    "v2": {
+      "value": null,
+      "n": 0.0,
+      "d": 0.0,
+      "state": "No data"
+    }
+  },
+  {
+    "role": "Growth and referrals",
+    "owner": "Acquisition lead",
+    "cadence": "Monthly",
+    "decision": "Which sources contribute applications and starts?",
+    "missing": "Cost per hire needs spend by channel. Source outcomes are simulated.",
+    "id": "K25",
+    "title": "Referral application share",
+    "target": null,
+    "definition": "Applications tagged referral / all submitted applications.",
+    "action": "Compare source mix across job families.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE v.code='referral') AS numerator, count(*) AS denominator FROM job_application a JOIN lookup_value v ON v.id=a.application_source_id",
+    "v1": {
+      "value": 1.0,
+      "n": 50000.0,
+      "d": 5000000.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 1.02668,
+      "n": 51334.0,
+      "d": 5000000.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Growth and referrals",
+    "owner": "Acquisition lead",
+    "cadence": "Monthly",
+    "decision": "Which sources contribute applications and starts?",
+    "missing": "Cost per hire needs spend by channel. Source outcomes are simulated.",
+    "id": "K26",
+    "title": "Referral conversion",
+    "target": null,
+    "definition": "Joined referral applications / all referral applications.",
+    "action": "Check generator bias before drawing channel conclusions.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE s.code='joined') AS numerator, count(*) AS denominator FROM job_application a JOIN lookup_value v ON v.id=a.application_source_id JOIN lookup_value s ON s.id=a.application_status_id WHERE v.code='referral'",
+    "v1": {
+      "value": 100.0,
+      "n": 50000.0,
+      "d": 50000.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 4.459032999571434,
+      "n": 2289.0,
+      "d": 51334.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Growth and referrals",
+    "owner": "Acquisition lead",
+    "cadence": "Monthly",
+    "decision": "Which sources contribute applications and starts?",
+    "missing": "Cost per hire needs spend by channel. Source outcomes are simulated.",
+    "id": "K27",
+    "title": "Referral event completion",
+    "target": ">=50",
+    "definition": "Completed referral events / all referral events. These are separate from job applications.",
+    "action": "Inspect incomplete invitations by age.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE completed_at IS NOT NULL) AS numerator, count(*) AS denominator FROM referral_event",
+    "v1": {
+      "value": 100.0,
+      "n": 50000.0,
+      "d": 50000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 50000.0,
+      "d": 50000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Gig workers",
+    "owner": "Gig worker success lead",
+    "cadence": "Weekly",
+    "decision": "Do workers receive decisions and earnings records?",
+    "missing": "Payout timeliness needs settlement dates from the external provider.",
+    "id": "K28",
+    "title": "Decisions within seven days",
+    "target": ">=90",
+    "definition": "Applications decided within 168 hours / applications at least seven UTC dates old.",
+    "action": "Contact requesters with unresolved applications.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE decision_at BETWEEN applied_at AND applied_at+INTERVAL '7 days') AS numerator, count(*) AS denominator FROM gig_application WHERE applied_at::date<=DATE '2026-12-11'",
+    "v1": {
+      "value": 88.88916666666667,
+      "n": 213334.0,
+      "d": 240000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 95.10759719415051,
+      "n": 271983.0,
+      "d": 285974.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Gig workers",
+    "owner": "Gig worker success lead",
+    "cadence": "Weekly",
+    "decision": "Do workers receive decisions and earnings records?",
+    "missing": "Payout timeliness needs settlement dates from the external provider.",
+    "id": "K29",
+    "title": "Earnings recorded",
+    "target": ">=95",
+    "definition": "Completed assignments with an earnings reference / completed assignments.",
+    "action": "Reconcile missing references with the external platform.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE EXISTS (SELECT 1 FROM gig_earning_reference e WHERE e.gig_assignment_id=a.id)) AS numerator, count(*) AS denominator FROM gig_assignment a WHERE completed_at IS NOT NULL",
+    "v1": {
+      "value": 100.0,
+      "n": 70000.0,
+      "d": 70000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 70000.0,
+      "d": 70000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Gig workers",
+    "owner": "Gig worker success lead",
+    "cadence": "Weekly",
+    "decision": "Do workers receive decisions and earnings records?",
+    "missing": "Payout timeliness needs settlement dates from the external provider.",
+    "id": "K30",
+    "title": "Mean worker rating",
+    "target": null,
+    "definition": "Mean of submitted rating records, excluding unrated assignments.",
+    "action": "Pair ratings with review coverage before comparing workers.",
+    "unit": "points",
+    "sql": "SELECT avg(rating_score) AS value, count(*) AS observations FROM gig_rating WHERE rating_score IS NOT NULL",
+    "v1": {
+      "value": 3.005585714285714,
+      "n": 3.005585714285714,
+      "d": 70000.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 3.005585714285714,
+      "n": 3.005585714285714,
+      "d": 70000.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Gig clients",
+    "owner": "Marketplace operations lead",
+    "cadence": "Weekly",
+    "decision": "Is project work reaching completion?",
+    "missing": "Dispute rates need dispute records.",
+    "id": "K31",
+    "title": "Assignment completion",
+    "target": ">=90",
+    "definition": "Completed assignments / all assignments including future starts",
+    "action": "Split unfinished assignments into future and overdue work.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE completed_at IS NOT NULL),count(*) FROM gig_assignment",
+    "v1": {
+      "value": 87.5,
+      "n": 70000.0,
+      "d": 80000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 87.5,
+      "n": 70000.0,
+      "d": 80000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Gig clients",
+    "owner": "Marketplace operations lead",
+    "cadence": "Weekly",
+    "decision": "Is project work reaching completion?",
+    "missing": "Dispute rates need dispute records.",
+    "id": "K32",
+    "title": "Assignments rated",
+    "target": ">=60",
+    "definition": "Completed assignments with at least one rating / all completed assignments.",
+    "action": "Ask clients for missing reviews.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE EXISTS (SELECT 1 FROM gig_rating r WHERE r.gig_assignment_id=a.id)) AS numerator, count(*) AS denominator FROM gig_assignment a WHERE completed_at IS NOT NULL",
+    "v1": {
+      "value": 100.0,
+      "n": 70000.0,
+      "d": 70000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 70000.0,
+      "d": 70000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Gig clients",
+    "owner": "Marketplace operations lead",
+    "cadence": "Weekly",
+    "decision": "Is project work reaching completion?",
+    "missing": "Dispute rates need dispute records.",
+    "id": "K33",
+    "title": "Requests without applicants",
+    "target": "<=10",
+    "definition": "Published requests at least seven days old without an application / all such requests.",
+    "action": "Review pricing and required skills on empty requests.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM gig_application a WHERE a.gig_request_id=r.id)) AS numerator, count(*) AS denominator FROM gig_request r WHERE r.published_at::date<=DATE '2026-12-11'",
+    "v1": {
+      "value": 8.16326530612245,
+      "n": 8000.0,
+      "d": 98000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 8.16326530612245,
+      "n": 8000.0,
+      "d": 98000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Licence administrators",
+    "owner": "Licence administrator",
+    "cadence": "Monthly",
+    "decision": "Which paid capacity is idle?",
+    "missing": "Seat cost requires allocated licence charges.",
+    "id": "K34",
+    "title": "Seat utilisation",
+    "target": ">=70",
+    "definition": "Unrevoked seats / capacity on active licences, weighted by capacity",
+    "action": "Review unused capacity before renewals.",
+    "unit": "%",
+    "sql": "WITH live AS (SELECT l.id,max_users FROM licence l JOIN lookup_value v ON v.id=l.licence_status_id WHERE v.code='active') SELECT (SELECT count(*) FROM licence_seat s JOIN live l ON s.licence_id=l.id WHERE revoked_at IS NULL),sum(max_users) FROM live",
+    "v1": {
+      "value": 38.095238095238095,
+      "n": 200000.0,
+      "d": 525000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 31.450666666666667,
+      "n": 165116.0,
+      "d": 525000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Licence administrators",
+    "owner": "Licence administrator",
+    "cadence": "Monthly",
+    "decision": "Which paid capacity is idle?",
+    "missing": "Seat cost requires allocated licence charges.",
+    "id": "K35",
+    "title": "Active holders in 30 days",
+    "target": ">=60",
+    "definition": "Unique current holders with a session starting Nov 19 to Dec 18 / unique current holders",
+    "action": "Confirm seat needs with inactive holders.",
+    "unit": "%",
+    "sql": "WITH a AS (SELECT DISTINCT user_account_id FROM licence_seat WHERE revoked_at IS NULL) SELECT count(DISTINCT s.user_account_id),count(DISTINCT a.user_account_id) FROM a LEFT JOIN identity_session s ON s.user_account_id=a.user_account_id AND s.started_at>=DATE '2026-11-19' AND s.started_at<DATE '2026-12-19'",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 55000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 36.09883816069383,
+      "n": 19854.0,
+      "d": 54999.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Licence administrators",
+    "owner": "Licence administrator",
+    "cadence": "Monthly",
+    "decision": "Which paid capacity is idle?",
+    "missing": "Seat cost requires allocated licence charges.",
+    "id": "K36",
+    "title": "Above licence capacity",
+    "target": "=0",
+    "definition": "Active licences exceeding their seat cap / active licences.",
+    "action": "Reconcile excess seat assignments immediately.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE (SELECT count(*) FROM licence_seat s WHERE s.licence_id=l.id AND revoked_at IS NULL)>l.max_users) AS numerator, count(*) AS denominator FROM licence l JOIN lookup_value v ON v.id=l.licence_status_id WHERE v.code='active'",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 50000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 50000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Subscription success",
+    "owner": "Customer success lead",
+    "cadence": "Weekly",
+    "decision": "Which subscriptions need renewal conversations?",
+    "missing": "Recurring revenue needs billing-period normalisation and proration.",
+    "id": "K37",
+    "title": "Automatic renewal enabled",
+    "target": ">=75",
+    "definition": "Active subscriptions with auto-renewal / active subscriptions.",
+    "action": "Check renewal preference with the account owner.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE s.auto_renew) AS numerator, count(*) AS denominator FROM organisation_subscription s JOIN lookup_value v ON v.id=s.subscription_status_id WHERE v.code='active'",
+    "v1": {
+      "value": 75.0,
+      "n": 37500.0,
+      "d": 50000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 75.0,
+      "n": 37500.0,
+      "d": 50000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Subscription success",
+    "owner": "Customer success lead",
+    "cadence": "Weekly",
+    "decision": "Which subscriptions need renewal conversations?",
+    "missing": "Recurring revenue needs billing-period normalisation and proration.",
+    "id": "K38",
+    "title": "Manual renewals due",
+    "target": null,
+    "definition": "Active subscriptions ending in the next 30 days without auto-renewal / active subscriptions.",
+    "action": "Prepare the upcoming manual-renewal queue.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE NOT s.auto_renew AND end_date BETWEEN DATE '2026-12-19' AND DATE '2027-01-17') AS numerator, count(*) AS denominator FROM organisation_subscription s JOIN lookup_value v ON v.id=s.subscription_status_id WHERE v.code='active'",
+    "v1": {
+      "value": 25.0,
+      "n": 12500.0,
+      "d": 50000.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 25.0,
+      "n": 12500.0,
+      "d": 50000.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Subscription success",
+    "owner": "Customer success lead",
+    "cadence": "Weekly",
+    "decision": "Which subscriptions need renewal conversations?",
+    "missing": "Recurring revenue needs billing-period normalisation and proration.",
+    "id": "K39",
+    "title": "Expired subscriptions",
+    "target": null,
+    "definition": "Expired subscription records / all historical subscription records. This is a stock measure, not churn.",
+    "action": "Link consecutive contracts before estimating lost customers.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE v.code='expired') AS numerator, count(*) AS denominator FROM organisation_subscription s JOIN lookup_value v ON v.id=s.subscription_status_id",
+    "v1": {
+      "value": 1.8518518518518519,
+      "n": 1000.0,
+      "d": 54000.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 1.8518518518518519,
+      "n": 1000.0,
+      "d": 54000.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Finance and billing",
+    "owner": "Finance controller",
+    "cadence": "Monthly",
+    "decision": "Do captured amounts and credits reconcile?",
+    "missing": "Recognised revenue needs an accounting schedule and tax treatment.",
+    "id": "K40",
+    "title": "Refunds paid",
+    "target": null,
+    "definition": "Sum of successful refund amounts only",
+    "action": "Review successful refunds separately from failed requests.",
+    "unit": "INR",
+    "sql": "SELECT sum(refund_amount),1 FROM refund r JOIN lookup_value v ON v.id=r.refund_status_id WHERE code='successful'",
+    "v1": {
+      "value": 2020500.0,
+      "n": 2020500.0,
+      "d": 1.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 10025600.0,
+      "n": 10025600.0,
+      "d": 1.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Finance and billing",
+    "owner": "Finance controller",
+    "cadence": "Monthly",
+    "decision": "Do captured amounts and credits reconcile?",
+    "missing": "Recognised revenue needs an accounting schedule and tax treatment.",
+    "id": "K41",
+    "title": "Payment success",
+    "target": ">=95",
+    "definition": "Successful payment transactions / all attempts including pending and recharges.",
+    "action": "Inspect retries and provider failures separately.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE v.code='successful') AS numerator, count(*) AS denominator FROM payment_transaction p JOIN lookup_value v ON v.id=p.transaction_status_id",
+    "v1": {
+      "value": 96.18320610687023,
+      "n": 252000.0,
+      "d": 262000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 96.18320610687023,
+      "n": 252000.0,
+      "d": 262000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Finance and billing",
+    "owner": "Finance controller",
+    "cadence": "Monthly",
+    "decision": "Do captured amounts and credits reconcile?",
+    "missing": "Recognised revenue needs an accounting schedule and tax treatment.",
+    "id": "K42",
+    "title": "Overdue invoice share",
+    "target": "<=5",
+    "definition": "Invoices flagged overdue / past-due-date invoices excluding drafts and cancellations.",
+    "action": "Review balances with collections before outreach.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE v.code='overdue') AS numerator, count(*) AS denominator FROM invoice i JOIN lookup_value v ON v.id=i.invoice_status_id WHERE i.due_date<DATE '2026-12-18' AND v.code NOT IN ('draft','cancelled')",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 52000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 52000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Wallet operations",
+    "owner": "Payments operations lead",
+    "cadence": "Daily",
+    "decision": "Are credit and ledger balances consistent?",
+    "missing": "Cash settlement needs provider reconciliation files.",
+    "id": "K43",
+    "title": "Negative wallets",
+    "target": "=0",
+    "definition": "Wallets below zero / all wallet records.",
+    "action": "Audit postings on each negative wallet.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE current_balance<0) AS numerator, count(*) AS denominator FROM wallet",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 50000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 50000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Wallet operations",
+    "owner": "Payments operations lead",
+    "cadence": "Daily",
+    "decision": "Are credit and ledger balances consistent?",
+    "missing": "Cash settlement needs provider reconciliation files.",
+    "id": "K44",
+    "title": "Successful credit use",
+    "target": ">=98",
+    "definition": "Successful credit consumption events / all consumption attempts.",
+    "action": "Separate balance failures from service failures.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE v.code='successful') AS numerator, count(*) AS denominator FROM credit_consumption c JOIN lookup_value v ON v.id=c.consumption_status_id",
+    "v1": {
+      "value": 100.0,
+      "n": 330000.0,
+      "d": 330000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 330000.0,
+      "d": 330000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Wallet operations",
+    "owner": "Payments operations lead",
+    "cadence": "Daily",
+    "decision": "Are credit and ledger balances consistent?",
+    "missing": "Cash settlement needs provider reconciliation files.",
+    "id": "K45",
+    "title": "Negative ledger entries",
+    "target": "=0",
+    "definition": "Entries ending below zero / all ledger entries.",
+    "action": "Trace the first negative entry per affected wallet.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE balance_after<0) AS numerator, count(*) AS denominator FROM wallet_ledger",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 530000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 530000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Identity and security",
+    "owner": "Identity operations lead",
+    "cadence": "Daily",
+    "decision": "Which access failures need investigation?",
+    "missing": "Fraud attribution requires confirmed incidents.",
+    "id": "K46",
+    "title": "Login success",
+    "target": ">=90",
+    "definition": "Successful attempts / all attempts including unknown accounts",
+    "action": "Split failed attempts by failure reason and account status.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE code='success'),count(*) FROM login_history h JOIN lookup_value v ON h.login_status_id=v.id",
+    "v1": {
+      "value": 85.0,
+      "n": 2550000.0,
+      "d": 3000000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 85.0,
+      "n": 2550000.0,
+      "d": 3000000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Identity and security",
+    "owner": "Identity operations lead",
+    "cadence": "Daily",
+    "decision": "Which access failures need investigation?",
+    "missing": "Fraud attribution requires confirmed incidents.",
+    "id": "K47",
+    "title": "Unmatched login accounts",
+    "target": "<=2",
+    "definition": "Attempts without a linked user ID / all login attempts.",
+    "action": "Check unknown-account spikes by day.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE user_account_id IS NULL) AS numerator, count(*) AS denominator FROM login_history",
+    "v1": {
+      "value": 2.0,
+      "n": 60000.0,
+      "d": 3000000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 2.0,
+      "n": 60000.0,
+      "d": 3000000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Identity and security",
+    "owner": "Identity operations lead",
+    "cadence": "Daily",
+    "decision": "Which access failures need investigation?",
+    "missing": "Fraud attribution requires confirmed incidents.",
+    "id": "K48",
+    "title": "Locked accounts",
+    "target": "<=1",
+    "definition": "Currently locked accounts / all user accounts.",
+    "action": "Review the recovery queue and lock reasons.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE v.code='locked') AS numerator, count(*) AS denominator FROM user_account u JOIN lookup_value v ON v.id=u.account_status_id",
+    "v1": {
+      "value": 0.46855745217199807,
+      "n": 5000.0,
+      "d": 1067105.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.46855745217199807,
+      "n": 5000.0,
+      "d": 1067105.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Trust and privacy",
+    "owner": "Data protection lead",
+    "cadence": "Weekly",
+    "decision": "Which verification and consent records need review?",
+    "missing": "Consent enforcement needs purpose-level access logs.",
+    "id": "K49",
+    "title": "Identifier verification",
+    "target": ">=95",
+    "definition": "Verified identifier records / all verification records",
+    "action": "Review unverified organisation identifiers by type.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE code='verified'),count(*) FROM organisation_verification h JOIN lookup_value v ON h.verification_status_id=v.id",
+    "v1": {
+      "value": 94.23076923076923,
+      "n": 61250.0,
+      "d": 65000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 90.54923076923077,
+      "n": 58857.0,
+      "d": 65000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Trust and privacy",
+    "owner": "Data protection lead",
+    "cadence": "Weekly",
+    "decision": "Which verification and consent records need review?",
+    "missing": "Consent enforcement needs purpose-level access logs.",
+    "id": "K50",
+    "title": "Consent withdrawals",
+    "target": null,
+    "definition": "Consent records with a withdrawal timestamp / all recorded decisions.",
+    "action": "Check that downstream systems honour withdrawals.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE withdrawn_at IS NOT NULL) AS numerator, count(*) AS denominator FROM consent_record",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 2000000.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 2000000.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Trust and privacy",
+    "owner": "Data protection lead",
+    "cadence": "Weekly",
+    "decision": "Which verification and consent records need review?",
+    "missing": "Consent enforcement needs purpose-level access logs.",
+    "id": "K51",
+    "title": "Invalid consent chronology",
+    "target": "=0",
+    "definition": "Withdrawals dated before recording / withdrawals with timestamps.",
+    "action": "Isolate inconsistent consent records.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE withdrawn_at<recorded_at) AS numerator, count(*) AS denominator FROM consent_record WHERE withdrawn_at IS NOT NULL",
+    "v1": {
+      "value": null,
+      "n": 0.0,
+      "d": 0.0,
+      "state": "No data"
+    },
+    "v2": {
+      "value": null,
+      "n": 0.0,
+      "d": 0.0,
+      "state": "No data"
+    }
+  },
+  {
+    "role": "Messaging",
+    "owner": "Communications lead",
+    "cadence": "Daily",
+    "decision": "Do messages reach users and receive attention?",
+    "missing": "Channel impact requires controlled delivery experiments.",
+    "id": "K52",
+    "title": "Delivery success",
+    "target": ">=98",
+    "definition": "Delivered attempts / all channel attempts",
+    "action": "Inspect unsuccessful attempts by provider and channel.",
+    "unit": "%",
+    "sql": "SELECT count(delivered_at),count(*) FROM notification_delivery",
+    "v1": {
+      "value": 98.33333333333333,
+      "n": 1475000.0,
+      "d": 1500000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 98.3216,
+      "n": 1474824.0,
+      "d": 1500000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Messaging",
+    "owner": "Communications lead",
+    "cadence": "Daily",
+    "decision": "Do messages reach users and receive attention?",
+    "missing": "Channel impact requires controlled delivery experiments.",
+    "id": "K53",
+    "title": "Messages read",
+    "target": ">=65",
+    "definition": "Read messages / all notifications, counted once per notification",
+    "action": "Test message relevance against an opt-in cohort.",
+    "unit": "%",
+    "sql": "SELECT count(read_at),count(*) FROM notification",
+    "v1": {
+      "value": 76.25,
+      "n": 762500.0,
+      "d": 1000000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 60.8094,
+      "n": 608094.0,
+      "d": 1000000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Messaging",
+    "owner": "Communications lead",
+    "cadence": "Daily",
+    "decision": "Do messages reach users and receive attention?",
+    "missing": "Channel impact requires controlled delivery experiments.",
+    "id": "K54",
+    "title": "Slow deliveries",
+    "target": "<=5",
+    "definition": "Deliveries taking over five minutes / delivered attempts.",
+    "action": "Inspect channel queues during delivery spikes.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE delivered_at>attempted_at+INTERVAL '5 minutes') AS numerator, count(*) AS denominator FROM notification_delivery WHERE delivered_at IS NOT NULL",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1475000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1474824.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Customer support",
+    "owner": "Support lead",
+    "cadence": "Daily",
+    "decision": "Which unresolved tickets need escalation?",
+    "missing": "First response time needs an agent reply event.",
+    "id": "K55",
+    "title": "Urgent backlog over 24 hours",
+    "target": "=0",
+    "definition": "Unresolved urgent tickets / urgent tickets opened before 18 Dec.",
+    "action": "Assign an escalation owner for each unresolved ticket.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE resolved_at IS NULL) AS numerator, count(*) AS denominator FROM support_ticket t JOIN lookup_value p ON p.id=t.priority_id WHERE p.code='urgent' AND t.created_at<DATE '2026-12-18'",
+    "v1": {
+      "value": 20.0,
+      "n": 1250.0,
+      "d": 6250.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 20.0,
+      "n": 1250.0,
+      "d": 6250.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Customer support",
+    "owner": "Support lead",
+    "cadence": "Daily",
+    "decision": "Which unresolved tickets need escalation?",
+    "missing": "First response time needs an agent reply event.",
+    "id": "K56",
+    "title": "Resolved within 48 hours",
+    "target": ">=90",
+    "definition": "Tickets resolved in at most 48 hours / tickets with a full 48-hour observation window.",
+    "action": "Review late and unresolved tickets by priority.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE resolved_at BETWEEN created_at AND created_at+INTERVAL '48 hours') AS numerator, count(*) AS denominator FROM support_ticket WHERE created_at<DATE '2026-12-17'",
+    "v1": {
+      "value": 80.0,
+      "n": 20000.0,
+      "d": 25000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 80.0,
+      "n": 20000.0,
+      "d": 25000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Customer support",
+    "owner": "Support lead",
+    "cadence": "Daily",
+    "decision": "Which unresolved tickets need escalation?",
+    "missing": "First response time needs an agent reply event.",
+    "id": "K57",
+    "title": "Median resolution time",
+    "target": "<=24",
+    "definition": "Median elapsed hours for resolved tickets only.",
+    "action": "Review together with open tickets to avoid selection bias.",
+    "unit": "hours",
+    "sql": "SELECT median(epoch(resolved_at-created_at)/3600) AS value, count(*) AS observations FROM support_ticket WHERE resolved_at IS NOT NULL",
+    "v1": {
+      "value": 24.0,
+      "n": 24.0,
+      "d": 20000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 24.0,
+      "n": 24.0,
+      "d": 20000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Community",
+    "owner": "Community manager",
+    "cadence": "Weekly",
+    "decision": "Which posts and alerts engage members?",
+    "missing": "Reach and click-through require impression events.",
+    "id": "K58",
+    "title": "Posts with reactions",
+    "target": ">=50",
+    "definition": "Published posts with reactions / posts with a publication timestamp.",
+    "action": "Review topics with no reactions.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE EXISTS (SELECT 1 FROM community_reaction r WHERE r.community_post_id=p.id)) AS numerator, count(*) AS denominator FROM community_post p WHERE published_at IS NOT NULL",
+    "v1": {
+      "value": 100.0,
+      "n": 60000.0,
+      "d": 60000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 60000.0,
+      "d": 60000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Community",
+    "owner": "Community manager",
+    "cadence": "Weekly",
+    "decision": "Which posts and alerts engage members?",
+    "missing": "Reach and click-through require impression events.",
+    "id": "K59",
+    "title": "Active job alerts",
+    "target": null,
+    "definition": "Active alert configurations / all saved configurations.",
+    "action": "Review expired preferences before outreach.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE is_active) AS numerator, count(*) AS denominator FROM job_alert_preference",
+    "v1": {
+      "value": 100.0,
+      "n": 200000.0,
+      "d": 200000.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 200000.0,
+      "d": 200000.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Community",
+    "owner": "Community manager",
+    "cadence": "Weekly",
+    "decision": "Which posts and alerts engage members?",
+    "missing": "Reach and click-through require impression events.",
+    "id": "K60",
+    "title": "Published posts",
+    "target": null,
+    "definition": "Posts ever published / all posts including drafts.",
+    "action": "Separate draft work from moderation delays.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE published_at IS NOT NULL) AS numerator, count(*) AS denominator FROM community_post",
+    "v1": {
+      "value": 100.0,
+      "n": 60000.0,
+      "d": 60000.0,
+      "state": "Monitor"
+    },
+    "v2": {
+      "value": 100.0,
+      "n": 60000.0,
+      "d": 60000.0,
+      "state": "Monitor"
+    }
+  },
+  {
+    "role": "Data stewardship",
+    "owner": "Master data owner",
+    "cadence": "Weekly",
+    "decision": "Are stored identifiers and locations usable?",
+    "missing": "Real-world geographic accuracy needs an independent reference.",
+    "id": "K61",
+    "title": "Invalid city links",
+    "target": "=0",
+    "definition": "Cities without a valid country or matching state, allowing a null state for Singapore",
+    "action": "Repair missing state and country links before location analysis.",
+    "unit": "rows",
+    "sql": "SELECT count(*),1 FROM city c LEFT JOIN state s ON s.id=c.state_id AND s.country_id=c.country_id LEFT JOIN country y ON y.id=c.country_id WHERE y.id IS NULL OR (s.id IS NULL AND (c.state_id IS NOT NULL OR y.country_code<>'SG'))",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Data stewardship",
+    "owner": "Master data owner",
+    "cadence": "Weekly",
+    "decision": "Are stored identifiers and locations usable?",
+    "missing": "Real-world geographic accuracy needs an independent reference.",
+    "id": "K62",
+    "title": "Missing city coordinates",
+    "target": "=0",
+    "definition": "Cities missing at least one coordinate / all cities.",
+    "action": "Verify the source before geocoding missing records.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE latitude IS NULL OR longitude IS NULL) AS numerator, count(*) AS denominator FROM city",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1177.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1177.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Data stewardship",
+    "owner": "Master data owner",
+    "cadence": "Weekly",
+    "decision": "Are stored identifiers and locations usable?",
+    "missing": "Real-world geographic accuracy needs an independent reference.",
+    "id": "K63",
+    "title": "Skills without categories",
+    "target": "=0",
+    "definition": "Skills lacking a valid category / skills.",
+    "action": "Reconcile the skill taxonomy.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM skill_category c WHERE c.id=s.skill_category_id)) AS numerator, count(*) AS denominator FROM skill s",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 400.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 400.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Reporting and analytics",
+    "owner": "Analytics engineering lead",
+    "cadence": "Daily",
+    "decision": "Can summaries be reconciled to transaction records?",
+    "missing": "Freshness needs an agreed refresh schedule.",
+    "id": "K64",
+    "title": "Application count gap",
+    "target": "=0",
+    "definition": "Absolute difference between job cohort totals and source applications",
+    "action": "Rebuild daily job cohorts after tracing dropped rows.",
+    "unit": "rows",
+    "sql": "SELECT abs(sum(application_count)-(SELECT count(*) FROM job_application)),1 FROM aggregate_job_performance",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Reporting and analytics",
+    "owner": "Analytics engineering lead",
+    "cadence": "Daily",
+    "decision": "Can summaries be reconciled to transaction records?",
+    "missing": "Freshness needs an agreed refresh schedule.",
+    "id": "K65",
+    "title": "Hiring count gap",
+    "target": "=0",
+    "definition": "Absolute difference between organisation totals and actual joins",
+    "action": "Trace join events through organisation aggregates.",
+    "unit": "rows",
+    "sql": "SELECT abs(sum(hiring_count)-(SELECT count(*) FROM candidate_joining)),1 FROM aggregate_organisation_performance",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Reporting and analytics",
+    "owner": "Analytics engineering lead",
+    "cadence": "Daily",
+    "decision": "Can summaries be reconciled to transaction records?",
+    "missing": "Freshness needs an agreed refresh schedule.",
+    "id": "K66",
+    "title": "Revenue gap",
+    "target": "=0",
+    "definition": "Absolute difference between reported revenue and captured subscriptions net of paid refunds",
+    "action": "Check capture and refund dates against finance totals.",
+    "unit": "INR",
+    "sql": "WITH sales AS (SELECT sum(t.amount) a FROM payment_transaction t JOIN payment_order p ON t.payment_order_id=p.id JOIN lookup_value v ON v.id=t.transaction_status_id WHERE v.code='successful' AND p.organisation_subscription_id IS NOT NULL), credits AS (SELECT sum(r.refund_amount) a FROM refund r JOIN lookup_value v ON v.id=r.refund_status_id JOIN payment_transaction t ON t.id=r.payment_transaction_id JOIN payment_order p ON p.id=t.payment_order_id WHERE v.code='successful' AND p.organisation_subscription_id IS NOT NULL) SELECT abs(sum(revenue_amount)-(SELECT a FROM sales)+(SELECT a FROM credits)),1 FROM aggregate_organisation_performance",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 1.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Platform reliability",
+    "owner": "Platform operations lead",
+    "cadence": "Daily",
+    "decision": "Which analytics refreshes need recovery?",
+    "missing": "Uptime and API latency need live service telemetry.",
+    "id": "K67",
+    "title": "Refresh success",
+    "target": ">=99",
+    "definition": "Completed refresh runs / all logged refreshes.",
+    "action": "Investigate failed runs by data mart.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE v.code='completed') AS numerator, count(*) AS denominator FROM analytics_refresh_log a JOIN lookup_value v ON v.id=a.refresh_status_id",
+    "v1": {
+      "value": 99.0,
+      "n": 990.0,
+      "d": 1000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 99.0,
+      "n": 990.0,
+      "d": 1000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Platform reliability",
+    "owner": "Platform operations lead",
+    "cadence": "Daily",
+    "decision": "Which analytics refreshes need recovery?",
+    "missing": "Uptime and API latency need live service telemetry.",
+    "id": "K68",
+    "title": "Refresh p95",
+    "target": "<=15",
+    "definition": "95th percentile of elapsed minutes for finished refreshes.",
+    "action": "Check the slowest refresh jobs before resizing resources.",
+    "unit": "minutes",
+    "sql": "SELECT quantile_cont(epoch(refresh_completed_at-refresh_started_at)/60,0.95) AS value, count(*) AS observations FROM analytics_refresh_log WHERE refresh_completed_at IS NOT NULL",
+    "v1": {
+      "value": 5.0,
+      "n": 5.0,
+      "d": 1000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 5.0,
+      "n": 5.0,
+      "d": 1000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Platform reliability",
+    "owner": "Platform operations lead",
+    "cadence": "Daily",
+    "decision": "Which analytics refreshes need recovery?",
+    "missing": "Uptime and API latency need live service telemetry.",
+    "id": "K69",
+    "title": "Errors missing trace IDs",
+    "target": "=0",
+    "definition": "Error rows without correlation IDs / all errors.",
+    "action": "Restore trace propagation for affected modules.",
+    "unit": "%",
+    "sql": "SELECT count(*) FILTER (WHERE correlation_id IS NULL) AS numerator, count(*) AS denominator FROM error_log",
+    "v1": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 10000.0,
+      "state": "Met"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 10000.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Dataset quality",
+    "owner": "Simulation QA lead",
+    "cadence": "Per release",
+    "decision": "Which generator patterns limit operational conclusions?",
+    "missing": "Statistical realism requires a comparable independent dataset.",
+    "id": "K70",
+    "title": "Early application answers",
+    "target": "=0",
+    "definition": "Answer rows dated before their application.",
+    "action": "Correct the answer timestamp generator.",
+    "unit": "rows",
+    "sql": "SELECT count(*) FILTER (WHERE b.created_at<a.applied_at) AS value, count(*) AS observations FROM application_answer b JOIN job_application a ON a.id=b.job_application_id",
+    "v1": {
+      "value": 225000.0,
+      "n": 225000.0,
+      "d": 4275000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 0.0,
+      "n": 0.0,
+      "d": 4698968.0,
+      "state": "Met"
+    }
+  },
+  {
+    "role": "Dataset quality",
+    "owner": "Simulation QA lead",
+    "cadence": "Per release",
+    "decision": "Which generator patterns limit operational conclusions?",
+    "missing": "Statistical realism requires a comparable independent dataset.",
+    "id": "K71",
+    "title": "Profile score diversity",
+    "target": ">=20",
+    "definition": "Distinct profile completion scores across scored profiles.",
+    "action": "Derive scores from more independent components.",
+    "unit": "scores",
+    "sql": "SELECT count(DISTINCT completion_percentage) AS value, count(*) AS observations FROM profile_completion",
+    "v1": {
+      "value": 8.0,
+      "n": 8.0,
+      "d": 1000000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 8.0,
+      "n": 8.0,
+      "d": 1000000.0,
+      "state": "Review"
+    }
+  },
+  {
+    "role": "Dataset quality",
+    "owner": "Simulation QA lead",
+    "cadence": "Per release",
+    "decision": "Which generator patterns limit operational conclusions?",
+    "missing": "Statistical realism requires a comparable independent dataset.",
+    "id": "K72",
+    "title": "Peak offer month",
+    "target": "<=50",
+    "definition": "Offers in the busiest UTC month / all issued offers.",
+    "action": "Distribute pending offers across rolling windows.",
+    "unit": "%",
+    "sql": "SELECT max(n) AS numerator, sum(n) AS denominator FROM (SELECT date_trunc('month',offered_at), count(*) n FROM job_offer GROUP BY 1)",
+    "v1": {
+      "value": 71.42857142857143,
+      "n": 250000.0,
+      "d": 350000.0,
+      "state": "Review"
+    },
+    "v2": {
+      "value": 71.42857142857143,
+      "n": 250000.0,
+      "d": 350000.0,
+      "state": "Review"
+    }
+  }
+]

@@ -7,6 +7,12 @@ Synthetic recruitment data across 11 modules and 144 relational tables. Both rel
 | [Dataset v2](dataset-v2/) | 101,514,358 | Revised hiring patterns, [KPI scorecard](dataset-v2/Talentra-KPI-Scorecard.pdf), [query benchmarks](dataset-v2/reports/query-performance.csv) and [offer review demo](dataset-v2/presentation/) | [v2.0.0 ZIP](https://github.com/bhavyasoni9021/talentra-dataset/releases/download/v2.0.0/talentra-dataset-v2.0.0.zip) |
 | [Dataset v1](dataset-v1/) | 100,311,895 | Original generator, schema, [validation results](dataset-v1/reports/checks.csv) and [sample](dataset-v1/sample/) | [v1.0.0 ZIP](https://github.com/bhavyasoni9021/talentra-dataset/releases/download/v1.0.0/talentra-dataset-v1.0.0.zip) |
 
+## Explore in the browser
+
+[Launch instructions](frontend/README.md) · [Stakeholder scorecards](dataset-v2/stakeholders/Stakeholder-Scorecards.pdf) · [KPI definitions and SQL](dataset-v2/stakeholders/scorecard.csv)
+
+Compare 72 metrics for 24 stakeholder groups. The browser runs SQL directly against local Parquet tables through DuckDB-Wasm. The local preview serves static files. No database service or upload is required.
+
 ## Start with v2
 
 For a quick look, open the [application preview](dataset-v2/preview.csv) or [offer review](dataset-v2/presentation/Offer-Review.pdf). The small samples test relationships. Use the full release for population metrics.
